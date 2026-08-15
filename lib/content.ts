@@ -73,6 +73,39 @@ export async function getDivisionById(
     ?.divisions.find((division) => division.id === divisionId);
 }
 
+export type ContentPage =
+  | { kind: "section"; section: Section; items: Section["items"] }
+  | { kind: "item"; section: Section; item: Section["items"][number]; siblings: Section["items"] };
+
+export async function getContentPageByPath(pathname: string): Promise<ContentPage | undefined> {
+  "use cache";
+  cacheLife("max");
+  cacheTag(`content:page:${pathname}`);
+
+  for (const section of navigationSections) {
+    if (section.href === pathname) {
+      return { kind: "section", section, items: section.items };
+    }
+    const item = section.items.find((candidate) => candidate.href === pathname);
+    if (item) {
+      return { kind: "item", section, item, siblings: section.items };
+    }
+  }
+
+  return undefined;
+}
+
+export function getAllContentPaths(): string[] {
+  const paths = new Set<string>();
+  for (const section of navigationSections) {
+    paths.add(section.href);
+    for (const item of section.items) {
+      paths.add(item.href);
+    }
+  }
+  return [...paths];
+}
+
 export async function getAllEvents(status?: EventStatus): Promise<Event[]> {
   "use cache";
   cacheLife("hours");
@@ -87,6 +120,26 @@ export async function getEventById(id: string): Promise<Event | undefined> {
   cacheTag(`content:event:${id}`);
 
   return events.find((event) => event.id === id);
+}
+
+export async function getPublishedEvents(): Promise<Event[]> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("content:events");
+
+  return events
+    .filter((event) => event.status === "published")
+    .sort((a, b) => Date.parse(b.startDate) - Date.parse(a.startDate));
+}
+
+export async function getEventBySlug(slug: string): Promise<Event | undefined> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag(`content:event:${slug}`);
+
+  return events.find(
+    (event) => event.slug === slug && event.status === "published",
+  );
 }
 
 export async function getUpcomingEvents(limit = 3): Promise<Event[]> {
@@ -119,6 +172,29 @@ export async function getPublicationById(id: string): Promise<Publication | unde
   cacheTag(`content:publication:${id}`);
 
   return publications.find((publication) => publication.id === id);
+}
+
+export async function getPublishedPublications(): Promise<Publication[]> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("content:publications");
+
+  return publications
+    .filter((publication) => publication.status === "published")
+    .sort(
+      (a, b) =>
+        Date.parse(b.publishedAt ?? "0") - Date.parse(a.publishedAt ?? "0"),
+    );
+}
+
+export async function getPublicationBySlug(slug: string): Promise<Publication | undefined> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag(`content:publication:${slug}`);
+
+  return publications.find(
+    (publication) => publication.slug === slug && publication.status === "published",
+  );
 }
 
 export async function getLatestPublications(limit = 3): Promise<Publication[]> {

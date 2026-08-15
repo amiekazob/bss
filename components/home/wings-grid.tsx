@@ -1,32 +1,13 @@
 import Link from "next/link";
 import type { Route } from "next";
-import {
-  ArrowRight,
-  BookOpen,
-  FlaskConical,
-  GraduationCap,
-  Lightbulb,
-  Scale,
-} from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Container } from "@/components/site/container";
 import { Reveal } from "@/components/site/reveal";
 import { SectionHeader } from "@/components/site/section-header";
+import { WingIcon } from "@/components/site/wing-icon";
 import { getWingHref } from "@/content/wings";
 import type { Wing } from "@/content/schema";
 import { cn } from "@/lib/utils";
-
-const wingIcons = {
-  "research-technology": FlaskConical,
-  "education-workforce-professional-development": GraduationCap,
-  "industry-innovation-commercialization": Lightbulb,
-  "policy-standards-international-affairs": Scale,
-  "knowledge-events-ecosystem": BookOpen,
-} as const;
-
-function WingIcon({ wingId }: { wingId: string }) {
-  const Icon = wingIcons[wingId as keyof typeof wingIcons] ?? FlaskConical;
-  return <Icon className="size-5" aria-hidden="true" />;
-}
 
 export function WingsGrid({ wings }: { wings: Wing[] }) {
   return (
@@ -64,7 +45,7 @@ export function WingsGrid({ wings }: { wings: Wing[] }) {
                 <div aria-hidden="true" className="absolute -right-20 -top-24 size-64 rounded-full bg-violet-500/10 blur-3xl transition-opacity group-hover:bg-violet-500/20" />
                 <div className="flex items-start justify-between gap-3">
                   <span className="relative flex size-11 items-center justify-center rounded-xl border border-violet-300/30 bg-violet-50 text-violet-700 dark:border-violet-300/20 dark:bg-violet-400/10 dark:text-violet-200">
-                    <WingIcon wingId={wing.id} />
+                    <WingIcon wingId={wing.id} className="size-5" />
                   </span>
                   <span className="relative rounded-md border border-border px-2.5 py-1 text-[10px] font-semibold tracking-wide text-slate-500 uppercase dark:border-white/8">
                     {wing.divisions.length} divisions
