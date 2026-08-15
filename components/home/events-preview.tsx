@@ -12,7 +12,7 @@ export async function EventsPreview() {
   if (events.length === 0) return null;
 
   return (
-    <section className="relative overflow-hidden border-y border-white/6 bg-[#100319] py-20 text-white sm:py-24 lg:py-32">
+    <section className="relative overflow-hidden border-y border-border bg-muted/30 py-20 text-foreground sm:py-24 lg:py-32 dark:border-white/6 dark:bg-[#100319] dark:text-white">
       <div aria-hidden="true" className="bss-glow-blue pointer-events-none absolute left-1/2 size-[30rem] -translate-x-1/2 blur-3xl" />
       <Container className="relative">
         <Reveal>
@@ -41,13 +41,13 @@ export async function EventsPreview() {
                 <span className="inline-flex w-fit items-center rounded-md border border-violet-300/15 bg-violet-400/8 px-2.5 py-1 text-xs font-bold tracking-wide text-violet-200 uppercase">
                   {event.type}
                 </span>
-                <h3 className="mt-3 text-lg leading-snug font-bold text-slate-100">
+                <h3 className="mt-3 text-lg leading-snug font-bold text-foreground dark:text-slate-100">
                   {event.title}
                 </h3>
-                <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-500">
+                <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground dark:text-slate-500">
                   {event.excerpt}
                 </p>
-                <span className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-medium text-slate-600">
+                <span className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-medium text-muted-foreground dark:text-slate-600">
                   <span className="inline-flex items-center gap-1.5">
                     <CalendarDays className="size-3.5" aria-hidden="true" />
                     {formatDate(event.startDate)}

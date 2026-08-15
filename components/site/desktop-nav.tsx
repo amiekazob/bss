@@ -10,7 +10,7 @@ import { getDivisionHref, getWingHref } from "@/content/wings";
 import { cn } from "@/lib/utils";
 
 const navItemClass =
-  "flex h-9 items-center gap-1 rounded-md px-1.5 text-[10px] font-semibold tracking-tight text-muted-foreground transition-colors outline-none hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring data-[popup-open]:bg-muted data-[popup-open]:text-foreground xl:text-[11px] dark:text-slate-400 dark:hover:bg-white/8 dark:hover:text-white dark:data-[popup-open]:bg-white/8";
+  "flex h-10 items-center gap-1 rounded-md px-2 text-[10px] font-semibold tracking-tight text-muted-foreground transition-colors outline-none hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring data-[popup-open]:bg-muted data-[popup-open]:text-foreground xl:text-[11px] dark:text-slate-400 dark:hover:bg-white/8 dark:hover:text-white dark:data-[popup-open]:bg-white/8";
 
 const panelClass =
   "rounded-2xl border bg-popover p-2 shadow-xl outline-none transition-[opacity,scale] duration-150 data-starting-style:scale-95 data-starting-style:opacity-0 data-ending-style:scale-95 data-ending-style:opacity-0 dark:border-white/10 dark:bg-[#1b0a29] dark:shadow-[0_20px_70px_rgb(55_10_85_/_40%)]";
@@ -95,8 +95,8 @@ export function DesktopNav({ sections }: { sections: Section[] }) {
   const pathname = usePathname();
 
   return (
-    <NavigationMenu.Root delay={80} closeDelay={150} className="hidden xl:block">
-      <NavigationMenu.List className="flex items-center gap-0.5">
+    <NavigationMenu.Root aria-label="Primary navigation" delay={80} closeDelay={150} className="block w-full">
+      <NavigationMenu.List className="flex items-center justify-center gap-0.5 whitespace-nowrap">
         {sections.map((section) => {
           if (section.items.length === 0 && !section.wings) {
             return (

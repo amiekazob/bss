@@ -30,7 +30,7 @@ function WingIcon({ wingId }: { wingId: string }) {
 
 export function WingsGrid({ wings }: { wings: Wing[] }) {
   return (
-    <section className="relative overflow-hidden border-y border-white/6 bg-[#100319] py-20 text-white sm:py-24 lg:py-32">
+    <section className="relative overflow-hidden border-y border-border bg-muted/30 py-20 text-foreground sm:py-24 lg:py-32 dark:border-white/6 dark:bg-[#100319] dark:text-white">
       <div aria-hidden="true" className="bss-grid-bg pointer-events-none absolute inset-0 opacity-25" />
       <Container className="relative">
         <Reveal>
@@ -59,27 +59,27 @@ export function WingsGrid({ wings }: { wings: Wing[] }) {
             >
               <Link
                 href={getWingHref(wing.id) as Route}
-                className="group relative flex h-full min-h-[15rem] flex-col overflow-hidden rounded-[1.5rem] border border-white/9 bg-[#180621] p-6 shadow-[inset_0_1px_0_rgb(255_255_255_/_6%)] transition-all hover:-translate-y-0.5 hover:border-violet-300/30 hover:shadow-[0_20px_70px_rgb(68_15_104_/_20%)]"
+                className="group relative flex h-full min-h-[15rem] flex-col overflow-hidden rounded-[1.5rem] border border-border bg-card p-6 shadow-[inset_0_1px_0_rgb(255_255_255_/_6%)] transition-all hover:-translate-y-0.5 hover:border-violet-300/30 hover:shadow-[0_20px_70px_rgb(68_15_104_/_20%)] dark:border-white/9 dark:bg-[#180621]"
               >
                 <div aria-hidden="true" className="absolute -right-20 -top-24 size-64 rounded-full bg-violet-500/10 blur-3xl transition-opacity group-hover:bg-violet-500/20" />
                 <div className="flex items-start justify-between gap-3">
-                  <span className="relative flex size-11 items-center justify-center rounded-xl border border-violet-300/20 bg-violet-400/10 text-violet-200">
+                  <span className="relative flex size-11 items-center justify-center rounded-xl border border-violet-300/30 bg-violet-50 text-violet-700 dark:border-violet-300/20 dark:bg-violet-400/10 dark:text-violet-200">
                     <WingIcon wingId={wing.id} />
                   </span>
-                  <span className="relative rounded-md border border-white/8 px-2.5 py-1 text-[10px] font-semibold tracking-wide text-slate-500 uppercase">
+                  <span className="relative rounded-md border border-border px-2.5 py-1 text-[10px] font-semibold tracking-wide text-slate-500 uppercase dark:border-white/8">
                     {wing.divisions.length} divisions
                   </span>
                 </div>
-                <h3 className="relative mt-5 text-lg leading-snug font-bold text-slate-100">
+                <h3 className="relative mt-5 text-lg leading-snug font-bold text-foreground dark:text-slate-100">
                   {wing.title}
                 </h3>
                 <p className="relative mt-1 text-[10px] font-medium tracking-[0.14em] text-violet-300/70 uppercase">
                   {wing.deanTitle}
                 </p>
-                <p className="relative mt-3 flex-1 text-sm leading-relaxed text-slate-500">
+                <p className="relative mt-3 flex-1 text-sm leading-relaxed text-muted-foreground dark:text-slate-500">
                   {wing.description}
                 </p>
-                <span className="relative mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-violet-300">
+                <span className="relative mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-violet-700 dark:text-violet-300">
                   Explore wing
                   <ArrowRight
                     className="size-4 transition-transform group-hover:translate-x-1"

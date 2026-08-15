@@ -178,32 +178,57 @@
     z-index: 40;
     inset: 0;
     pointer-events: none;
-    opacity: 0.035;
+    opacity: 0.018;
     content: "";
     background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+    mix-blend-mode: multiply;
+  }
+
+  .dark .bss-noise::after {
+    opacity: 0.035;
     mix-blend-mode: screen;
   }
 
   .bss-grid-bg {
     background-image:
-      linear-gradient(rgb(255 255 255 / 4%) 1px, transparent 1px),
-      linear-gradient(90deg, rgb(255 255 255 / 4%) 1px, transparent 1px);
+      linear-gradient(rgb(15 23 42 / 7%) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(15 23 42 / 7%) 1px, transparent 1px);
     background-size: 48px 48px;
     mask-image: linear-gradient(to bottom, black, transparent 78%);
   }
 
+  .dark .bss-grid-bg {
+    background-image:
+      linear-gradient(rgb(255 255 255 / 4%) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(255 255 255 / 4%) 1px, transparent 1px);
+  }
+
   .bss-glass {
-    border: 1px solid rgb(255 255 255 / 10%);
-    background: linear-gradient(145deg, rgb(35 11 48 / 82%), rgb(17 5 28 / 82%));
-    box-shadow: inset 0 1px 0 rgb(255 255 255 / 8%), 0 24px 80px rgb(5 0 12 / 24%);
+    border: 1px solid rgb(15 23 42 / 10%);
+    background: linear-gradient(145deg, rgb(255 255 255 / 95%), rgb(245 247 251 / 95%));
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 90%), 0 24px 80px rgb(15 23 42 / 8%);
     backdrop-filter: blur(18px);
   }
 
+  .dark .bss-glass {
+    border-color: rgb(255 255 255 / 10%);
+    background: linear-gradient(145deg, rgb(35 11 48 / 82%), rgb(17 5 28 / 82%));
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 8%), 0 24px 80px rgb(5 0 12 / 24%);
+  }
+
   .bss-glow-violet {
+    background: radial-gradient(ellipse at center, rgb(139 92 246 / 14%), transparent 68%);
+  }
+
+  .dark .bss-glow-violet {
     background: radial-gradient(ellipse at center, rgb(157 78 255 / 28%), transparent 68%);
   }
 
   .bss-glow-blue {
+    background: radial-gradient(ellipse at center, rgb(59 130 246 / 12%), transparent 68%);
+  }
+
+  .dark .bss-glow-blue {
     background: radial-gradient(ellipse at center, rgb(53 106 255 / 24%), transparent 68%);
   }
 }

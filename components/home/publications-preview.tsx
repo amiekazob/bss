@@ -12,7 +12,7 @@ export async function PublicationsPreview() {
   if (publications.length === 0) return null;
 
   return (
-    <section className="border-y border-white/6 bg-[#0d0315] py-20 text-white sm:py-24 lg:py-32">
+    <section className="border-y border-border bg-background py-20 text-foreground sm:py-24 lg:py-32 dark:border-white/6 dark:bg-[#0d0315] dark:text-white">
       <Container>
         <Reveal>
           <SectionHeader
@@ -41,14 +41,14 @@ export async function PublicationsPreview() {
                   <FileText className="size-3" aria-hidden="true" />
                   {publication.type.replace(/-/g, " ")}
                 </span>
-                <h3 className="mt-3 text-lg leading-snug font-bold text-slate-100">
+                <h3 className="mt-3 text-lg leading-snug font-bold text-foreground dark:text-slate-100">
                   {publication.title}
                 </h3>
-                <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-500">
+                <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground dark:text-slate-500">
                   {publication.excerpt}
                 </p>
                 {publication.publishedAt ? (
-                  <span className="mt-4 text-xs font-medium text-slate-600">
+                  <span className="mt-4 text-xs font-medium text-muted-foreground dark:text-slate-600">
                     {formatDate(publication.publishedAt)}
                   </span>
                 ) : null}

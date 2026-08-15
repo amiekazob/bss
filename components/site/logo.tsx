@@ -26,7 +26,7 @@ export function Logo({ className, tone = "default" }: { className?: string; tone
         <span
           className={cn(
             "text-sm font-extrabold tracking-tight",
-            inverse ? "text-white" : "text-foreground",
+            inverse ? "text-foreground dark:text-white" : "text-foreground",
           )}
         >
           {siteConfig.shortName}
@@ -34,7 +34,7 @@ export function Logo({ className, tone = "default" }: { className?: string; tone
         <span
           className={cn(
             "hidden truncate text-[11px] font-medium sm:block",
-            inverse ? "text-slate-500" : "text-muted-foreground",
+            inverse ? "text-muted-foreground dark:text-slate-500" : "text-muted-foreground",
           )}
         >
           Bangladesh Semiconductor Society
