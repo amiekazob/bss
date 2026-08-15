@@ -1,4 +1,27 @@
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://bdsemiconductor.org";
+const fallbackSiteUrl = "https://bdsemiconductor.org";
+
+function resolveSiteUrl(): string {
+  const candidates = [
+    process.env.NEXT_PUBLIC_SITE_URL,
+    process.env.NEXT_PUBLIC_VERCEL_URL
+      ? `https://${process.env.NEXT_PUBLIC_VERCEL_URL}`
+      : undefined,
+  ];
+
+  for (const candidate of candidates) {
+    const trimmed = candidate?.trim();
+    if (!trimmed) continue;
+    try {
+      return new URL(trimmed).toString().replace(/\/+$/, "");
+    } catch {
+      continue;
+    }
+  }
+
+  return fallbackSiteUrl;
+}
+
+const siteUrl = resolveSiteUrl();
 
 export const siteConfig = {
   name: "Bangladesh Semiconductor Society",
