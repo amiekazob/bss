@@ -9,6 +9,8 @@ import { Reveal } from "@/components/site/reveal";
 import type { Publication, PublicationType } from "@/content/schema";
 import { getPublishedPublications } from "@/lib/content";
 import { formatDate } from "@/lib/format";
+import { StructuredSectionCards } from "@/components/site/structured-section-page";
+import { structuredSections } from "@/content/structured-sections";
 
 export const metadata: Metadata = {
   title: "Publications",
@@ -46,12 +48,15 @@ export default async function PublicationsPage() {
       <PageHeader
         eyebrow="Publications"
         title="Publications & knowledge"
-        description="Journals, papers, reports and resources that advance semiconductor knowledge in Bangladesh."
+        description={structuredSections.publications.description}
       />
       <section className="relative overflow-hidden bg-background py-14 sm:py-16 dark:bg-[#0d0315]">
         <div aria-hidden="true" className="bss-glow-violet pointer-events-none absolute bottom-[-16rem] left-1/2 size-[34rem] -translate-x-1/2 blur-3xl" />
         <Container className="relative">
           <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Publications" }]} />
+          <div className="mt-10">
+            <StructuredSectionCards section={structuredSections.publications} />
+          </div>
           {publications.length === 0 ? (
             <div className="bss-glass mt-10 rounded-[1.5rem] p-12 text-center">
               <FileText className="mx-auto size-8 text-muted-foreground" aria-hidden="true" />

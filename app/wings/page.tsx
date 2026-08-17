@@ -25,7 +25,7 @@ export default async function WingsPage() {
       <PageHeader
         eyebrow="Organisational structure"
         title="Wings & Divisions"
-        description="Five connected wings carry the society's work from advanced research and education to policy, events and industry. Each wing is led by a dean and organised into specialist divisions."
+        description="Bangladesh Semiconductor Society is organised into five strategic Wings, each comprising specialised Divisions dedicated to advancing specific areas of semiconductor science, technology, education, industry, policy, and ecosystem development."
       />
       <section className="relative overflow-hidden bg-background py-16 sm:py-20 dark:bg-[#0d0315]">
         <div aria-hidden="true" className="bss-glow-blue pointer-events-none absolute bottom-[-14rem] left-1/2 size-[34rem] -translate-x-1/2 blur-3xl" />

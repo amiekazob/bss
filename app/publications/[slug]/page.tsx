@@ -11,13 +11,18 @@ import { Reveal } from "@/components/site/reveal";
 import { getPublicationBySlug } from "@/lib/content";
 import { formatDate } from "@/lib/format";
 import { siteConfig } from "@/lib/site";
+import { getStructuredDetail, structuredSections } from "@/content/structured-sections";
+import { StructuredDetailPage } from "@/components/site/structured-detail-page";
 
 export async function generateMetadata({
   params,
 }: PageProps<"/publications/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const publication = await getPublicationBySlug(slug);
-  if (!publication) return {};
+  if (!publication) {
+    const detail = getStructuredDetail("publications", slug);
+    return detail ? { title: detail.title, description: structuredSections.publications.description, alternates: { canonical: `/publications/${slug}` } } : {};
+  }
 
   return {
     title: publication.title,
@@ -64,7 +69,11 @@ async function PublicationContent({
 }) {
   const { slug } = await params;
   const publication = await getPublicationBySlug(slug);
-  if (!publication) notFound();
+  if (!publication) {
+    const detail = getStructuredDetail("publications", slug);
+    if (!detail) notFound();
+    return <StructuredDetailPage title={detail.title} items={detail.items} description={structuredSections.publications.description} />;
+  }
 
   const articleJsonLd = {
     "@context": "https://schema.org",

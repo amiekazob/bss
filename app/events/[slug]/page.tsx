@@ -12,13 +12,18 @@ import { Button } from "@/components/ui/button";
 import { getEventBySlug } from "@/lib/content";
 import { formatDate } from "@/lib/format";
 import { siteConfig } from "@/lib/site";
+import { getStructuredDetail, structuredSections } from "@/content/structured-sections";
+import { StructuredDetailPage } from "@/components/site/structured-detail-page";
 
 export async function generateMetadata({
   params,
 }: PageProps<"/events/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const event = await getEventBySlug(slug);
-  if (!event) return {};
+  if (!event) {
+    const detail = getStructuredDetail("events", slug);
+    return detail ? { title: detail.title, description: structuredSections.events.description, alternates: { canonical: `/events/${slug}` } } : {};
+  }
 
   return {
     title: event.title,
@@ -63,7 +68,11 @@ async function EventContent({
 }) {
   const { slug } = await params;
   const event = await getEventBySlug(slug);
-  if (!event) notFound();
+  if (!event) {
+    const detail = getStructuredDetail("events", slug);
+    if (!detail) notFound();
+    return <StructuredDetailPage title={detail.title} items={detail.items} description={structuredSections.events.description} />;
+  }
 
   const eventJsonLd = {
     "@context": "https://schema.org",

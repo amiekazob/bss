@@ -5,19 +5,26 @@ import { PageHeader } from "@/components/site/page-header";
 import { Reveal } from "@/components/site/reveal";
 
 type AboutPageProps = {
+  eyebrow?: string;
   title: string;
   description: string;
   children: React.ReactNode;
 };
 
-export function AboutPage({ title, description, children }: AboutPageProps) {
+export function AboutPage({ eyebrow = "About BSS", title, description, children }: AboutPageProps) {
   return (
     <>
-      <PageHeader eyebrow="About BSS" title={title} description={description} />
+      <PageHeader eyebrow={eyebrow} title={title} description={description} />
       <section className="relative overflow-hidden bg-background py-14 sm:py-16 dark:bg-[#0d0315]">
         <div aria-hidden="true" className="bss-glow-violet pointer-events-none absolute bottom-[-16rem] left-1/2 size-[34rem] -translate-x-1/2 blur-3xl" />
         <Container className="relative">
-          <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "About BSS", href: "/about" }, { label: title }]} />
+          <Breadcrumbs
+            items={
+              eyebrow === title
+                ? [{ label: "Home", href: "/" }, { label: title }]
+                : [{ label: "Home", href: "/" }, { label: eyebrow, href: eyebrow === "About BSS" ? "/about" : undefined }, { label: title }]
+            }
+          />
           <div className="mt-10">{children}</div>
         </Container>
       </section>
