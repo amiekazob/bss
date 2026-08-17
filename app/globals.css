@@ -231,4 +231,210 @@
   .dark .bss-glow-blue {
     background: radial-gradient(ellipse at center, rgb(53 106 255 / 24%), transparent 68%);
   }
+
+  .bss-chip-visual {
+    overflow: visible;
+  }
+
+  .bss-chip-visual .bss-chip-grid {
+    animation: bss-chip-grid-breathe 9s ease-in-out infinite;
+  }
+
+  .bss-chip-visual .bss-chip-orbit {
+    animation: bss-chip-dash-flow 14s linear infinite;
+  }
+
+  .bss-chip-visual .bss-chip-trace {
+    stroke-dasharray: 2 10;
+    animation: bss-chip-dash-flow 2.8s linear infinite;
+  }
+
+  .bss-chip-visual .bss-chip-node {
+    animation: bss-chip-node-breathe 3.8s ease-in-out infinite;
+  }
+
+  .bss-chip-visual .bss-chip-node-1,
+  .bss-chip-visual .bss-chip-node-3 {
+    animation-delay: 0.9s;
+  }
+
+  .bss-chip-visual .bss-chip-node-2 {
+    animation-delay: 1.8s;
+  }
+
+  .bss-chip-visual .bss-chip-node-4 {
+    animation-delay: 2.7s;
+  }
+
+  .bss-chip-visual .bss-chip-pad,
+  .bss-chip-visual .bss-chip-pad-outline {
+    animation: bss-chip-pad-pulse 3.8s ease-in-out infinite;
+  }
+
+  .bss-chip-visual .bss-chip-node-1 .bss-chip-pad,
+  .bss-chip-visual .bss-chip-node-1 .bss-chip-pad-outline,
+  .bss-chip-visual .bss-chip-node-3 .bss-chip-pad,
+  .bss-chip-visual .bss-chip-node-3 .bss-chip-pad-outline {
+    animation-delay: 0.9s;
+  }
+
+  .bss-chip-visual .bss-chip-node-2 .bss-chip-pad,
+  .bss-chip-visual .bss-chip-node-2 .bss-chip-pad-outline {
+    animation-delay: 1.8s;
+  }
+
+  .bss-chip-visual .bss-chip-node-4 .bss-chip-pad,
+  .bss-chip-visual .bss-chip-node-4 .bss-chip-pad-outline {
+    animation-delay: 2.7s;
+  }
+
+  .bss-chip-visual .bss-chip-signal {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: bss-chip-signal-pulse 2.8s ease-in-out infinite;
+  }
+
+  .bss-chip-visual .bss-chip-signal-1,
+  .bss-chip-visual .bss-chip-signal-3 {
+    animation-delay: 1.4s;
+  }
+
+  .bss-chip-visual .bss-chip-signal-2,
+  .bss-chip-visual .bss-chip-signal-4 {
+    animation-delay: 2.1s;
+  }
+
+  .bss-chip-visual .bss-chip-pin {
+    animation: bss-chip-pin-glint 4.5s ease-in-out infinite;
+  }
+
+  .bss-chip-visual .bss-chip-core {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: bss-chip-core-breathe 4.6s ease-in-out infinite;
+  }
+
+  .bss-chip-visual .bss-chip-die-ring {
+    stroke-dasharray: 3 11;
+    animation: bss-chip-dash-flow 10s linear infinite reverse;
+  }
+
+  .bss-chip-visual .bss-chip-scan {
+    animation: bss-chip-scan 3.8s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  }
+
+  .bss-chip-visual .bss-chip-core-pulse {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: bss-chip-core-pulse 3.8s ease-out infinite;
+  }
+
+  @keyframes bss-chip-dash-flow {
+    to {
+      stroke-dashoffset: -48;
+    }
+  }
+
+  @keyframes bss-chip-grid-breathe {
+    0%,
+    100% {
+      opacity: 0.22;
+    }
+    50% {
+      opacity: 0.42;
+    }
+  }
+
+  @keyframes bss-chip-node-breathe {
+    0%,
+    100% {
+      opacity: 0.82;
+    }
+    50% {
+      opacity: 1;
+    }
+  }
+
+  @keyframes bss-chip-pad-pulse {
+    0%,
+    100% {
+      opacity: 0.7;
+    }
+    50% {
+      opacity: 1;
+    }
+  }
+
+  @keyframes bss-chip-signal-pulse {
+    0%,
+    100% {
+      opacity: 0.35;
+      transform: scale(0.7);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1.55);
+    }
+  }
+
+  @keyframes bss-chip-pin-glint {
+    0%,
+    100% {
+      opacity: 0.45;
+    }
+    50% {
+      opacity: 0.9;
+    }
+  }
+
+  @keyframes bss-chip-core-breathe {
+    0%,
+    100% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.012);
+    }
+  }
+
+  @keyframes bss-chip-scan {
+    0%,
+    14% {
+      opacity: 0;
+      transform: translateY(0);
+    }
+    28% {
+      opacity: 0.95;
+    }
+    72% {
+      opacity: 0.95;
+    }
+    88%,
+    100% {
+      opacity: 0;
+      transform: translateY(93px);
+    }
+  }
+
+  @keyframes bss-chip-core-pulse {
+    0%,
+    100% {
+      opacity: 0.15;
+      transform: scale(0.88);
+    }
+    55% {
+      opacity: 0.65;
+      transform: scale(1.08);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bss-chip-visual *,
+    .bss-chip-visual *::before,
+    .bss-chip-visual *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+    }
+  }
 }
