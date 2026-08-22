@@ -190,3 +190,15 @@ export const slideSchema = z.object({
 });
 
 export type Slide = z.infer<typeof slideSchema>;
+
+export const fellowshipTypeSchema = z.object({
+  id: slugSchema,
+  slug: slugSchema,
+  title: z.string().min(1),
+  description: z.string().min(1),
+  paragraphs: z.array(z.string().min(1)).min(1),
+  benefits: z.array(z.string().min(1)).min(1),
+  eligibility: z.array(z.string().min(1)).min(1),
+});
+
+export type FellowshipType = z.infer<typeof fellowshipTypeSchema>;

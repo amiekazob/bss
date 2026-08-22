@@ -1,7 +1,67 @@
 import type { Metadata } from "next";
-import { StructuredSectionPage } from "@/components/site/structured-section-page";
-import { structuredSections } from "@/content/structured-sections";
+import Link from "next/link";
+import type { Route } from "next";
+import { ArrowRight, BookOpen } from "lucide-react";
+import { Breadcrumbs } from "@/components/site/breadcrumbs";
+import { Container } from "@/components/site/container";
+import { PageHeader } from "@/components/site/page-header";
+import { Reveal } from "@/components/site/reveal";
+import { structuredSlug, structuredSections } from "@/content/structured-sections";
 
-export const metadata: Metadata = { title: "Resources", description: structuredSections.resources.description, alternates: { canonical: "/more/resources" } };
+export const metadata: Metadata = {
+  title: "Resources",
+  description: structuredSections.resources.description,
+  alternates: { canonical: "/more/resources" },
+};
 
-export default function ResourcesPage() { return <StructuredSectionPage section={structuredSections.resources} />; }
+export default function ResourcesPage() {
+  const section = structuredSections.resources;
+  const groups = section.sections.map(([title, items]) => ({
+    slug: structuredSlug(title),
+    title,
+    items,
+  }));
+
+  return (
+    <>
+      <PageHeader eyebrow="Resources" title="Resources" description={section.description} />
+      <section className="bg-white py-14 sm:py-16">
+        <Container>
+          <Breadcrumbs
+            items={[
+              { label: "Home", href: "/" },
+              { label: "More", href: "/more" },
+              { label: "Resources" },
+            ]}
+          />
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {groups.map((group, index) => (
+              <Reveal key={group.slug} delay={(index % 3) * 0.05}>
+                <Link
+                  href={`/more/resources/${group.slug}` as Route}
+                  className="group bss-glass flex h-full flex-col rounded-[1.25rem] p-6 transition-all hover:-translate-y-0.5 hover:border-violet-300/40"
+                >
+                  <span className="flex size-10 items-center justify-center rounded-xl border border-violet-300/30 bg-violet-50 text-violet-700">
+                    <BookOpen className="size-5" aria-hidden="true" />
+                  </span>
+                  <h2 className="mt-4 text-base leading-snug font-bold text-foreground">
+                    {group.title}
+                  </h2>
+                  <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
+                    {group.items.length > 0
+                      ? `Explore ${group.title.toLowerCase()} from the society.`
+                      : "Resources in this area will be published as they become available."}
+                  </p>
+                  <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-violet-700">
+                    Explore
+                    <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                  </span>
+                </Link>
+              </Reveal>
+            ))}
+          </div>
+        </Container>
+      </section>
+    </>
+  );
+}

@@ -31,8 +31,8 @@ export default async function WingOgImage({
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "#0d1526",
-          color: "#5eead4",
+          background: "#ffffff",
+          color: "#7c3aed",
           fontSize: 40,
           fontWeight: 800,
         }}
@@ -53,12 +53,12 @@ export default async function WingOgImage({
           flexDirection: "column",
           justifyContent: "center",
           padding: 80,
-          background: "linear-gradient(135deg, #0d1526 0%, #131b2d 55%, #0c2a30 100%)",
+          background: "#ffffff",
         }}
       >
         <div
           style={{
-            color: "#5eead4",
+            color: "#7c3aed",
             fontSize: 24,
             letterSpacing: 6,
             textTransform: "uppercase",
@@ -70,7 +70,7 @@ export default async function WingOgImage({
         <div
           style={{
             marginTop: 24,
-            color: "#ffffff",
+            color: "#0f172a",
             fontSize: 64,
             fontWeight: 800,
             lineHeight: 1.15,
@@ -87,8 +87,8 @@ export default async function WingOgImage({
             gap: 16,
           }}
         >
-          <div style={{ width: 56, height: 4, borderRadius: 2, background: "#2dd4bf" }} />
-          <div style={{ color: "#94a3b8", fontSize: 26 }}>
+          <div style={{ width: 56, height: 4, borderRadius: 2, background: "#7c3aed" }} />
+          <div style={{ color: "#475569", fontSize: 26 }}>
             {wing.divisions.length} divisions · {siteConfig.name}
           </div>
         </div>

@@ -9,7 +9,7 @@ import {
 } from "@/lib/content";
 import { siteConfig } from "@/lib/site";
 
-const excludedPaths = new Set(["/search", "/membership/apply"]);
+const excludedPaths = new Set(["/search"]);
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   "use cache";

@@ -156,7 +156,7 @@ async function EventContent({
                 </dl>
                 <div className="mt-auto border-t border-border pt-6">
                   <Button
-                    render={<Link href={"/membership/apply" as Route} />}
+                    render={<Link href={"/contact" as Route} />}
                     className="w-full rounded-lg bg-violet-500 text-white hover:bg-violet-400"
                   >
                     <Ticket className="size-4" aria-hidden="true" />

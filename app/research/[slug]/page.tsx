@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ProgrammePageView } from "@/components/site/programme-page";
 import { StructuredDetailPage } from "@/components/site/structured-detail-page";
+import { UpdatesListing } from "@/components/site/updates-listing";
 import { getProgrammePageBySlug } from "@/lib/content";
 import { getStructuredDetail, getStructuredParams, structuredSections } from "@/content/structured-sections";
 
@@ -11,6 +12,13 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/research/[slug]">): Promise<Metadata> {
   const { slug } = await params;
+  if (slug === "research-updates") {
+    return {
+      title: "Research Updates",
+      description: structuredSections.research.description,
+      alternates: { canonical: "/research/research-updates" },
+    };
+  }
   const programme = await getProgrammePageBySlug(slug);
   const detail = getStructuredDetail("research", slug);
   const title = programme?.title ?? detail?.title;
@@ -25,6 +33,9 @@ export async function generateMetadata({ params }: PageProps<"/research/[slug]">
 
 export default async function ResearchDetailPage({ params }: PageProps<"/research/[slug]">) {
   const { slug } = await params;
+  if (slug === "research-updates") {
+    return <UpdatesListing root="research" />;
+  }
   const programme = await getProgrammePageBySlug(slug);
   if (programme) {
     return (

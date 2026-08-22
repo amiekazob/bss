@@ -1,6 +1,7 @@
 import { cacheLife, cacheTag } from "next/cache";
 import { articles as articleData } from "@/content/articles";
 import { events } from "@/content/events";
+import { fellowshipTypes } from "@/content/fellowship";
 import { navigationSections, utilityNavigation } from "@/content/navigation";
 import { news } from "@/content/news";
 import { people } from "@/content/people";
@@ -13,6 +14,7 @@ import type {
   Division,
   Event,
   EventStatus,
+  FellowshipType,
   News,
   Person,
   ProgrammePage,
@@ -253,6 +255,22 @@ export async function getArticleBySlug(slug: string): Promise<Article | undefine
   cacheTag(`content:article:${slug}`);
 
   return articleData.find((article) => article.slug === slug);
+}
+
+export async function getAllFellowshipTypes(): Promise<FellowshipType[]> {
+  "use cache";
+  cacheLife("max");
+  cacheTag("content:fellowship");
+
+  return fellowshipTypes;
+}
+
+export async function getFellowshipTypeBySlug(slug: string): Promise<FellowshipType | undefined> {
+  "use cache";
+  cacheLife("max");
+  cacheTag(`content:fellowship:${slug}`);
+
+  return fellowshipTypes.find((type) => type.slug === slug);
 }
 
 export async function getSearchEntries(): Promise<SearchEntry[]> {

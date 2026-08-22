@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ProgrammePageView } from "@/components/site/programme-page";
 import { StructuredDetailPage } from "@/components/site/structured-detail-page";
+import { UpdatesListing } from "@/components/site/updates-listing";
 import { getProgrammePageBySlug } from "@/lib/content";
 import { getStructuredDetail, getStructuredParams, structuredSections } from "@/content/structured-sections";
 
@@ -11,6 +12,13 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/industry/[slug]">): Promise<Metadata> {
   const { slug } = await params;
+  if (slug === "industry-updates") {
+    return {
+      title: "Industry Updates",
+      description: structuredSections.industry.description,
+      alternates: { canonical: "/industry/industry-updates" },
+    };
+  }
   const programme = await getProgrammePageBySlug(slug);
   const detail = getStructuredDetail("industry", slug);
   const title = programme?.title ?? detail?.title;
@@ -25,6 +33,9 @@ export async function generateMetadata({ params }: PageProps<"/industry/[slug]">
 
 export default async function IndustryDetailPage({ params }: PageProps<"/industry/[slug]">) {
   const { slug } = await params;
+  if (slug === "industry-updates") {
+    return <UpdatesListing root="industry" />;
+  }
   const programme = await getProgrammePageBySlug(slug);
   if (programme) {
     return (
