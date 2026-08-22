@@ -1,17 +1,21 @@
 import { cacheLife, cacheTag } from "next/cache";
+import { articles as articleData } from "@/content/articles";
 import { events } from "@/content/events";
 import { navigationSections, utilityNavigation } from "@/content/navigation";
 import { news } from "@/content/news";
 import { people } from "@/content/people";
+import { programmePages } from "@/content/programmes";
 import { publications } from "@/content/publications";
 import { getDivisionHref, getWingHref, wings } from "@/content/wings";
 import { searchEntrySchema } from "@/content/schema";
 import type {
+  Article,
   Division,
   Event,
   EventStatus,
   News,
   Person,
+  ProgrammePage,
   Publication,
   SearchEntry,
   Section,
@@ -227,6 +231,30 @@ export async function getAllNews(): Promise<News[]> {
   return news;
 }
 
+export async function getProgrammePageBySlug(slug: string): Promise<ProgrammePage | undefined> {
+  "use cache";
+  cacheLife("max");
+  cacheTag(`content:programme:${slug}`);
+
+  return programmePages.find((programme) => programme.slug === slug);
+}
+
+export async function getAllArticles(): Promise<Article[]> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("content:articles");
+
+  return articleData;
+}
+
+export async function getArticleBySlug(slug: string): Promise<Article | undefined> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag(`content:article:${slug}`);
+
+  return articleData.find((article) => article.slug === slug);
+}
+
 export async function getSearchEntries(): Promise<SearchEntry[]> {
   "use cache";
   cacheLife("hours");
@@ -284,7 +312,15 @@ export async function getSearchEntries(): Promise<SearchEntry[]> {
       type: "publication",
     }));
 
+  const articleEntries = articleData.map<SearchEntry>((article) => ({
+    id: article.id,
+    title: article.title,
+    description: article.excerpt,
+    href: `/news/${article.slug}`,
+    type: "article",
+  }));
+
   return searchEntrySchema
     .array()
-    .parse([...sectionEntries, ...wingEntries, ...eventEntries, ...publicationEntries]);
+    .parse([...sectionEntries, ...wingEntries, ...eventEntries, ...publicationEntries, ...articleEntries]);
 }

@@ -24,7 +24,7 @@ export function SectionHeader({
       )}
     >
       <div className={cn("max-w-2xl", centered && "mx-auto")}>
-        <p className="text-xs font-bold tracking-[0.18em] text-violet-600 uppercase dark:text-violet-300">
+        <p className="text-xs font-bold tracking-[0.18em] text-violet-600 uppercase">
           {eyebrow}
         </p>
         <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-foreground text-balance sm:text-4xl">

@@ -77,8 +77,7 @@ export default async function ContentPage({ params }: PageProps<"/[...slug]">) {
           page.kind === "section" ? page.section.description : page.item.description
         }
       />
-      <section className="relative overflow-hidden bg-background py-14 sm:py-16 dark:bg-[#0d0315]">
-        <div aria-hidden="true" className="bss-glow-violet pointer-events-none absolute bottom-[-16rem] left-1/2 size-[34rem] -translate-x-1/2 blur-3xl" />
+      <section className="relative overflow-hidden bg-background py-14 sm:py-16">
         <Container className="relative">
           <Breadcrumbs items={breadcrumbs} />
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -88,19 +87,19 @@ export default async function ContentPage({ params }: PageProps<"/[...slug]">) {
                   href={item.href as Route}
                   className="group bss-glass flex h-full flex-col rounded-[1.25rem] p-6 transition-all hover:-translate-y-0.5 hover:border-violet-300/25"
                 >
-                  <h2 className="text-base leading-snug font-bold text-foreground dark:text-slate-100">
+                  <h2 className="text-base leading-snug font-bold text-foreground">
                     {item.title}
                   </h2>
                   {item.description ? (
-                    <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground dark:text-slate-500">
+                    <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
                       {item.description}
                     </p>
                   ) : (
-                    <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground dark:text-slate-500">
+                    <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
                       Part of the {page.section.title} programme of the society.
                     </p>
                   )}
-                  <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-violet-700 dark:text-violet-300">
+                  <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-violet-700">
                     Learn more
                     <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
                   </span>
@@ -110,11 +109,11 @@ export default async function ContentPage({ params }: PageProps<"/[...slug]">) {
           </div>
           <Reveal delay={0.1}>
             <div className="bss-glass mt-10 rounded-[1.5rem] p-8 text-center">
-              <p className="mx-auto max-w-xl text-sm leading-relaxed text-muted-foreground dark:text-slate-400">
+              <p className="mx-auto max-w-xl text-sm leading-relaxed text-muted-foreground">
                 Questions about this area? Contact the society at{" "}
                 <a
                   href={`mailto:${siteConfig.contact.email}`}
-                  className="font-semibold text-violet-700 hover:underline dark:text-violet-300"
+                  className="font-semibold text-violet-700 hover:underline"
                 >
                   {siteConfig.contact.email}
                 </a>{" "}

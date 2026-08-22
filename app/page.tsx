@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
-import { AboutPreview } from "@/components/home/about-preview";
-import { CtaBand } from "@/components/home/cta-band";
-import { DomainsGrid } from "@/components/home/domains-grid";
-import { EventsPreview } from "@/components/home/events-preview";
-import { Hero } from "@/components/home/hero";
-import { PublicationsPreview } from "@/components/home/publications-preview";
-import { WingsGrid } from "@/components/home/wings-grid";
-import { getAllWings } from "@/lib/content";
+import { BecomePartCta } from "@/components/home/become-part-cta";
+import { EducationSection } from "@/components/home/education-section";
+import { EventsSection } from "@/components/home/events-section";
+import { FellowshipCta } from "@/components/home/fellowship-cta";
+import { FounderMessage } from "@/components/home/founder-message";
+import { GlobalEngagementSection } from "@/components/home/global-engagement-section";
+import { HeroSlider } from "@/components/home/hero-slider";
+import { IndustrySection } from "@/components/home/industry-section";
+import { NewsSection } from "@/components/home/news-section";
+import { PublicationsSection } from "@/components/home/publications-section";
+import { ResearchSection } from "@/components/home/research-section";
 import { siteConfig } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -32,9 +35,7 @@ const websiteJsonLd = {
   },
 };
 
-export default async function HomePage() {
-  const wings = await getAllWings();
-
+export default function HomePage() {
   return (
     <>
       <script
@@ -43,13 +44,17 @@ export default async function HomePage() {
           __html: JSON.stringify(websiteJsonLd).replace(/</g, "\\u003c"),
         }}
       />
-      <Hero wings={wings} />
-      <AboutPreview />
-      <WingsGrid wings={wings} />
-      <DomainsGrid />
-      <EventsPreview />
-      <PublicationsPreview />
-      <CtaBand />
+      <HeroSlider />
+      <FounderMessage />
+      <ResearchSection />
+      <EducationSection />
+      <IndustrySection />
+      <NewsSection />
+      <PublicationsSection />
+      <EventsSection />
+      <GlobalEngagementSection />
+      <FellowshipCta />
+      <BecomePartCta />
     </>
   );
 }

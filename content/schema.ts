@@ -126,7 +126,41 @@ export const searchEntrySchema = z.object({
   title: z.string().min(1),
   description: z.string(),
   href: hrefSchema,
-  type: z.enum(["section", "navigation", "wing", "division", "event", "publication"]),
+  type: z.enum(["section", "navigation", "wing", "division", "event", "publication", "article"]),
+});
+
+export const programmeSectionSchema = z.object({
+  heading: z.string().min(1),
+  paragraphs: z.array(z.string().min(1)).optional(),
+  bullets: z.array(z.string().min(1)).optional(),
+});
+
+export const programmePageSchema = z.object({
+  id: slugSchema,
+  slug: slugSchema,
+  title: z.string().min(1),
+  tagline: z.string().min(1),
+  description: z.string().min(1),
+  pathway: z.string().optional(),
+  sections: z.array(programmeSectionSchema).min(1),
+});
+
+export const articleCategorySchema = z.enum([
+  "news",
+  "research",
+  "education",
+  "industry",
+  "publication",
+  "global",
+]);export const articleSchema = z.object({
+  id: slugSchema,
+  slug: slugSchema,
+  kicker: z.string().min(1),
+  title: z.string().min(1),
+  date: dateSchema,
+  excerpt: z.string().min(1),
+  category: articleCategorySchema,
+  body: z.array(programmeSectionSchema).min(1),
 });
 
 export type NavigationLink = z.infer<typeof navigationLinkSchema>;
@@ -141,3 +175,18 @@ export type Publication = z.infer<typeof publicationSchema>;
 export type Person = z.infer<typeof personSchema>;
 export type News = z.infer<typeof newsSchema>;
 export type SearchEntry = z.infer<typeof searchEntrySchema>;
+export type ProgrammeSection = z.infer<typeof programmeSectionSchema>;
+export type ProgrammePage = z.infer<typeof programmePageSchema>;
+export type ArticleCategory = z.infer<typeof articleCategorySchema>;
+export type Article = z.infer<typeof articleSchema>;
+
+export const slideSchema = z.object({
+  id: slugSchema,
+  eyebrow: z.string().min(1),
+  title: z.string().min(1),
+  subtitle: z.string().min(1),
+  image: z.string().min(1),
+  imageAlt: z.string().min(1),
+});
+
+export type Slide = z.infer<typeof slideSchema>;

@@ -23,6 +23,7 @@ const typeLabels: Record<SearchEntry["type"], string> = {
   division: "Division",
   event: "Event",
   publication: "Publication",
+  article: "Article",
 };
 
 export function SearchDialog({ open, onOpenChange }: SearchDialogProps) {

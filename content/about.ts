@@ -54,4 +54,24 @@ export const aboutContent = {
     ["Lemon Mia", "Member"],
     ["Md. Maksudul Islam Masum", "Member"],
   ],
+  founderMessage: {
+    title: "Message from the Founder and President",
+    message:
+      "The semiconductor industry will shape the future of technology and global innovation. I founded the Bangladesh Semiconductor Society (BSS) with a vision to build a strong, research-driven and globally connected semiconductor ecosystem in Bangladesh. Through BSS, we seek to nurture talent, advance research, foster innovation, and connect Bangladesh with the global semiconductor community.",
+    name: "Md. Samiul Alam Shajal",
+    role: "Founder and President",
+    organization: "Bangladesh Semiconductor Society",
+  },
+  founder: {
+    title: "A Vision for Bangladesh's Semiconductor Future",
+    name: "Samiul Alam Shajal",
+    role: "Founder & President, Bangladesh Semiconductor Society",
+    photo: "/images/founder.png",
+    paragraphs: [
+      "Samiul Alam Shajal, Founder & President of the Bangladesh Semiconductor Society (BSS), is an institution-builder whose work has been shaped by a broader vision of advancing technology, research, education, innovation, and professional development in Bangladesh.",
+      "His journey in technology-focused institution building began with a recognition that emerging technologies require more than individual expertise or isolated projects. They require institutions that can develop knowledge, nurture talent, support research, encourage innovation, and create lasting professional communities.",
+      "Before founding the Bangladesh Semiconductor Society, Samiul had already been engaged in establishing institutions across several important areas of technology and education. He founded the Bangladesh Artificial Intelligence Foundation, dedicated to advancing artificial intelligence research, development, education, and responsible technological innovation. He also founded the Institute of STEM Bangladesh, established to promote STEM education, research, innovation, and professional development. In addition, he founded the Institution of Cyber Security and Digital Infrastructure Bangladesh, with a focus on cybersecurity, digital infrastructure, technological resilience, and the development of a secure digital ecosystem.",
+      "These experiences shaped a broader conviction: Bangladesh's technological advancement requires not only talented individuals and successful projects, but also enduring institutions capable of developing knowledge, human capital, research capacity, professional communities, and long-term technological capabilities.",
+    ],
+  },
 } as const;

@@ -10,10 +10,10 @@ import { getDivisionHref, getWingHref } from "@/content/wings";
 import { cn } from "@/lib/utils";
 
 const navItemClass =
-  "flex h-10 items-center gap-1 rounded-md px-2 text-[10px] font-semibold tracking-tight text-muted-foreground transition-colors outline-none hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring data-[popup-open]:bg-muted data-[popup-open]:text-foreground xl:text-[11px] dark:text-slate-400 dark:hover:bg-white/8 dark:hover:text-white dark:data-[popup-open]:bg-white/8";
+  "flex h-10 items-center gap-1 rounded-md px-2 text-[10px] font-semibold tracking-tight text-muted-foreground transition-colors outline-none hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring data-[popup-open]:bg-muted data-[popup-open]:text-foreground xl:text-[11px]";
 
 const panelClass =
-  "rounded-2xl border bg-popover p-2 shadow-xl outline-none transition-[opacity,scale] duration-150 data-starting-style:scale-95 data-starting-style:opacity-0 data-ending-style:scale-95 data-ending-style:opacity-0 dark:border-white/10 dark:bg-[#1b0a29] dark:shadow-[0_20px_70px_rgb(55_10_85_/_40%)]";
+  "rounded-2xl border bg-popover p-2 shadow-xl outline-none transition-[opacity,scale] duration-150 data-starting-style:scale-95 data-starting-style:opacity-0 data-ending-style:scale-95 data-ending-style:opacity-0";
 
 function isActive(href: string, pathname: string) {
   return href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
@@ -27,7 +27,7 @@ function SectionPanel({ section }: { section: Section }) {
           key={item.id}
           closeOnClick
           render={<Link href={item.href as Route} />}
-          className="rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition-colors outline-none hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring dark:text-slate-400 dark:hover:bg-white/8 dark:hover:text-white"
+          className="rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition-colors outline-none hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
         >
           {item.title}
         </NavigationMenu.Link>
@@ -35,7 +35,7 @@ function SectionPanel({ section }: { section: Section }) {
       <NavigationMenu.Link
         closeOnClick
         render={<Link href={section.href as Route} />}
-        className="col-span-2 mt-1 flex items-center justify-between rounded-lg bg-accent/70 px-3 py-2.5 text-sm font-semibold text-accent-foreground transition-colors outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring dark:bg-violet-400/10 dark:text-violet-100 dark:hover:bg-violet-400/15"
+        className="col-span-2 mt-1 flex items-center justify-between rounded-lg bg-accent/70 px-3 py-2.5 text-sm font-semibold text-accent-foreground transition-colors outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring"
       >
         View {section.title}
         <ArrowRight className="size-4" aria-hidden="true" />
@@ -62,22 +62,22 @@ function WingsPanel({ wings }: { wings: Wing[] }) {
       </div>
       <div className="grid grid-cols-2 gap-2 pb-2 lg:grid-cols-3">
         {wings.map((wing) => (
-          <div key={wing.id} className="rounded-xl border bg-card p-3 dark:border-white/8 dark:bg-white/[0.025]">
+          <div key={wing.id} className="rounded-xl border bg-card p-3">
             <NavigationMenu.Link
               closeOnClick
               render={<Link href={getWingHref(wing.id) as Route} />}
-              className="block rounded-md text-sm font-semibold text-foreground transition-colors outline-none hover:text-primary focus-visible:ring-2 focus-visible:ring-ring dark:text-slate-100 dark:hover:text-violet-200"
+              className="block rounded-md text-sm font-semibold text-foreground transition-colors outline-none hover:text-primary focus-visible:ring-2 focus-visible:ring-ring"
             >
               {wing.title}
             </NavigationMenu.Link>
-            <p className="mt-0.5 text-[11px] text-muted-foreground dark:text-slate-500">{wing.deanTitle}</p>
+            <p className="mt-0.5 text-[11px] text-muted-foreground">{wing.deanTitle}</p>
             <ul className="mt-2 space-y-0.5">
               {wing.divisions.map((division) => (
                 <li key={division.id}>
                   <NavigationMenu.Link
                     closeOnClick
                     render={<Link href={getDivisionHref(wing.id, division.id) as Route} />}
-                    className="block rounded-md px-2 py-1 text-xs leading-snug text-muted-foreground transition-colors outline-none hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring dark:text-slate-500 dark:hover:bg-white/8 dark:hover:text-slate-200"
+                    className="block rounded-md px-2 py-1 text-xs leading-snug text-muted-foreground transition-colors outline-none hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
                   >
                     {division.title}
                   </NavigationMenu.Link>

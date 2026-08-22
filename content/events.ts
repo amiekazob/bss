@@ -2,33 +2,20 @@ import { eventSchema } from "@/content/schema";
 
 export const events = eventSchema.array().parse([
   {
-    id: "bss-semiconductor-research-forum",
-    slug: "bss-semiconductor-research-forum",
-    title: "BSS Semiconductor Research Forum",
-    excerpt: "Draft event record for a national forum connecting semiconductor researchers and practitioners.",
+    id: "semiconductor-technology-innovation-forum",
+    slug: "semiconductor-technology-innovation-forum",
+    title: "Semiconductor Technology & Innovation Forum",
+    excerpt:
+      "An open platform for students, researchers, engineers, educators, and industry professionals to explore emerging semiconductor technologies, research opportunities, innovation, and Bangladesh's evolving semiconductor ecosystem.",
     description:
-      "This draft record will become a full event page when the date, programme and registration details are confirmed.",
+      "The Semiconductor Technology & Innovation Forum is envisioned as a platform for bringing together students, researchers, engineers, educators, technology professionals, entrepreneurs, and industry stakeholders to explore the rapidly evolving world of semiconductor technology. The forum will provide an opportunity to discuss emerging technologies, research directions, education, professional development, innovation, and the growing importance of semiconductors in Bangladesh and around the world. Through technical discussions and knowledge exchange, the forum seeks to encourage greater awareness of semiconductor technologies and strengthen connections within Bangladesh's emerging semiconductor community.",
     type: "forum",
-    status: "draft",
-    startDate: "2026-09-15",
+    status: "published",
+    startDate: "2026-08-24",
+    endDate: "2026-08-24",
     location: "Dhaka, Bangladesh",
-    href: "/events/bss-semiconductor-research-forum",
-    tags: ["research", "technology", "community"],
+    href: "/events/semiconductor-technology-innovation-forum",
+    tags: ["technology", "innovation", "research", "community"],
     featured: true,
-  },
-  {
-    id: "semiconductor-skills-workshop",
-    slug: "semiconductor-skills-workshop",
-    title: "Semiconductor Skills Workshop",
-    excerpt: "Draft event record for a practical learning programme focused on semiconductor skills.",
-    description:
-      "This draft record will become a full programme page when the curriculum, instructors and registration details are confirmed.",
-    type: "workshop",
-    status: "draft",
-    startDate: "2026-10-10",
-    location: "Bangladesh",
-    href: "/events/semiconductor-skills-workshop",
-    tags: ["education", "workforce", "skills"],
-    featured: false,
   },
 ]);

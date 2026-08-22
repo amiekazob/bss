@@ -25,8 +25,7 @@ export default async function EventsPage() {
         title="Events & programmes"
         description={structuredSections.events.description}
       />
-      <section className="relative overflow-hidden bg-background py-14 sm:py-16 dark:bg-[#0d0315]">
-        <div aria-hidden="true" className="bss-glow-violet pointer-events-none absolute bottom-[-16rem] left-1/2 size-[34rem] -translate-x-1/2 blur-3xl" />
+      <section className="relative overflow-hidden bg-background py-14 sm:py-16">
         <Container className="relative">
           <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Events" }]} />
           <div className="mt-10">

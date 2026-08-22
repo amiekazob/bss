@@ -50,8 +50,7 @@ export default async function PublicationsPage() {
         title="Publications & knowledge"
         description={structuredSections.publications.description}
       />
-      <section className="relative overflow-hidden bg-background py-14 sm:py-16 dark:bg-[#0d0315]">
-        <div aria-hidden="true" className="bss-glow-violet pointer-events-none absolute bottom-[-16rem] left-1/2 size-[34rem] -translate-x-1/2 blur-3xl" />
+      <section className="relative overflow-hidden bg-background py-14 sm:py-16">
         <Container className="relative">
           <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Publications" }]} />
           <div className="mt-10">
@@ -60,10 +59,10 @@ export default async function PublicationsPage() {
           {publications.length === 0 ? (
             <div className="bss-glass mt-10 rounded-[1.5rem] p-12 text-center">
               <FileText className="mx-auto size-8 text-muted-foreground" aria-hidden="true" />
-              <p className="mt-3 text-sm font-semibold text-foreground dark:text-slate-200">
+              <p className="mt-3 text-sm font-semibold text-foreground">
                 No publications available yet
               </p>
-              <p className="mx-auto mt-1 max-w-sm text-sm text-muted-foreground dark:text-slate-400">
+              <p className="mx-auto mt-1 max-w-sm text-sm text-muted-foreground">
                 The first journal issues, reports and resources will appear here after editorial review.
               </p>
             </div>
@@ -72,8 +71,8 @@ export default async function PublicationsPage() {
               {(Object.keys(grouped) as PublicationType[]).map((type) => (
                 <div key={type}>
                   <div className="flex items-center gap-2.5">
-                    <BookOpen className="size-4 text-violet-600 dark:text-violet-300" aria-hidden="true" />
-                    <h2 className="text-lg font-bold text-foreground dark:text-slate-100">
+                    <BookOpen className="size-4 text-violet-600" aria-hidden="true" />
+                    <h2 className="text-lg font-bold text-foreground">
                       {typeLabels[type]}
                     </h2>
                   </div>
@@ -85,13 +84,13 @@ export default async function PublicationsPage() {
                             href={publication.href as Route}
                             className="group bss-glass flex h-full flex-col rounded-[1.25rem] p-6 transition-all hover:-translate-y-0.5 hover:border-violet-300/25"
                           >
-                            <h3 className="text-base leading-snug font-bold text-foreground dark:text-slate-100">
+                            <h3 className="text-base leading-snug font-bold text-foreground">
                               {publication.title}
                             </h3>
-                            <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground dark:text-slate-500">
+                            <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
                               {publication.excerpt}
                             </p>
-                            <span className="mt-4 flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground dark:text-slate-600">
+                            <span className="mt-4 flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
                               <span>{publication.authors.join(", ")}</span>
                               {publication.publishedAt ? (
                                 <span className="font-medium">{formatDate(publication.publishedAt)}</span>

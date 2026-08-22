@@ -112,10 +112,10 @@ export function MobileNav({ sections }: { sections: Section[] }) {
           </nav>
           <div className="shrink-0 border-t p-4">
             <Button
-              render={<Link href={"/membership/apply" as Route} onClick={() => setOpen(false)} />}
+              render={<Link href={"/fellowship" as Route} onClick={() => setOpen(false)} />}
               className="w-full"
             >
-              Join BSS
+              Become a Fellow
             </Button>
             <Button
               variant="outline"

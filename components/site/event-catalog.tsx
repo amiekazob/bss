@@ -33,7 +33,7 @@ export function EventCatalog({ events }: { events: Event[] }) {
               "rounded-full border px-3 py-1.5 text-xs font-semibold capitalize transition-colors",
               type === filter
                 ? "border-violet-500 bg-violet-500 text-white"
-                : "border-border text-muted-foreground hover:border-violet-300/50 hover:text-foreground dark:border-white/10 dark:text-slate-400 dark:hover:text-slate-200",
+                : "border-border text-muted-foreground hover:border-violet-300/50 hover:text-foreground",
             )}
           >
             {filter === "all" ? "All events" : `${filter}s`}
@@ -43,10 +43,10 @@ export function EventCatalog({ events }: { events: Event[] }) {
       {visible.length === 0 ? (
         <div className="bss-glass mt-8 rounded-[1.5rem] p-12 text-center">
           <CalendarDays className="mx-auto size-8 text-muted-foreground" aria-hidden="true" />
-          <p className="mt-3 text-sm font-semibold text-foreground dark:text-slate-200">
+          <p className="mt-3 text-sm font-semibold text-foreground">
             No events in this category yet
           </p>
-          <p className="mx-auto mt-1 max-w-sm text-sm text-muted-foreground dark:text-slate-400">
+          <p className="mx-auto mt-1 max-w-sm text-sm text-muted-foreground">
             New events are announced as soon as they are confirmed. Check back soon.
           </p>
         </div>
@@ -58,16 +58,16 @@ export function EventCatalog({ events }: { events: Event[] }) {
                 href={event.href as Route}
                 className="group bss-glass flex h-full flex-col rounded-[1.5rem] p-6 transition-all hover:-translate-y-0.5 hover:border-violet-300/25"
               >
-                <span className="inline-flex w-fit items-center rounded-md border border-violet-300/15 bg-violet-50 px-2.5 py-1 text-xs font-bold tracking-wide text-violet-700 uppercase dark:border-violet-300/15 dark:bg-violet-400/8 dark:text-violet-200">
+                <span className="inline-flex w-fit items-center rounded-md border border-violet-300/15 bg-violet-50 px-2.5 py-1 text-xs font-bold tracking-wide text-violet-700 uppercase">
                   {event.type}
                 </span>
-                <h2 className="mt-3 text-lg leading-snug font-bold text-foreground dark:text-slate-100">
+                <h2 className="mt-3 text-lg leading-snug font-bold text-foreground">
                   {event.title}
                 </h2>
-                <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground dark:text-slate-500">
+                <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
                   {event.excerpt}
                 </p>
-                <span className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-medium text-muted-foreground dark:text-slate-600">
+                <span className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-medium text-muted-foreground">
                   <span className="inline-flex items-center gap-1.5">
                     <CalendarDays className="size-3.5" aria-hidden="true" />
                     {formatDate(event.startDate)}

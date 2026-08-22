@@ -14,6 +14,7 @@ const typeLabels: Record<SearchEntry["type"], string> = {
   division: "Division",
   event: "Event",
   publication: "Publication",
+  article: "Article",
 };
 
 export function SearchField() {
@@ -92,7 +93,7 @@ export function SearchResults() {
     return (
       <div className="bss-glass rounded-[1.5rem] p-10 text-center">
         <SearchX className="mx-auto size-8 text-muted-foreground" aria-hidden="true" />
-        <p className="mt-3 text-sm text-muted-foreground dark:text-slate-400">
+        <p className="mt-3 text-sm text-muted-foreground">
           Type a search term above to explore the society&apos;s pages, wings, divisions, events and publications.
         </p>
       </div>
@@ -103,11 +104,11 @@ export function SearchResults() {
     return (
       <div className="bss-glass rounded-[1.5rem] p-10 text-center">
         <SearchX className="mx-auto size-8 text-muted-foreground" aria-hidden="true" />
-        <p className="mt-3 text-sm font-semibold text-foreground dark:text-slate-200">
+        <p className="mt-3 text-sm font-semibold text-foreground">
           No results for &ldquo;{query}&rdquo;
         </p>
-        <p className="mt-1 text-sm text-muted-foreground dark:text-slate-400">
-          Try a different term such as &ldquo;VLSI&rdquo;, &ldquo;membership&rdquo; or &ldquo;summit&rdquo;.
+        <p className="mt-1 text-sm text-muted-foreground">
+          Try a different term such as &ldquo;VLSI&rdquo;, &ldquo;fellowship&rdquo; or &ldquo;summit&rdquo;.
         </p>
       </div>
     );
@@ -122,14 +123,14 @@ export function SearchResults() {
             className="group bss-glass flex items-center justify-between gap-4 rounded-[1.25rem] p-5 transition-all hover:-translate-y-0.5 hover:border-violet-300/25"
           >
             <span className="flex min-w-0 flex-col gap-1">
-              <span className="truncate font-bold text-foreground dark:text-slate-100">
+              <span className="truncate font-bold text-foreground">
                 {entry.title}
               </span>
-              <span className="truncate text-sm text-muted-foreground dark:text-slate-500">
+              <span className="truncate text-sm text-muted-foreground">
                 {entry.description}
               </span>
             </span>
-            <span className="shrink-0 rounded-md border border-border px-2 py-1 text-[10px] font-bold tracking-wide text-muted-foreground uppercase dark:border-white/8 dark:text-slate-500">
+            <span className="shrink-0 rounded-md border border-border px-2 py-1 text-[10px] font-bold tracking-wide text-muted-foreground uppercase">
               {typeLabels[entry.type]}
             </span>
           </Link>

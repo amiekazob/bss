@@ -30,8 +30,7 @@ export default function SearchPage() {
         title="Search the society"
         description="Find sections, wings, divisions, events and publications across the BSS website."
       />
-      <section className="relative overflow-hidden bg-background py-14 sm:py-16 dark:bg-[#0d0315]">
-        <div aria-hidden="true" className="bss-glow-blue pointer-events-none absolute bottom-[-16rem] left-1/2 size-[32rem] -translate-x-1/2 blur-3xl" />
+      <section className="relative overflow-hidden bg-background py-14 sm:py-16">
         <Container className="relative">
           <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Search" }]} />
           <Suspense fallback={<div className="bss-glass mt-8 h-12 rounded-[1.25rem]" />}>

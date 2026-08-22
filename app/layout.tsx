@@ -4,10 +4,9 @@ import { Suspense } from "react";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 import { siteConfig } from "@/lib/site";
-import { themeInitScript } from "@/lib/theme";
+import { ChipBand } from "@/components/site/chip-band";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
-import { ThemeProvider } from "@/components/site/theme-provider";
 import { QueryProvider } from "@/components/site/query-provider";
 import { NuqsAdapter } from "nuqs/adapters/next/app";
 
@@ -73,10 +72,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f9fafd" },
-    { media: "(prefers-color-scheme: dark)", color: "#131b2d" },
-  ],
+  themeColor: "#ffffff",
 };
 
 const organizationJsonLd = {
@@ -91,42 +87,34 @@ const organizationJsonLd = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      suppressHydrationWarning
-      className={cn("h-full antialiased", hankenGrotesk.variable, geistMono.variable)}
-    >
-      <body className="bss-noise flex min-h-full flex-col bg-background font-sans text-foreground">
-        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+    <html lang="en" className={cn("h-full antialiased", hankenGrotesk.variable, geistMono.variable)}>
+      <body className="flex min-h-full flex-col bg-white font-sans text-foreground">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify(organizationJsonLd).replace(/</g, "\\u003c"),
           }}
         />
-        <ThemeProvider>
-          <QueryProvider>
-            <NuqsAdapter>
-              <a
-                href="#main-content"
-                className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-lg focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-primary-foreground"
-              >
-                Skip to main content
-              </a>
-              <Suspense
-                fallback={
-                  <div className="h-[6.5rem] border-b border-border bg-background dark:border-white/6 dark:bg-[#0d0315]" />
-                }
-              >
-                <SiteHeader />
-              </Suspense>
-              <main id="main-content" className="flex flex-1 flex-col">
-                {children}
-              </main>
-              <SiteFooter />
-            </NuqsAdapter>
-          </QueryProvider>
-        </ThemeProvider>
+        <QueryProvider>
+          <NuqsAdapter>
+            <a
+              href="#main-content"
+              className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-lg focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-primary-foreground"
+            >
+              Skip to main content
+            </a>
+            <Suspense
+              fallback={<div className="h-[6.5rem] border-b border-border bg-white" />}
+            >
+              <SiteHeader />
+            </Suspense>
+            <main id="main-content" className="flex flex-1 flex-col">
+              {children}
+            </main>
+            <ChipBand />
+            <SiteFooter />
+          </NuqsAdapter>
+        </QueryProvider>
       </body>
     </html>
   );

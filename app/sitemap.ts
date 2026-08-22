@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { cacheLife } from "next/cache";
 import { getDivisionHref, getWingHref, wings } from "@/content/wings";
 import {
+  getAllArticles,
   getAllContentPaths,
   getPublishedEvents,
   getPublishedPublications,
@@ -14,9 +15,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   "use cache";
   cacheLife("hours");
 
-  const [publishedEvents, publishedPublications] = await Promise.all([
+  const [publishedEvents, publishedPublications, articles] = await Promise.all([
     getPublishedEvents(),
     getPublishedPublications(),
+    getAllArticles(),
   ]);
 
   const wingPaths = wings.flatMap((wing) => [
@@ -26,6 +28,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const eventPaths = publishedEvents.map((event) => event.href);
   const publicationPaths = publishedPublications.map((publication) => publication.href);
+  const articlePaths = articles.map((article) => `/news/${article.slug}`);
 
   const paths = new Set([
     "/",
@@ -39,6 +42,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...wingPaths,
     ...eventPaths,
     ...publicationPaths,
+    ...articlePaths,
   ]);
 
   return [...paths]
