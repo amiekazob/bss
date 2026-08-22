@@ -17,13 +17,13 @@ export function EventCard({ event }: { event: Event }) {
   return (
     <Link
       href={event.href as Route}
-      className="group bss-glass flex h-full flex-col rounded-[1.5rem] p-6 transition-all hover:-translate-y-0.5 hover:border-violet-300/40"
+      className="group bss-glass flex h-full flex-col rounded-[1.5rem] p-6 transition-all hover:-translate-y-0.5 hover:border-orange-300/40"
     >
-      <span className="inline-flex w-fit items-center rounded-md border border-violet-300/30 bg-violet-50 px-2.5 py-1 text-xs font-bold tracking-wide text-violet-700 uppercase">
+      <span className="inline-flex w-fit items-center rounded-md border border-orange-300/30 bg-orange-50 px-2.5 py-1 text-xs font-bold tracking-wide text-orange-700 uppercase">
         {event.type}
       </span>
       <div className="mt-4 flex items-start gap-4">
-        <span className="flex size-14 shrink-0 flex-col items-center justify-center rounded-xl border border-violet-200 bg-violet-50 text-violet-700">
+        <span className="flex size-14 shrink-0 flex-col items-center justify-center rounded-xl border border-orange-200 bg-orange-50 text-orange-700">
           <span className="text-xl leading-none font-extrabold">{day}</span>
           <span className="mt-1 text-[10px] font-bold tracking-widest">{month}</span>
         </span>
@@ -36,7 +36,7 @@ export function EventCard({ event }: { event: Event }) {
         </div>
       </div>
       <p className="mt-4 flex-1 text-sm leading-relaxed text-muted-foreground">{event.excerpt}</p>
-      <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-violet-700">
+      <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-orange-700">
         View Event
         <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
       </span>

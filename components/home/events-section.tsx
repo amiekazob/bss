@@ -24,7 +24,7 @@ export async function EventsSection() {
             action={
               <Link
                 href={"/events" as Route}
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-violet-700 hover:text-violet-600"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-orange-700 hover:text-orange-600"
               >
                 All Events
                 <ArrowRight className="size-4" aria-hidden="true" />

@@ -35,7 +35,7 @@ export default function ContactPage() {
                 </p>
                 <ul className="mt-6 space-y-4">
                   <li className="flex items-start gap-3 text-sm">
-                    <Mail className="mt-0.5 size-4 shrink-0 text-violet-600" aria-hidden="true" />
+                    <Mail className="mt-0.5 size-4 shrink-0 text-orange-600" aria-hidden="true" />
                     <a
                       href={`mailto:${siteConfig.contact.email}`}
                       className="font-medium text-foreground hover:underline"
@@ -44,7 +44,7 @@ export default function ContactPage() {
                     </a>
                   </li>
                   <li className="flex items-start gap-3 text-sm">
-                    <MapPin className="mt-0.5 size-4 shrink-0 text-violet-600" aria-hidden="true" />
+                    <MapPin className="mt-0.5 size-4 shrink-0 text-orange-600" aria-hidden="true" />
                     <span className="text-muted-foreground">Dhaka, Bangladesh</span>
                   </li>
                 </ul>

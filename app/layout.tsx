@@ -4,7 +4,6 @@ import { Suspense } from "react";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 import { siteConfig } from "@/lib/site";
-import { ChipBand } from "@/components/site/chip-band";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
 import { QueryProvider } from "@/components/site/query-provider";
@@ -111,7 +110,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <main id="main-content" className="flex flex-1 flex-col">
               {children}
             </main>
-            <ChipBand />
             <SiteFooter />
           </NuqsAdapter>
         </QueryProvider>

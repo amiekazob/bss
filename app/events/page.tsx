@@ -36,7 +36,7 @@ export default async function EventsPage() {
               <Reveal>
                 <div className="flex flex-wrap items-end justify-between gap-3">
                   <div>
-                    <p className="text-xs font-bold tracking-[0.18em] text-violet-700 uppercase">
+                    <p className="text-xs font-bold tracking-[0.18em] text-orange-700 uppercase">
                       What&apos;s next
                     </p>
                     <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-foreground">
@@ -45,7 +45,7 @@ export default async function EventsPage() {
                   </div>
                   <Link
                     href={"/events/upcoming-events" as Route}
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-violet-700 hover:text-violet-600"
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-orange-700 hover:text-orange-600"
                   >
                     All upcoming events
                     <ArrowRight className="size-4" aria-hidden="true" />
@@ -63,7 +63,7 @@ export default async function EventsPage() {
           ) : null}
           <div className="mt-12">
             <Reveal>
-              <p className="text-xs font-bold tracking-[0.18em] text-violet-700 uppercase">
+              <p className="text-xs font-bold tracking-[0.18em] text-orange-700 uppercase">
                 Event programmes
               </p>
               <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-foreground">
@@ -75,7 +75,7 @@ export default async function EventsPage() {
                 <Reveal key={category.slug} delay={(index % 3) * 0.05}>
                   <Link
                     href={`/events/${category.slug}` as Route}
-                    className="group bss-glass flex h-full flex-col rounded-[1.25rem] p-6 transition-all hover:-translate-y-0.5 hover:border-violet-300/40"
+                    className="group bss-glass flex h-full flex-col rounded-[1.25rem] p-6 transition-all hover:-translate-y-0.5 hover:border-orange-300/40"
                   >
                     <h3 className="text-base leading-snug font-bold text-foreground">
                       {category.title}
@@ -87,7 +87,7 @@ export default async function EventsPage() {
                         </li>
                       ))}
                     </ul>
-                    <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-violet-700">
+                    <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-orange-700">
                       Explore
                       <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
                     </span>

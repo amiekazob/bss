@@ -33,9 +33,9 @@ export default async function WingsPage() {
           <div className="mt-8 grid gap-4 md:grid-cols-2">
             {wings.map((wing, index) => (
               <Reveal key={wing.id} delay={(index % 2) * 0.08}>
-                <article className="group bss-glass flex h-full flex-col rounded-[1.5rem] p-6 transition-all hover:-translate-y-0.5 hover:border-violet-300/25 sm:p-7">
+                <article className="group bss-glass flex h-full flex-col rounded-[1.5rem] p-6 transition-all hover:-translate-y-0.5 hover:border-orange-300/25 sm:p-7">
                   <div className="flex items-start justify-between gap-3">
-                    <span className="flex size-11 items-center justify-center rounded-xl border border-violet-300/30 bg-violet-50 text-violet-700">
+                    <span className="flex size-11 items-center justify-center rounded-xl border border-orange-300/30 bg-orange-50 text-orange-700">
                       <WingIcon wingId={wing.id} className="size-5" />
                     </span>
                     <span className="rounded-md border border-border px-2.5 py-1 text-[10px] font-semibold tracking-wide text-muted-foreground uppercase">
@@ -45,12 +45,12 @@ export default async function WingsPage() {
                   <h2 className="mt-5 text-xl leading-snug font-bold text-foreground">
                     <Link
                       href={getWingHref(wing.id) as Route}
-                      className="transition-colors hover:text-violet-700"
+                      className="transition-colors hover:text-orange-700"
                     >
                       {wing.title}
                     </Link>
                   </h2>
-                  <p className="mt-1 text-[10px] font-medium tracking-[0.14em] text-violet-700/80 uppercase">
+                  <p className="mt-1 text-[10px] font-medium tracking-[0.14em] text-orange-700/80 uppercase">
                     {wing.deanTitle}
                   </p>
                   <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
@@ -70,7 +70,7 @@ export default async function WingsPage() {
                   </ul>
                   <Link
                     href={getWingHref(wing.id) as Route}
-                    className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-violet-700 transition-colors hover:text-violet-600"
+                    className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-orange-700 transition-colors hover:text-orange-600"
                   >
                     Explore wing
                     <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />

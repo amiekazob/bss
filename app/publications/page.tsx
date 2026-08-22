@@ -41,10 +41,10 @@ export default async function PublicationsPage() {
             <Reveal className="mt-8">
               <Link
                 href={`/news/${featured.slug}` as Route}
-                className="group bss-glass flex flex-col gap-4 rounded-[1.5rem] p-6 transition-all hover:-translate-y-0.5 hover:border-violet-300/40 sm:flex-row sm:items-center sm:p-8"
+                className="group bss-glass flex flex-col gap-4 rounded-[1.5rem] p-6 transition-all hover:-translate-y-0.5 hover:border-orange-300/40 sm:flex-row sm:items-center sm:p-8"
               >
                 <div className="min-w-0 flex-1">
-                  <span className="inline-flex w-fit items-center gap-1.5 rounded-md border border-violet-300/30 bg-violet-50 px-2.5 py-1 text-xs font-bold tracking-wide text-violet-700 uppercase">
+                  <span className="inline-flex w-fit items-center gap-1.5 rounded-md border border-orange-300/30 bg-orange-50 px-2.5 py-1 text-xs font-bold tracking-wide text-orange-700 uppercase">
                     <BookOpen className="size-3.5" aria-hidden="true" />
                     {featured.kicker}
                   </span>
@@ -58,7 +58,7 @@ export default async function PublicationsPage() {
                     {formatDate(featured.date)}
                   </p>
                 </div>
-                <span className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-violet-700">
+                <span className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-orange-700">
                   Read Article
                   <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
                 </span>
@@ -78,7 +78,7 @@ export default async function PublicationsPage() {
                     <Reveal delay={(index % 3) * 0.05}>
                       <Link
                         href={publication.href as Route}
-                        className="group bss-glass flex h-full flex-col rounded-[1.25rem] p-6 transition-all hover:-translate-y-0.5 hover:border-violet-300/40"
+                        className="group bss-glass flex h-full flex-col rounded-[1.25rem] p-6 transition-all hover:-translate-y-0.5 hover:border-orange-300/40"
                       >
                         <h3 className="text-base leading-snug font-bold text-foreground">
                           {publication.title}
@@ -86,7 +86,7 @@ export default async function PublicationsPage() {
                         <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
                           {publication.excerpt}
                         </p>
-                        <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-violet-700">
+                        <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-orange-700">
                           Read
                           <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
                         </span>
@@ -99,7 +99,7 @@ export default async function PublicationsPage() {
           ) : null}
           <div className="mt-10">
             <Reveal>
-              <p className="text-xs font-bold tracking-[0.18em] text-violet-700 uppercase">
+              <p className="text-xs font-bold tracking-[0.18em] text-orange-700 uppercase">
                 Publication streams
               </p>
               <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-foreground">
@@ -111,7 +111,7 @@ export default async function PublicationsPage() {
                 <Reveal key={category.slug} delay={(index % 3) * 0.05}>
                   <Link
                     href={`/publications/${category.slug}` as Route}
-                    className="group bss-glass flex h-full flex-col rounded-[1.25rem] p-6 transition-all hover:-translate-y-0.5 hover:border-violet-300/40"
+                    className="group bss-glass flex h-full flex-col rounded-[1.25rem] p-6 transition-all hover:-translate-y-0.5 hover:border-orange-300/40"
                   >
                     <h3 className="text-base leading-snug font-bold text-foreground">
                       {category.title}
@@ -123,7 +123,7 @@ export default async function PublicationsPage() {
                         </li>
                       ))}
                     </ul>
-                    <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-violet-700">
+                    <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-orange-700">
                       Explore
                       <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
                     </span>

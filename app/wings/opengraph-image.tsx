@@ -32,7 +32,7 @@ export default async function WingOgImage({
           alignItems: "center",
           justifyContent: "center",
           background: "#ffffff",
-          color: "#7c3aed",
+          color: "#ea580c",
           fontSize: 40,
           fontWeight: 800,
         }}
@@ -58,7 +58,7 @@ export default async function WingOgImage({
       >
         <div
           style={{
-            color: "#7c3aed",
+            color: "#ea580c",
             fontSize: 24,
             letterSpacing: 6,
             textTransform: "uppercase",
@@ -87,7 +87,7 @@ export default async function WingOgImage({
             gap: 16,
           }}
         >
-          <div style={{ width: 56, height: 4, borderRadius: 2, background: "#7c3aed" }} />
+          <div style={{ width: 56, height: 4, borderRadius: 2, background: "#ea580c" }} />
           <div style={{ color: "#475569", fontSize: 26 }}>
             {wing.divisions.length} divisions · {siteConfig.name}
           </div>

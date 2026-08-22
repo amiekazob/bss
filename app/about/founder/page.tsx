@@ -66,8 +66,8 @@ export default function FounderPage() {
                 </article>
               </Reveal>
               <Reveal delay={0.08} className="mt-6">
-                <article className="bss-glass rounded-[1.5rem] border-violet-300/40 p-6 sm:p-8">
-                  <Quote className="size-7 text-violet-400" aria-hidden="true" />
+                <article className="bss-glass rounded-[1.5rem] border-orange-300/40 p-6 sm:p-8">
+                  <Quote className="size-7 text-orange-400" aria-hidden="true" />
                   <blockquote className="mt-3">
                     <p className="text-lg leading-relaxed font-medium text-foreground">
                       &ldquo;{message.message}&rdquo;
@@ -84,7 +84,7 @@ export default function FounderPage() {
               <Reveal delay={0.12} className="mt-6">
                 <Link
                   href={"/about/governing-body" as Route}
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-violet-700 hover:text-violet-600"
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-orange-700 hover:text-orange-600"
                 >
                   Meet the Governing Body
                   <ArrowRight className="size-4" aria-hidden="true" />

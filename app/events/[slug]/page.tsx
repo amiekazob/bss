@@ -137,7 +137,7 @@ async function EventContent({
                 <h2 className="text-lg font-bold text-foreground">Details</h2>
                 <dl className="mt-4 space-y-4 text-sm">
                   <div className="flex items-start gap-3">
-                    <dt className="flex size-8 shrink-0 items-center justify-center rounded-lg border border-violet-300/30 bg-violet-50 text-violet-700">
+                    <dt className="flex size-8 shrink-0 items-center justify-center rounded-lg border border-orange-300/30 bg-orange-50 text-orange-700">
                       <CalendarDays className="size-4" aria-hidden="true" />
                     </dt>
                     <dd className="font-medium text-foreground">
@@ -157,7 +157,7 @@ async function EventContent({
                 <div className="mt-auto border-t border-border pt-6">
                   <Button
                     render={<Link href={"/contact" as Route} />}
-                    className="w-full rounded-lg bg-violet-500 text-white hover:bg-violet-400"
+                    className="w-full rounded-lg bg-orange-500 text-white hover:bg-orange-400"
                   >
                     <Ticket className="size-4" aria-hidden="true" />
                     Register interest

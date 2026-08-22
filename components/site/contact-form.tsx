@@ -137,7 +137,7 @@ export function ContactForm() {
         <Button
           type="submit"
           disabled={isPending}
-          className="rounded-lg bg-violet-500 px-5 text-white hover:bg-violet-400 disabled:opacity-60"
+          className="rounded-lg bg-orange-500 px-5 text-white hover:bg-orange-400 disabled:opacity-60"
         >
           {isPending ? (
             <LoaderCircle className="size-4 animate-spin" aria-hidden="true" />

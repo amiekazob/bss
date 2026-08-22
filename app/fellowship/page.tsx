@@ -35,9 +35,9 @@ export default async function FellowshipPage() {
               <Reveal key={type.id} delay={(index % 3) * 0.05}>
                 <Link
                   href={`/fellowship/${type.slug}` as Route}
-                  className="group bss-glass flex h-full flex-col rounded-[1.25rem] p-6 transition-all hover:-translate-y-0.5 hover:border-violet-300/40"
+                  className="group bss-glass flex h-full flex-col rounded-[1.25rem] p-6 transition-all hover:-translate-y-0.5 hover:border-orange-300/40"
                 >
-                  <span className="flex size-10 items-center justify-center rounded-xl border border-violet-300/30 bg-violet-50 text-violet-700">
+                  <span className="flex size-10 items-center justify-center rounded-xl border border-orange-300/30 bg-orange-50 text-orange-700">
                     <BadgeCheck className="size-5" aria-hidden="true" />
                   </span>
                   <h2 className="mt-4 text-base leading-snug font-bold text-foreground">
@@ -46,7 +46,7 @@ export default async function FellowshipPage() {
                   <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
                     {type.description}
                   </p>
-                  <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-violet-700">
+                  <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-orange-700">
                     Learn more
                     <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
                   </span>
@@ -68,7 +68,7 @@ export default async function FellowshipPage() {
               </div>
               <Button
                 render={<Link href={"/contact" as Route} />}
-                className="h-11 rounded-lg bg-violet-500 px-5 text-white hover:bg-violet-400"
+                className="h-11 rounded-lg bg-orange-500 px-5 text-white hover:bg-orange-400"
               >
                 Contact BSS about Fellowship
                 <ArrowRight data-icon="inline-end" className="size-4" aria-hidden="true" />

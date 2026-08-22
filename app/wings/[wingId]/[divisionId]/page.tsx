@@ -72,7 +72,7 @@ export default async function DivisionPage({
                       key={area}
                       className="flex items-start gap-2.5 rounded-xl border border-border bg-muted/40 p-4 text-sm font-medium text-foreground"
                     >
-                      <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-violet-600" aria-hidden="true" />
+                      <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-orange-600" aria-hidden="true" />
                       {area}
                     </li>
                   ))}
@@ -87,7 +87,7 @@ export default async function DivisionPage({
             </Reveal>
             <Reveal delay={0.08}>
               <aside className="bss-glass flex h-full flex-col rounded-[1.5rem] p-6">
-                <p className="text-[10px] font-semibold tracking-[0.16em] text-violet-700/80 uppercase">
+                <p className="text-[10px] font-semibold tracking-[0.16em] text-orange-700/80 uppercase">
                   Part of
                 </p>
                 <h2 className="mt-2 text-lg font-bold text-foreground">{wing.title}</h2>
@@ -96,7 +96,7 @@ export default async function DivisionPage({
                 </p>
                 <Link
                   href={getWingHref(wing.id) as Route}
-                  className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-violet-700 transition-colors hover:text-violet-600"
+                  className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-orange-700 transition-colors hover:text-orange-600"
                 >
                   Explore the wing
                 </Link>

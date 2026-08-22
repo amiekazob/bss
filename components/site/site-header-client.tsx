@@ -59,7 +59,7 @@ export function SiteHeaderClient({ sections }: { sections: Section[] }) {
             <Button
               render={<Link href={"/fellowship" as Route} />}
               size="sm"
-              className="hidden h-8 rounded-md bg-violet-500 px-3 text-[11px] text-white hover:bg-violet-400 sm:inline-flex"
+              className="hidden h-8 rounded-md bg-orange-500 px-3 text-[11px] text-white hover:bg-orange-400 sm:inline-flex"
             >
               Become a Fellow
             </Button>

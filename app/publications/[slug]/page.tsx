@@ -137,7 +137,7 @@ async function PublicationContent({
                 <h2 className="text-lg font-bold text-foreground">Details</h2>
                 <dl className="mt-4 space-y-4 text-sm">
                   <div className="flex items-start gap-3">
-                    <dt className="flex size-8 shrink-0 items-center justify-center rounded-lg border border-violet-300/30 bg-violet-50 text-violet-700">
+                    <dt className="flex size-8 shrink-0 items-center justify-center rounded-lg border border-orange-300/30 bg-orange-50 text-orange-700">
                       <UserRound className="size-4" aria-hidden="true" />
                     </dt>
                     <dd className="font-medium text-foreground">
@@ -158,7 +158,7 @@ async function PublicationContent({
                 <div className="mt-auto border-t border-border pt-6">
                   <Link
                     href={"/publications" as Route}
-                    className="text-sm font-semibold text-violet-700 hover:underline"
+                    className="text-sm font-semibold text-orange-700 hover:underline"
                   >
                     Browse all publications
                   </Link>

@@ -14,7 +14,7 @@ export function PageHeader({
     <section className="relative overflow-hidden border-b border-border bg-background py-16 sm:py-20">
       <Container className="relative">
         <Reveal className="mx-auto max-w-3xl text-center">
-          <p className="text-xs font-bold tracking-[0.18em] text-violet-700 uppercase">
+          <p className="text-xs font-bold tracking-[0.18em] text-orange-700 uppercase">
             {eyebrow}
           </p>
           <h1 className="mt-3 text-4xl leading-[1.05] font-extrabold tracking-[-0.04em] text-balance sm:text-5xl">

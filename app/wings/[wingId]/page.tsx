@@ -61,7 +61,7 @@ export default async function WingPage({ params }: PageProps<"/wings/[wingId]">)
               <Reveal key={division.id} delay={(index % 3) * 0.06}>
                 <Link
                   href={getDivisionHref(wing.id, division.id) as Route}
-                  className="group bss-glass flex h-full min-h-[13rem] flex-col rounded-[1.25rem] p-6 transition-all hover:-translate-y-0.5 hover:border-violet-300/25"
+                  className="group bss-glass flex h-full min-h-[13rem] flex-col rounded-[1.25rem] p-6 transition-all hover:-translate-y-0.5 hover:border-orange-300/25"
                 >
                   <span className="flex size-10 items-center justify-center rounded-xl border border-blue-300/30 bg-blue-50 text-blue-700">
                     <WingIcon wingId={wing.id} className="size-5" />
@@ -72,7 +72,7 @@ export default async function WingPage({ params }: PageProps<"/wings/[wingId]">)
                   <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
                     {division.description}
                   </p>
-                  <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-violet-700">
+                  <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-orange-700">
                     View division
                     <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
                   </span>

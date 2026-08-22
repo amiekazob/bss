@@ -120,7 +120,7 @@ export function SearchResults() {
         <li key={entry.id}>
           <Link
             href={entry.href as Route}
-            className="group bss-glass flex items-center justify-between gap-4 rounded-[1.25rem] p-5 transition-all hover:-translate-y-0.5 hover:border-violet-300/25"
+            className="group bss-glass flex items-center justify-between gap-4 rounded-[1.25rem] p-5 transition-all hover:-translate-y-0.5 hover:border-orange-300/25"
           >
             <span className="flex min-w-0 flex-col gap-1">
               <span className="truncate font-bold text-foreground">

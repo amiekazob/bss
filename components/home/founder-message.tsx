@@ -15,9 +15,9 @@ export function FounderMessage() {
         <Reveal>
           <div className="mx-auto grid max-w-5xl items-center gap-10 lg:grid-cols-[1fr_18rem]">
             <div>
-              <p className="text-xs font-bold tracking-[0.18em] text-violet-700 uppercase">{title}</p>
+              <p className="text-xs font-bold tracking-[0.18em] text-orange-700 uppercase">{title}</p>
               <blockquote className="mt-5">
-                <Quote className="size-7 text-violet-400" aria-hidden="true" />
+                <Quote className="size-7 text-orange-400" aria-hidden="true" />
                 <p className="mt-3 text-xl leading-relaxed font-medium text-balance text-foreground sm:text-2xl">
                   &ldquo;{message}&rdquo;
                 </p>
@@ -30,7 +30,7 @@ export function FounderMessage() {
               </footer>
               <Link
                 href={"/about/founder" as Route}
-                className="mt-7 inline-flex items-center gap-1.5 text-sm font-semibold text-violet-700 hover:text-violet-600"
+                className="mt-7 inline-flex items-center gap-1.5 text-sm font-semibold text-orange-700 hover:text-orange-600"
               >
                 Read the Full Message
                 <ArrowRight className="size-4" aria-hidden="true" />

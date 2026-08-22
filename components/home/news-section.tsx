@@ -24,7 +24,7 @@ export function NewsSection() {
             action={
               <Link
                 href={"/more/news-updates" as Route}
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-violet-700 hover:text-violet-600"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-orange-700 hover:text-orange-600"
               >
                 All News &amp; Updates
                 <ArrowRight className="size-4" aria-hidden="true" />
@@ -37,9 +37,9 @@ export function NewsSection() {
             <Reveal key={article.id} delay={index * 0.07}>
               <Link
                 href={`/news/${article.slug}` as Route}
-                className="group bss-glass flex h-full flex-col rounded-[1.5rem] p-6 transition-all hover:-translate-y-0.5 hover:border-violet-300/40"
+                className="group bss-glass flex h-full flex-col rounded-[1.5rem] p-6 transition-all hover:-translate-y-0.5 hover:border-orange-300/40"
               >
-                <span className="inline-flex w-fit items-center gap-1.5 rounded-md border border-violet-300/30 bg-violet-50 px-2.5 py-1 text-xs font-bold tracking-wide text-violet-700 uppercase">
+                <span className="inline-flex w-fit items-center gap-1.5 rounded-md border border-orange-300/30 bg-orange-50 px-2.5 py-1 text-xs font-bold tracking-wide text-orange-700 uppercase">
                   <Newspaper className="size-3.5" aria-hidden="true" />
                   {article.kicker}
                 </span>
@@ -51,7 +51,7 @@ export function NewsSection() {
                 </p>
                 <span className="mt-4 flex items-center justify-between text-xs text-muted-foreground">
                   <span>{formatDate(article.date)}</span>
-                  <span className="inline-flex items-center gap-1.5 font-semibold text-violet-700">
+                  <span className="inline-flex items-center gap-1.5 font-semibold text-orange-700">
                     Read More
                     <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
                   </span>

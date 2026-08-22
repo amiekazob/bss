@@ -23,7 +23,7 @@ export function ComingSoonPage({
           <Breadcrumbs items={breadcrumbs} />
           <Reveal className="mt-8">
             <div className="bss-glass rounded-[1.5rem] p-12 text-center">
-              <Hourglass className="mx-auto size-8 text-violet-500" aria-hidden="true" />
+              <Hourglass className="mx-auto size-8 text-orange-500" aria-hidden="true" />
               <h2 className="mt-4 text-lg font-bold text-foreground">
                 Information will be published here
               </h2>

@@ -30,7 +30,7 @@ export async function EducationSection() {
             action={
               <Link
                 href={"/education" as Route}
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-violet-700 hover:text-violet-600"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-orange-700 hover:text-orange-600"
               >
                 Explore Education
                 <ArrowRight className="size-4" aria-hidden="true" />
@@ -43,9 +43,9 @@ export async function EducationSection() {
             <Reveal>
               <Link
                 href={`/news/${featured.slug}` as Route}
-                className="group bss-glass flex h-full flex-col rounded-[1.5rem] p-6 transition-all hover:-translate-y-0.5 hover:border-violet-300/40 sm:p-8"
+                className="group bss-glass flex h-full flex-col rounded-[1.5rem] p-6 transition-all hover:-translate-y-0.5 hover:border-orange-300/40 sm:p-8"
               >
-                <span className="inline-flex w-fit items-center gap-1.5 rounded-md border border-violet-300/30 bg-violet-50 px-2.5 py-1 text-xs font-bold tracking-wide text-violet-700 uppercase">
+                <span className="inline-flex w-fit items-center gap-1.5 rounded-md border border-orange-300/30 bg-orange-50 px-2.5 py-1 text-xs font-bold tracking-wide text-orange-700 uppercase">
                   <GraduationCap className="size-3.5" aria-hidden="true" />
                   {featured.kicker}
                 </span>
@@ -55,7 +55,7 @@ export async function EducationSection() {
                 <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">
                   {featured.excerpt}
                 </p>
-                <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-violet-700">
+                <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-orange-700">
                   Read More
                   <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
                 </span>
@@ -68,10 +68,10 @@ export async function EducationSection() {
                 <Reveal delay={(index + (featured ? 1 : 0)) * 0.04}>
                   <Link
                     href={area.href as Route}
-                    className="group flex items-center justify-between gap-3 rounded-xl border border-border bg-white px-5 py-3.5 transition-all hover:border-violet-300/50 hover:bg-violet-50/50"
+                    className="group flex items-center justify-between gap-3 rounded-xl border border-border bg-white px-5 py-3.5 transition-all hover:border-orange-300/50 hover:bg-orange-50/50"
                   >
                     <span className="text-sm font-semibold text-foreground">{area.title}</span>
-                    <ArrowRight className="size-4 shrink-0 text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:text-violet-600" aria-hidden="true" />
+                    <ArrowRight className="size-4 shrink-0 text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:text-orange-600" aria-hidden="true" />
                   </Link>
                 </Reveal>
               </li>

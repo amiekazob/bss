@@ -29,8 +29,11 @@ const cards = [
 
 export function IndustrySection() {
   return (
-    <section className="border-t border-border bg-white py-16 sm:py-20">
-      <Container>
+    <section className="relative overflow-hidden bg-[#0a0a0b] py-16 text-white sm:py-20">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+        <div className="absolute right-[-12rem] bottom-[-14rem] size-[34rem] rounded-full bg-orange-600/15 blur-3xl" />
+      </div>
+      <Container className="relative">
         <Reveal>
           <SectionHeader
             eyebrow="Industry & Ecosystem"
@@ -39,12 +42,13 @@ export function IndustrySection() {
             action={
               <Link
                 href={"/industry" as Route}
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-violet-700 hover:text-violet-600"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-orange-400 hover:text-orange-300"
               >
                 Explore Industry &amp; Ecosystem
                 <ArrowRight className="size-4" aria-hidden="true" />
               </Link>
             }
+            dark
           />
         </Reveal>
         <div className="mt-10 grid gap-4 md:grid-cols-3">
@@ -52,16 +56,16 @@ export function IndustrySection() {
             <Reveal key={card.title} delay={index * 0.07}>
               <Link
                 href={card.href as Route}
-                className="group bss-glass flex h-full flex-col rounded-[1.5rem] p-6 transition-all hover:-translate-y-0.5 hover:border-violet-300/40 sm:p-7"
+                className="group bss-glass-dark flex h-full flex-col rounded-[1.5rem] p-6 transition-all hover:-translate-y-0.5 hover:border-orange-500/40 sm:p-7"
               >
-                <span className="flex size-12 items-center justify-center rounded-xl border border-violet-300/30 bg-violet-50 text-violet-700">
+                <span className="flex size-12 items-center justify-center rounded-xl border border-orange-500/30 bg-orange-500/15 text-orange-400">
                   <card.icon className="size-6" aria-hidden="true" />
                 </span>
-                <h3 className="mt-5 text-lg font-bold text-foreground">{card.title}</h3>
-                <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
+                <h3 className="mt-5 text-lg font-bold text-white">{card.title}</h3>
+                <p className="mt-2 flex-1 text-sm leading-relaxed text-zinc-400">
                   {card.description}
                 </p>
-                <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-violet-700">
+                <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-orange-400">
                   Explore
                   <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
                 </span>

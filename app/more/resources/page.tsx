@@ -39,9 +39,9 @@ export default function ResourcesPage() {
               <Reveal key={group.slug} delay={(index % 3) * 0.05}>
                 <Link
                   href={`/more/resources/${group.slug}` as Route}
-                  className="group bss-glass flex h-full flex-col rounded-[1.25rem] p-6 transition-all hover:-translate-y-0.5 hover:border-violet-300/40"
+                  className="group bss-glass flex h-full flex-col rounded-[1.25rem] p-6 transition-all hover:-translate-y-0.5 hover:border-orange-300/40"
                 >
-                  <span className="flex size-10 items-center justify-center rounded-xl border border-violet-300/30 bg-violet-50 text-violet-700">
+                  <span className="flex size-10 items-center justify-center rounded-xl border border-orange-300/30 bg-orange-50 text-orange-700">
                     <BookOpen className="size-5" aria-hidden="true" />
                   </span>
                   <h2 className="mt-4 text-base leading-snug font-bold text-foreground">
@@ -52,7 +52,7 @@ export default function ResourcesPage() {
                       ? `Explore ${group.title.toLowerCase()} from the society.`
                       : "Resources in this area will be published as they become available."}
                   </p>
-                  <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-violet-700">
+                  <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-orange-700">
                     Explore
                     <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
                   </span>

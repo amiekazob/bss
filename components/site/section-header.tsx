@@ -6,6 +6,7 @@ export function SectionHeader({
   description,
   action,
   centered = false,
+  dark = false,
   className,
 }: {
   eyebrow: string;
@@ -13,6 +14,7 @@ export function SectionHeader({
   description?: string;
   action?: React.ReactNode;
   centered?: boolean;
+  dark?: boolean;
   className?: string;
 }) {
   return (
@@ -24,14 +26,31 @@ export function SectionHeader({
       )}
     >
       <div className={cn("max-w-2xl", centered && "mx-auto")}>
-        <p className="text-xs font-bold tracking-[0.18em] text-violet-600 uppercase">
+        <p
+          className={cn(
+            "text-xs font-bold tracking-[0.18em] uppercase",
+            dark ? "text-orange-400" : "text-orange-700",
+          )}
+        >
           {eyebrow}
         </p>
-        <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-foreground text-balance sm:text-4xl">
+        <h2
+          className={cn(
+            "mt-2 text-3xl font-extrabold tracking-tight text-balance sm:text-4xl",
+            dark ? "text-white" : "text-foreground",
+          )}
+        >
           {title}
         </h2>
         {description ? (
-          <p className="mt-3 text-base leading-relaxed text-muted-foreground">{description}</p>
+          <p
+            className={cn(
+              "mt-3 text-base leading-relaxed",
+              dark ? "text-zinc-400" : "text-muted-foreground",
+            )}
+          >
+            {description}
+          </p>
         ) : null}
       </div>
       {action}

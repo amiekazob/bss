@@ -6,13 +6,13 @@ export function PathwayStrip({ pathway }: { pathway: string }) {
 
   return (
     <div className="bss-glass rounded-[1.25rem] p-5">
-      <p className="text-[10px] font-bold tracking-[0.16em] text-violet-700 uppercase">
+      <p className="text-[10px] font-bold tracking-[0.16em] text-orange-700 uppercase">
         Our pathway
       </p>
       <ol className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-2 text-xs font-semibold text-slate-700">
         {steps.map((step, index) => (
           <li key={step} className="flex items-center gap-2">
-            <span className="rounded-md border border-violet-200 bg-violet-50 px-2.5 py-1 text-violet-800">
+            <span className="rounded-md border border-orange-200 bg-orange-50 px-2.5 py-1 text-orange-800">
               {step}
             </span>
             {index < steps.length - 1 ? (
@@ -50,7 +50,7 @@ export function RichBody({
                   key={bullet}
                   className="flex items-start gap-2.5 rounded-lg border border-border bg-slate-50/60 p-3 text-sm leading-snug text-slate-700"
                 >
-                  <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-violet-600" aria-hidden="true" />
+                  <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-orange-600" aria-hidden="true" />
                   {bullet}
                 </li>
               ))}

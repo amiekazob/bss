@@ -72,7 +72,7 @@ export default function PolicyStandardsPage() {
                         key={item}
                         className="flex items-start gap-2.5 rounded-lg border border-border bg-slate-50/60 p-3 text-sm leading-snug text-slate-700"
                       >
-                        <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-violet-600" aria-hidden="true" />
+                        <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-orange-600" aria-hidden="true" />
                         {item}
                       </li>
                     ))}
@@ -89,7 +89,7 @@ export default function PolicyStandardsPage() {
               </p>
               <Link
                 href={"/more/opportunities" as Route}
-                className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-violet-700 hover:text-violet-600"
+                className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-orange-700 hover:text-orange-600"
               >
                 Explore opportunities to contribute
                 <ArrowRight className="size-4" aria-hidden="true" />

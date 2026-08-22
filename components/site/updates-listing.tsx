@@ -63,9 +63,9 @@ export function UpdatesListing({ root }: { root: SectionRoot }) {
                   <Reveal delay={(index % 3) * 0.05}>
                     <Link
                       href={`/news/${article.slug}` as Route}
-                      className="group bss-glass flex h-full flex-col rounded-[1.25rem] p-6 transition-all hover:-translate-y-0.5 hover:border-violet-300/40"
+                      className="group bss-glass flex h-full flex-col rounded-[1.25rem] p-6 transition-all hover:-translate-y-0.5 hover:border-orange-300/40"
                     >
-                      <span className="inline-flex w-fit items-center gap-1.5 rounded-md border border-violet-300/30 bg-violet-50 px-2.5 py-1 text-xs font-bold tracking-wide text-violet-700 uppercase">
+                      <span className="inline-flex w-fit items-center gap-1.5 rounded-md border border-orange-300/30 bg-orange-50 px-2.5 py-1 text-xs font-bold tracking-wide text-orange-700 uppercase">
                         {article.kicker}
                       </span>
                       <h2 className="mt-3 text-base leading-snug font-bold text-foreground">
@@ -76,7 +76,7 @@ export function UpdatesListing({ root }: { root: SectionRoot }) {
                       </p>
                       <span className="mt-4 flex items-center justify-between text-xs font-medium text-muted-foreground">
                         <span>{formatDate(article.date)}</span>
-                        <span className="inline-flex items-center gap-1.5 font-semibold text-violet-700">
+                        <span className="inline-flex items-center gap-1.5 font-semibold text-orange-700">
                           Read
                           <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
                         </span>

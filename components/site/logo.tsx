@@ -16,8 +16,8 @@ export function Logo({ className, tone = "default" }: { className?: string; tone
         className={cn(
           "flex size-9 shrink-0 items-center justify-center rounded-xl",
           inverse
-            ? "bg-violet-500 text-white ring-1 ring-violet-300/35"
-            : "bg-navy-900 text-teal-400 ring-1 ring-navy-800",
+            ? "bg-orange-500 text-white ring-1 ring-orange-300/35"
+            : "bg-orange-600 text-white ring-1 ring-orange-600/25",
         )}
       >
         <Cpu className="size-5" aria-hidden="true" />
@@ -26,7 +26,7 @@ export function Logo({ className, tone = "default" }: { className?: string; tone
         <span
           className={cn(
             "text-sm font-extrabold tracking-tight",
-            inverse ? "text-foreground" : "text-foreground",
+            inverse ? "text-white" : "text-foreground",
           )}
         >
           {siteConfig.shortName}
@@ -34,7 +34,7 @@ export function Logo({ className, tone = "default" }: { className?: string; tone
         <span
           className={cn(
             "hidden truncate text-[11px] font-medium sm:block",
-            inverse ? "text-muted-foreground" : "text-muted-foreground",
+            inverse ? "text-zinc-500" : "text-muted-foreground",
           )}
         >
           Bangladesh Semiconductor Society

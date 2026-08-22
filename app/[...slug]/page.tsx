@@ -85,7 +85,7 @@ export default async function ContentPage({ params }: PageProps<"/[...slug]">) {
               <Reveal key={item.id} delay={(index % 3) * 0.05}>
                 <Link
                   href={item.href as Route}
-                  className="group bss-glass flex h-full flex-col rounded-[1.25rem] p-6 transition-all hover:-translate-y-0.5 hover:border-violet-300/25"
+                  className="group bss-glass flex h-full flex-col rounded-[1.25rem] p-6 transition-all hover:-translate-y-0.5 hover:border-orange-300/25"
                 >
                   <h2 className="text-base leading-snug font-bold text-foreground">
                     {item.title}
@@ -99,7 +99,7 @@ export default async function ContentPage({ params }: PageProps<"/[...slug]">) {
                       Part of the {page.section.title} programme of the society.
                     </p>
                   )}
-                  <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-violet-700">
+                  <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-orange-700">
                     Learn more
                     <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
                   </span>
@@ -113,7 +113,7 @@ export default async function ContentPage({ params }: PageProps<"/[...slug]">) {
                 Questions about this area? Contact the society at{" "}
                 <a
                   href={`mailto:${siteConfig.contact.email}`}
-                  className="font-semibold text-violet-700 hover:underline"
+                  className="font-semibold text-orange-700 hover:underline"
                 >
                   {siteConfig.contact.email}
                 </a>{" "}

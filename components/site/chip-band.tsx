@@ -1,8 +1,6 @@
 import { getAllWings } from "@/lib/content";
-import { Container } from "@/components/site/container";
-import { Reveal } from "@/components/site/reveal";
 
-const traceClass = "stroke-current text-slate-400/70";
+const traceClass = "stroke-current text-zinc-500/70";
 
 const nodes = [
   { label: "Research", pad: { x: 128, y: 36 }, trace: "M 268 110 V 88 L 216 36 H 140" },
@@ -19,7 +17,7 @@ const pins = {
   right: [142, 182, 222, 262],
 } as const;
 
-async function ChipSvg() {
+export async function ChipNetwork({ compact = false }: { compact?: boolean }) {
   const wings = await getAllWings();
   const divisionCount = wings.reduce((total, wing) => total + wing.divisions.length, 0);
   const wingLabels = nodes.map(
@@ -27,7 +25,8 @@ async function ChipSvg() {
   );
 
   return (
-    <div className="relative mx-auto w-full max-w-2xl">
+    <div className="relative mx-auto w-full">
+      <div aria-hidden="true" className="bss-chip-glow absolute -inset-8 rounded-full bg-orange-600/10 blur-3xl" />
       <svg
         viewBox="0 0 640 420"
         role="img"
@@ -50,7 +49,7 @@ async function ChipSvg() {
           cy="210"
           r="186"
           fill="url(#bss-die-grid)"
-          opacity="0.3"
+          opacity="0.25"
           clipPath="url(#bss-wafer-clip)"
           className="bss-chip-grid"
         />
@@ -63,14 +62,14 @@ async function ChipSvg() {
           strokeDasharray="4 8"
           className={`${traceClass} bss-chip-orbit`}
         />
-        <circle cx="320" cy="210" r="186" fill="none" strokeWidth="1" className="stroke-current text-slate-300" />
-        <circle cx="320" cy="24" r="3" className="bss-chip-terminal fill-current text-slate-400" />
-        <circle cx="320" cy="396" r="3" className="bss-chip-terminal fill-current text-slate-400" />
+        <circle cx="320" cy="210" r="186" fill="none" strokeWidth="1" className="stroke-current text-zinc-700" />
+        <circle cx="320" cy="24" r="3" className="bss-chip-terminal fill-current text-zinc-600" />
+        <circle cx="320" cy="396" r="3" className="bss-chip-terminal fill-current text-zinc-600" />
 
         {nodes.map((node, index) => (
           <g key={node.label} className={`bss-chip-node bss-chip-node-${index}`}>
             <path d={node.trace} fill="none" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={`${traceClass} bss-chip-trace`} />
-            <circle cx={node.pad.x + 6} cy={node.pad.y} r="4" className="bss-chip-pad fill-current text-slate-500" />
+            <circle cx={node.pad.x + 6} cy={node.pad.y} r="4" className="bss-chip-pad fill-current text-zinc-400" />
             <rect
               x={node.pad.x - 6}
               y={node.pad.y - 6}
@@ -79,16 +78,16 @@ async function ChipSvg() {
               rx="2.5"
               fill="none"
               strokeWidth="2"
-              className="bss-chip-pad-outline stroke-current text-violet-500"
+              className="bss-chip-pad-outline stroke-current text-orange-500"
             />
             <text
               x={index === 2 ? node.pad.x - 14 : node.pad.x + 6}
               y={index === 0 || index === 1 ? node.pad.y - 14 : node.pad.y + 28}
               textAnchor={index === 2 ? "end" : index === 0 || index === 1 ? "middle" : "middle"}
-              fontSize="15"
+              fontSize="19"
               fontWeight="700"
               letterSpacing="0.04em"
-              className="bss-chip-label fill-current text-slate-600"
+              className="bss-chip-label fill-current text-zinc-300"
             >
               {wingLabels[index]}
             </text>
@@ -96,11 +95,11 @@ async function ChipSvg() {
         ))}
 
         <g aria-hidden="true">
-          <circle cx="188" cy="64" r="3" className="bss-chip-signal bss-chip-signal-0 fill-current text-violet-500" />
-          <circle cx="452" cy="64" r="3" className="bss-chip-signal bss-chip-signal-1 fill-current text-blue-500" />
-          <circle cx="474" cy="210" r="3" className="bss-chip-signal bss-chip-signal-2 fill-current text-violet-500" />
-          <circle cx="452" cy="356" r="3" className="bss-chip-signal bss-chip-signal-3 fill-current text-blue-500" />
-          <circle cx="188" cy="356" r="3" className="bss-chip-signal bss-chip-signal-4 fill-current text-violet-500" />
+          <circle cx="188" cy="64" r="3" className="bss-chip-signal bss-chip-signal-0 fill-current text-orange-500" />
+          <circle cx="452" cy="64" r="3" className="bss-chip-signal bss-chip-signal-1 fill-current text-orange-300" />
+          <circle cx="474" cy="210" r="3" className="bss-chip-signal bss-chip-signal-2 fill-current text-orange-500" />
+          <circle cx="452" cy="356" r="3" className="bss-chip-signal bss-chip-signal-3 fill-current text-orange-300" />
+          <circle cx="188" cy="356" r="3" className="bss-chip-signal bss-chip-signal-4 fill-current text-orange-500" />
         </g>
 
         <g>
@@ -126,13 +125,13 @@ async function ChipSvg() {
             height="200"
             rx="18"
             strokeWidth="2"
-            className="fill-slate-50 stroke-current text-slate-400"
+            className="fill-white/[0.03] stroke-current text-zinc-600"
           />
-          <rect x="228" y="118" width="184" height="184" rx="14" fill="none" strokeWidth="1" className="bss-chip-die-ring stroke-current text-violet-500/30" />
-          <circle cx="238" cy="128" r="3" className="fill-current text-slate-400" />
-          <circle cx="402" cy="128" r="3" className="fill-current text-slate-400" />
-          <circle cx="238" cy="292" r="3" className="fill-current text-slate-400" />
-          <circle cx="402" cy="292" r="3" className="fill-current text-slate-400" />
+          <rect x="228" y="118" width="184" height="184" rx="14" fill="none" strokeWidth="1" className="bss-chip-die-ring stroke-current text-orange-500/40" />
+          <circle cx="238" cy="128" r="3" className="fill-current text-zinc-600" />
+          <circle cx="402" cy="128" r="3" className="fill-current text-zinc-600" />
+          <circle cx="238" cy="292" r="3" className="fill-current text-zinc-600" />
+          <circle cx="402" cy="292" r="3" className="fill-current text-zinc-600" />
 
           <rect
             x="272"
@@ -142,15 +141,15 @@ async function ChipSvg() {
             rx="10"
             fill="none"
             strokeWidth="2"
-            className="stroke-current text-violet-500"
+            className="stroke-current text-orange-500"
           />
-          <g className="stroke-current text-violet-500/50" fill="none" strokeWidth="1.5">
+          <g className="stroke-current text-orange-500/50" fill="none" strokeWidth="1.5">
             <path d="M 296 162 V 258 M 320 162 V 258 M 344 162 V 258" />
             <path d="M 272 186 H 368 M 272 210 H 368 M 272 234 H 368" />
           </g>
-          <rect x="272" y="162" width="96" height="96" rx="10" className="fill-violet-500/10" />
-          <rect x="272" y="162" width="96" height="3" rx="1.5" className="bss-chip-scan fill-violet-500/70" />
-          <circle cx="320" cy="210" r="49" fill="none" strokeWidth="1" className="bss-chip-core-pulse stroke-current text-violet-400/40" />
+          <rect x="272" y="162" width="96" height="96" rx="10" className="fill-orange-500/10" />
+          <rect x="272" y="162" width="96" height="3" rx="1.5" className="bss-chip-scan fill-orange-500/70" />
+          <circle cx="320" cy="210" r="49" fill="none" strokeWidth="1" className="bss-chip-core-pulse stroke-current text-orange-400/40" />
 
           <text
             x="320"
@@ -159,37 +158,22 @@ async function ChipSvg() {
             fontSize="22"
             fontWeight="800"
             letterSpacing="0.12em"
-            className="fill-current font-mono text-slate-800"
+            className="fill-current font-mono text-white"
           >
             BSS
           </text>
         </g>
       </svg>
 
-      <div className="relative mt-4 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[11px] font-semibold tracking-[0.14em] text-muted-foreground uppercase sm:text-xs">
-        <span>{wings.length} wings</span>
-        <span aria-hidden="true" className="size-1 rounded-full bg-violet-500/60" />
-        <span>{divisionCount} divisions</span>
-        <span aria-hidden="true" className="size-1 rounded-full bg-violet-500/60" />
-        <span>1 national community</span>
-      </div>
+      {!compact ? (
+        <div className="relative mt-3 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[11px] font-semibold tracking-[0.14em] text-zinc-500 uppercase sm:text-xs">
+          <span>{wings.length} wings</span>
+          <span aria-hidden="true" className="size-1 rounded-full bg-orange-500/70" />
+          <span>{divisionCount} divisions</span>
+          <span aria-hidden="true" className="size-1 rounded-full bg-orange-500/70" />
+          <span>1 national community</span>
+        </div>
+      ) : null}
     </div>
-  );
-}
-
-export async function ChipBand() {
-  return (
-    <section aria-label="The society ecosystem at a glance" className="border-t border-border bg-white py-14 sm:py-16">
-      <Container>
-        <Reveal>
-          <p className="text-center text-xs font-bold tracking-[0.18em] text-violet-700 uppercase">
-            One society, five connected wings
-          </p>
-          <div className="mt-6">
-            <ChipSvg />
-          </div>
-        </Reveal>
-      </Container>
-    </section>
   );
 }

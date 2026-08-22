@@ -12,7 +12,7 @@ export default function NotFound() {
   return (
     <section className="relative flex flex-1 items-center overflow-hidden bg-background py-24 text-foreground">
       <div className="relative mx-auto w-full max-w-2xl px-4 text-center sm:px-6">
-        <p className="font-mono text-sm font-semibold tracking-[0.3em] text-violet-600 uppercase">
+        <p className="font-mono text-sm font-semibold tracking-[0.3em] text-orange-600 uppercase">
           404
         </p>
         <h1 className="mt-4 text-4xl font-extrabold tracking-[-0.04em] text-balance sm:text-5xl">
@@ -25,7 +25,7 @@ export default function NotFound() {
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
           <Button
             render={<Link href="/" />}
-            className="h-11 rounded-lg bg-violet-500 px-5 text-white hover:bg-violet-400"
+            className="h-11 rounded-lg bg-orange-500 px-5 text-white hover:bg-orange-400"
           >
             <Home className="size-4" aria-hidden="true" />
             Back to home

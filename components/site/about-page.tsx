@@ -46,8 +46,8 @@ export function AboutText({ paragraphs }: { paragraphs: readonly string[] }) {
 export function AboutStatement({ title, statement, description }: { title: string; statement: string; description: string }) {
   return (
     <Reveal delay={0.08}>
-      <aside className="bss-glass rounded-[1.5rem] border-violet-300/20 p-6 sm:p-8">
-        <p className="text-xs font-bold tracking-[0.16em] text-violet-700 uppercase">{title}</p>
+      <aside className="bss-glass rounded-[1.5rem] border-orange-300/20 p-6 sm:p-8">
+        <p className="text-xs font-bold tracking-[0.16em] text-orange-700 uppercase">{title}</p>
         <p className="mt-4 text-xl leading-snug font-bold text-foreground">{statement}</p>
         <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{description}</p>
       </aside>
@@ -61,7 +61,7 @@ export function ObjectiveList({ objectives }: { objectives: readonly (readonly [
       {objectives.map(([title, description], index) => (
         <Reveal key={title} delay={(index % 2) * 0.05}>
           <article className="bss-glass h-full rounded-[1.25rem] p-6">
-            <span className="flex size-9 items-center justify-center rounded-lg border border-violet-300/30 bg-violet-50 text-sm font-bold text-violet-700">{String(index + 1).padStart(2, "0")}</span>
+            <span className="flex size-9 items-center justify-center rounded-lg border border-orange-300/30 bg-orange-50 text-sm font-bold text-orange-700">{String(index + 1).padStart(2, "0")}</span>
             <h2 className="mt-4 text-base leading-snug font-bold text-foreground">{title}</h2>
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{description}</p>
           </article>
@@ -77,10 +77,10 @@ export function GoverningBodyList({ members }: { members: readonly (readonly [st
       {members.map(([name, role], index) => (
         <Reveal key={name} delay={(index % 3) * 0.05}>
           <article className="bss-glass flex h-full items-start gap-4 rounded-[1.25rem] p-6">
-            <span className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-violet-300/30 bg-violet-50 text-violet-700"><Users className="size-5" aria-hidden="true" /></span>
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-orange-300/30 bg-orange-50 text-orange-700"><Users className="size-5" aria-hidden="true" /></span>
             <div>
               <h2 className="text-base font-bold text-foreground">{name}</h2>
-              <p className="mt-1 text-xs font-semibold tracking-wide text-violet-700 uppercase">{role}</p>
+              <p className="mt-1 text-xs font-semibold tracking-wide text-orange-700 uppercase">{role}</p>
             </div>
           </article>
         </Reveal>
@@ -94,7 +94,7 @@ export function VisionMissionCard({ title, text }: { title: string; text: string
     <Reveal>
       <article className="bss-glass rounded-[1.5rem] p-6 sm:p-8">
         <div className="flex items-center gap-3">
-          <CheckCircle2 className="size-5 text-violet-600" aria-hidden="true" />
+          <CheckCircle2 className="size-5 text-orange-600" aria-hidden="true" />
           <h2 className="text-xl font-bold text-foreground">{title}</h2>
         </div>
         <p className="mt-5 text-sm leading-relaxed text-muted-foreground">{text}</p>

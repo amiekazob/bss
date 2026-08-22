@@ -84,7 +84,7 @@ async function FellowshipTypeContent({
                         key={benefit}
                         className="flex items-start gap-2.5 rounded-lg border border-border bg-slate-50/60 p-3 text-sm leading-snug text-slate-700"
                       >
-                        <BadgeCheck className="mt-0.5 size-4 shrink-0 text-violet-600" aria-hidden="true" />
+                        <BadgeCheck className="mt-0.5 size-4 shrink-0 text-orange-600" aria-hidden="true" />
                         {benefit}
                       </li>
                     ))}
@@ -95,7 +95,7 @@ async function FellowshipTypeContent({
             <Reveal delay={0.08}>
               <aside className="bss-glass flex h-full flex-col rounded-[1.5rem] p-6">
                 <h2 className="flex items-center gap-2 text-lg font-bold text-foreground">
-                  <UserRound className="size-5 text-violet-600" aria-hidden="true" />
+                  <UserRound className="size-5 text-orange-600" aria-hidden="true" />
                   Eligibility
                 </h2>
                 <ul className="mt-4 flex-1 space-y-3">
@@ -104,7 +104,7 @@ async function FellowshipTypeContent({
                       key={item}
                       className="flex items-start gap-2.5 text-sm leading-snug text-muted-foreground"
                     >
-                      <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-violet-600" aria-hidden="true" />
+                      <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-orange-600" aria-hidden="true" />
                       {item}
                     </li>
                   ))}
@@ -112,7 +112,7 @@ async function FellowshipTypeContent({
                 <div className="mt-6 border-t border-border pt-6">
                   <Button
                     render={<Link href={"/contact" as Route} />}
-                    className="w-full rounded-lg bg-violet-500 text-white hover:bg-violet-400"
+                    className="w-full rounded-lg bg-orange-500 text-white hover:bg-orange-400"
                   >
                     Express interest
                     <ArrowRight data-icon="inline-end" className="size-4" aria-hidden="true" />

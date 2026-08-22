@@ -111,12 +111,12 @@ async function ArticleContent({
             </div>
             <aside className="hidden lg:block">
               <div className="bss-glass sticky top-28 rounded-[1.25rem] p-5">
-                <p className="text-[10px] font-bold tracking-[0.16em] text-violet-700 uppercase">
+                <p className="text-[10px] font-bold tracking-[0.16em] text-orange-700 uppercase">
                   More updates
                 </p>
                 <Link
                   href={"/more/news-updates" as Route}
-                  className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-violet-700 hover:text-violet-600"
+                  className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-orange-700 hover:text-orange-600"
                 >
                   All news &amp; updates
                   <ArrowRight className="size-4" aria-hidden="true" />

@@ -25,7 +25,7 @@ export default async function OpengraphImage() {
               width: 104,
               height: 104,
               borderRadius: 26,
-              background: "#7c3aed",
+              background: "#ea580c",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
@@ -40,7 +40,7 @@ export default async function OpengraphImage() {
           <div style={{ display: "flex", flexDirection: "column" }}>
             <div
               style={{
-                color: "#7c3aed",
+                color: "#ea580c",
                 fontSize: 26,
                 letterSpacing: 8,
                 textTransform: "uppercase",
@@ -55,7 +55,7 @@ export default async function OpengraphImage() {
           </div>
         </div>
         <div style={{ marginTop: 48, display: "flex", alignItems: "center", gap: 16 }}>
-          <div style={{ width: 56, height: 4, borderRadius: 2, background: "#7c3aed" }} />
+          <div style={{ width: 56, height: 4, borderRadius: 2, background: "#ea580c" }} />
           <div style={{ color: "#475569", fontSize: 30 }}>{siteConfig.tagline}</div>
         </div>
         <div style={{ display: "flex", gap: 12, marginTop: 40 }}>
@@ -67,8 +67,8 @@ export default async function OpengraphImage() {
                   display: "flex",
                   padding: "10px 22px",
                   borderRadius: 999,
-                  border: "1px solid #c4b5fd",
-                  color: "#6d28d9",
+                  border: "1px solid #fdba74",
+                  color: "#c2410c",
                   fontSize: 22,
                 }}
               >

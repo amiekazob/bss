@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { BecomePartCta } from "@/components/home/become-part-cta";
 import { EducationSection } from "@/components/home/education-section";
 import { EventsSection } from "@/components/home/events-section";
 import { FellowshipCta } from "@/components/home/fellowship-cta";
@@ -54,7 +53,6 @@ export default function HomePage() {
       <EventsSection />
       <GlobalEngagementSection />
       <FellowshipCta />
-      <BecomePartCta />
     </>
   );
 }

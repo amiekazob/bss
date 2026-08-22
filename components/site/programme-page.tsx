@@ -31,7 +31,7 @@ export function ProgrammePageView({
             </div>
             <aside className="hidden lg:block">
               <div className="bss-glass sticky top-28 rounded-[1.25rem] p-5">
-                <p className="text-[10px] font-bold tracking-[0.16em] text-violet-700 uppercase">
+                <p className="text-[10px] font-bold tracking-[0.16em] text-orange-700 uppercase">
                   In this section
                 </p>
                 <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
