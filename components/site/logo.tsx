@@ -3,7 +3,15 @@ import { Cpu } from "lucide-react";
 import { siteConfig } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
-export function Logo({ className, tone = "default" }: { className?: string; tone?: "default" | "inverse" }) {
+export function Logo({
+  className,
+  tone = "default",
+  compact = false,
+}: {
+  className?: string;
+  tone?: "default" | "inverse";
+  compact?: boolean;
+}) {
   const inverse = tone === "inverse";
 
   return (
@@ -33,7 +41,8 @@ export function Logo({ className, tone = "default" }: { className?: string; tone
         </span>
         <span
           className={cn(
-            "hidden truncate text-[11px] font-medium sm:block",
+            "truncate text-[11px] font-medium",
+            compact ? "hidden 2xl:block" : "hidden sm:block",
             inverse ? "text-zinc-500" : "text-muted-foreground",
           )}
         >

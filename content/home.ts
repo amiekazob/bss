@@ -90,3 +90,60 @@ export const homeContent = {
       "Connect with a growing community of students, researchers, engineers, educators, professionals, and innovators working toward a stronger semiconductor ecosystem in Bangladesh.",
   },
 } as const;
+
+export const achievements = [
+  {
+    kicker: "Milestone",
+    title: "National Semiconductor Community Launched",
+    description:
+      "The Bangladesh Semiconductor Society begins building a national platform for semiconductor knowledge, research, education and industry engagement.",
+    date: "19 August 2026",
+  },
+  {
+    kicker: "Milestone",
+    title: "Semiconductor Technology & Innovation Forum Announced",
+    description:
+      "The Society's first public forum brings students, researchers, engineers and industry professionals together in Dhaka.",
+    date: "24 August 2026",
+  },
+  {
+    kicker: "Structure",
+    title: "Five Wings, Twenty Divisions",
+    description:
+      "The Society's organisational structure is established across research, education, industry, policy and knowledge.",
+    date: "Established",
+  },
+] as const;
+
+export const faqs = [
+  {
+    question: "How can I become a member of BSS?",
+    answer:
+      "Membership is through the Society's Fellowship pathways. Explore the fellowship categories, review the eligibility for your stage, and express interest through the contact form — the Society will guide you through the process.",
+  },
+  {
+    question: "Who can join the Society?",
+    answer:
+      "Students, early-career professionals, engineers, researchers, academics, technology professionals, and companies or institutions engaged with the semiconductor ecosystem can all connect with the Society.",
+  },
+  {
+    question: "What does the Society do?",
+    answer:
+      "BSS advances semiconductor knowledge through research programmes, education and professional development, industry engagement, publications, technical events, policy research, and international collaboration.",
+  },
+  {
+    question: "How can I collaborate with BSS?",
+    answer:
+      "Send a message through the contact form describing your area of interest. The Society welcomes collaboration with universities, research institutions, industry partners, investors and international organizations.",
+  },
+  {
+    question: "Where are events held?",
+    answer:
+      "Society events take place across Bangladesh, with the flagship forums in Dhaka, alongside online webinars and sessions that anyone can join remotely.",
+  },
+  {
+    question: "How does a fellowship work?",
+    answer:
+      "Each fellowship category has defined eligibility. After expressing interest, your application is reviewed by the Society, and recognition is confirmed through the governing body.",
+  },
+] as const;

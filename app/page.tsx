@@ -1,14 +1,12 @@
 import type { Metadata } from "next";
-import { EducationSection } from "@/components/home/education-section";
-import { EventsSection } from "@/components/home/events-section";
+import { AchievementsSection } from "@/components/home/achievements-section";
+import { FaqSection } from "@/components/home/faq-section";
 import { FellowshipCta } from "@/components/home/fellowship-cta";
 import { FounderMessage } from "@/components/home/founder-message";
-import { GlobalEngagementSection } from "@/components/home/global-engagement-section";
 import { HeroSlider } from "@/components/home/hero-slider";
-import { IndustrySection } from "@/components/home/industry-section";
-import { NewsSection } from "@/components/home/news-section";
-import { PublicationsSection } from "@/components/home/publications-section";
-import { ResearchSection } from "@/components/home/research-section";
+import { JourneySection } from "@/components/home/journey-section";
+import { LatestSection } from "@/components/home/latest-section";
+import { NewsEventsSection } from "@/components/home/news-events-section";
 import { siteConfig } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -45,14 +43,12 @@ export default function HomePage() {
       />
       <HeroSlider />
       <FounderMessage />
-      <ResearchSection />
-      <EducationSection />
-      <IndustrySection />
-      <NewsSection />
-      <PublicationsSection />
-      <EventsSection />
-      <GlobalEngagementSection />
+      <AchievementsSection />
+      <NewsEventsSection />
+      <JourneySection />
+      <LatestSection />
       <FellowshipCta />
+      <FaqSection />
     </>
   );
 }

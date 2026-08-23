@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Geist_Mono, Hanken_Grotesk } from "next/font/google";
+import localFont from "next/font/local";
 import { Suspense } from "react";
 import "./globals.css";
 import { cn } from "@/lib/utils";
@@ -12,6 +13,13 @@ import { NuqsAdapter } from "nuqs/adapters/next/app";
 const hankenGrotesk = Hanken_Grotesk({
   variable: "--font-hanken",
   subsets: ["latin"],
+});
+
+const stackSansNotch = localFont({
+  src: "./fonts/stack-sans-notch-latin.woff2",
+  variable: "--font-space-grotesk",
+  weight: "700",
+  display: "swap",
 });
 
 const geistMono = Geist_Mono({
@@ -86,7 +94,15 @@ const organizationJsonLd = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={cn("h-full antialiased", hankenGrotesk.variable, geistMono.variable)}>
+    <html
+      lang="en"
+      className={cn(
+        "h-full antialiased",
+        hankenGrotesk.variable,
+        stackSansNotch.variable,
+        geistMono.variable,
+      )}
+    >
       <body className="flex min-h-full flex-col bg-white font-sans text-foreground">
         <script
           type="application/ld+json"

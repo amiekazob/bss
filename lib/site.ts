@@ -32,6 +32,7 @@ export const siteConfig = {
   tagline: "Advancing Bangladesh's semiconductor future",
   contact: {
     email: "info@bdsemiconductor.org",
+    phone: "+880 1700-000000",
   },
   links: {} as Record<string, string>,
 } as const;

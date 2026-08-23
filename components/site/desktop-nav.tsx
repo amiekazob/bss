@@ -95,8 +95,13 @@ export function DesktopNav({ sections }: { sections: Section[] }) {
   const pathname = usePathname();
 
   return (
-    <NavigationMenu.Root aria-label="Primary navigation" delay={80} closeDelay={150} className="block w-full">
-      <NavigationMenu.List className="flex items-center justify-center gap-0.5 whitespace-nowrap">
+    <NavigationMenu.Root
+      aria-label="Primary navigation"
+      delay={80}
+      closeDelay={150}
+      className="hidden lg:block"
+    >
+      <NavigationMenu.List className="flex items-center gap-0.5 whitespace-nowrap">
         {sections.map((section) => {
           if (section.items.length === 0 && !section.wings) {
             return (
