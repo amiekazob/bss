@@ -21,7 +21,7 @@ export function FounderMessage() {
         </Reveal>
         <div className="mt-12 grid items-stretch gap-6 lg:grid-cols-[1.1fr_1fr]">
           <Reveal>
-            <figure className="relative h-full min-h-[22rem] overflow-hidden rounded-[1.5rem] border border-border shadow-[0_24px_60px_rgb(15_23_42_/_10%)]">
+            <figure className="group relative h-full min-h-[22rem] overflow-hidden rounded-[1.5rem] border border-border shadow-[0_24px_60px_rgb(15_23_42_/_10%)]">
               <Image
                 src={aboutContent.founder.photo}
                 alt={`Portrait of ${aboutContent.founder.name}`}
@@ -29,7 +29,7 @@ export function FounderMessage() {
                 sizes="(min-width: 1024px) 50vw, 100vw"
                 className="object-cover"
               />
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-6 pt-16">
+              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-6 pt-16 opacity-0 transition-opacity duration-300 group-hover:opacity-100 lg:hidden">
                 <p className="text-sm leading-relaxed text-white sm:text-base">
                   &ldquo;{message}&rdquo;
                 </p>

@@ -33,7 +33,7 @@ export default function FounderPage() {
             items={[
               { label: "Home", href: "/" },
               { label: "About BSS", href: "/about" },
-              { label: "Our Founder" },
+              { label: "A Visionary Pragmatist: Our Founder" },
             ]}
           />
           <div className="mt-8 grid gap-8 lg:grid-cols-[18rem_1fr]">
