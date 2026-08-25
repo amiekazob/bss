@@ -106,11 +106,18 @@ export async function SiteFooter() {
         </div>
       </div>
       <div aria-hidden="true" className="relative select-none overflow-hidden px-1 pb-6 pt-2">
-        <p className="font-display flex flex-col items-center text-center font-bold tracking-[-0.02em] text-white/[0.06] uppercase leading-none sm:hidden">
-          <span className="text-[12vw]">Bangladesh</span>
-          <span className="mt-2 text-[6.8vw]">Semiconductor Society</span>
+        <p className="font-display flex flex-col items-center text-center font-bold tracking-[-0.02em] text-white/[0.12] uppercase leading-none sm:hidden">
+          <span className="bss-glitch text-[12vw]" data-text="Bangladesh">
+            Bangladesh
+          </span>
+          <span className="bss-glitch mt-2 text-[6.8vw]" data-text="Semiconductor Society">
+            Semiconductor Society
+          </span>
         </p>
-        <p className="font-display hidden w-full whitespace-nowrap text-center text-[5vw] leading-none font-bold tracking-[-0.02em] text-white/[0.06] uppercase sm:block">
+        <p
+          className="bss-glitch font-display hidden w-full whitespace-nowrap text-center text-[5vw] leading-none font-bold tracking-[-0.02em] text-white/[0.12] uppercase sm:block"
+          data-text="Bangladesh Semiconductor Society"
+        >
           Bangladesh Semiconductor Society
         </p>
       </div>
