@@ -37,8 +37,8 @@ export async function SiteFooter() {
         <div className="absolute right-[-10rem] top-[-10rem] size-[28rem] rounded-full bg-orange-600/8 blur-3xl" />
       </div>
       <div className="relative mx-auto grid w-full max-w-[1400px] gap-14 px-4 py-16 sm:px-6 lg:grid-cols-[1.15fr_1fr] lg:px-8">
-        <div>
-          <div className="max-w-sm">
+        <div className="flex flex-col items-center text-center lg:items-start lg:text-left">
+          <div className="w-full max-w-sm">
             <ChipNetwork compact />
           </div>
           <p className="mt-8 max-w-sm text-sm leading-relaxed text-zinc-400">
