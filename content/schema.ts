@@ -191,14 +191,30 @@ export const slideSchema = z.object({
 
 export type Slide = z.infer<typeof slideSchema>;
 
+const fellowshipSectionBlockSchema = z.discriminatedUnion("type", [
+  z.object({ type: z.literal("paragraph"), text: z.string().min(1) }),
+  z.object({ type: z.literal("subheading"), text: z.string().min(1) }),
+  z.object({ type: z.literal("quote"), text: z.string().min(1) }),
+  z.object({ type: z.literal("list"), items: z.array(z.string().min(1)).min(1) }),
+]);
+
+const fellowshipDocumentSectionSchema = z.object({
+  heading: z.string().min(1),
+  blocks: z.array(fellowshipSectionBlockSchema).min(1),
+});
+
 export const fellowshipTypeSchema = z.object({
   id: slugSchema,
   slug: slugSchema,
   title: z.string().min(1),
+  tagline: z.string().min(1),
   description: z.string().min(1),
-  paragraphs: z.array(z.string().min(1)).min(1),
-  benefits: z.array(z.string().min(1)).min(1),
-  eligibility: z.array(z.string().min(1)).min(1),
+  intro: z.array(z.string().min(1)).min(1),
+  actionLabel: z.string().min(1),
+  isOverview: z.boolean(),
+  sections: z.array(fellowshipDocumentSectionSchema).min(1),
 });
 
+export type FellowshipSectionBlock = z.infer<typeof fellowshipSectionBlockSchema>;
+export type FellowshipDocumentSection = z.infer<typeof fellowshipDocumentSectionSchema>;
 export type FellowshipType = z.infer<typeof fellowshipTypeSchema>;

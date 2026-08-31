@@ -10,7 +10,7 @@ export const navigationSections = sectionSchema.array().parse([
     description: "Learn about the Bangladesh Semiconductor Society, its founder, vision, mission, objectives and governance.",
     items: [
       link("about-the-society", "About the Society", "/about/society"),
-      link("our-founder", "Our Founder", "/about/founder"),
+      link("our-founder", "A Visionary Pragmatist: Our Founder", "/about/founder"),
       link("vision-mission", "Vision & Mission", "/about/vision-mission"),
       link("objectives", "Objectives", "/about/objectives"),
       link("global-board", "Global Board", "/about/global-board"),
@@ -103,7 +103,7 @@ export const navigationSections = sectionSchema.array().parse([
     id: "fellowship",
     title: "Fellowship",
     href: "/fellowship",
-    description: "Professional recognition and affiliation for those advancing semiconductor science, technology and industry in Bangladesh.",
+    description: "Professional recognition pathways for individuals contributing to Bangladesh's semiconductor ecosystem.",
     items: [
       link("fellowship", "Fellowship", "/fellowship"),
       link("professional-fellowship", "Professional Fellowship", "/fellowship/professional-fellowship"),
@@ -111,7 +111,8 @@ export const navigationSections = sectionSchema.array().parse([
       link("student-fellowship", "Student Fellowship", "/fellowship/student-fellowship"),
       link("honorary-fellowship", "Honorary Fellowship", "/fellowship/honorary-fellowship"),
       link("distinguished-fellowship", "Distinguished Fellowship", "/fellowship/distinguished-fellowship"),
-      link("corporate-affiliation", "Corporate / Institutional Affiliation", "/fellowship/corporate-institutional-affiliation"),
+      link("corporate-technology-fellowship", "Corporate Technology Fellowship", "/fellowship/corporate-technology-fellowship"),
+      link("corporate-executive-fellowship", "Corporate Executive Fellowship", "/fellowship/corporate-executive-fellowship"),
     ],
   },
   {
