@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { EcosystemDevelopmentPage } from "@/components/industry/ecosystem-development-page";
 import { ProgrammePageView } from "@/components/site/programme-page";
 import { StructuredDetailPage } from "@/components/site/structured-detail-page";
 import { UpdatesListing } from "@/components/site/updates-listing";
@@ -38,6 +39,9 @@ export default async function IndustryDetailPage({ params }: PageProps<"/industr
   }
   const programme = await getProgrammePageBySlug(slug);
   if (programme) {
+    if (slug === "ecosystem-development") {
+      return <EcosystemDevelopmentPage programme={programme} />;
+    }
     return (
       <ProgrammePageView
         programme={programme}
