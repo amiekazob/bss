@@ -2,6 +2,10 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { EcosystemDevelopmentPage } from "@/components/industry/ecosystem-development-page";
 import { IndustryEngagementPage } from "@/components/industry/industry-engagement-page";
+import { InvestmentBusinessDevelopmentPage } from "@/components/industry/investment-business-development-page";
+import { SemiconductorIndustryPage } from "@/components/industry/semiconductor-industry-page";
+import { StartupsEntrepreneurshipPage } from "@/components/industry/startups-entrepreneurship-page";
+import { SupplyChainManufacturingPage } from "@/components/industry/supply-chain-manufacturing-page";
 import { ProgrammePageView } from "@/components/site/programme-page";
 import { StructuredDetailPage } from "@/components/site/structured-detail-page";
 import { UpdatesListing } from "@/components/site/updates-listing";
@@ -45,6 +49,18 @@ export default async function IndustryDetailPage({ params }: PageProps<"/industr
     }
     if (slug === "industry-engagement") {
       return <IndustryEngagementPage programme={programme} />;
+    }
+    if (slug === "investment-and-business-development") {
+      return <InvestmentBusinessDevelopmentPage programme={programme} />;
+    }
+    if (slug === "semiconductor-industry") {
+      return <SemiconductorIndustryPage programme={programme} />;
+    }
+    if (slug === "startups-and-entrepreneurship") {
+      return <StartupsEntrepreneurshipPage programme={programme} />;
+    }
+    if (slug === "supply-chain-and-manufacturing-ecosystem") {
+      return <SupplyChainManufacturingPage programme={programme} />;
     }
     return (
       <ProgrammePageView
