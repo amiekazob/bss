@@ -74,35 +74,49 @@ function SectionPanel({ section }: { section: Section }) {
 
   return (
     <MegaMenuFrame section={section}>
-      <div className="flex items-end justify-between gap-4">
-        <div>
-          <p className="text-[10px] font-bold tracking-[0.16em] text-orange-600 uppercase">Explore</p>
-          <p className="mt-1 text-sm text-muted-foreground">Programs, initiatives and resources</p>
+      {section.items.length > 0 ? (
+        <ul className={cn("mt-5 grid grid-flow-col grid-rows-3 gap-x-3 gap-y-1", columns)}>
+          {section.items.map((item, index) => (
+            <li key={item.id}>
+              <NavigationMenu.Link
+                closeOnClick
+                render={<Link href={item.href as Route} />}
+                className="group flex min-h-16 items-center gap-3 rounded-lg px-3 py-2.5 transition-colors outline-none hover:bg-orange-50 focus-visible:bg-orange-50 focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                <span className="w-5 font-mono text-[10px] font-semibold text-orange-600/70">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <span className="min-w-0 text-sm font-semibold leading-snug text-foreground transition-colors group-hover:text-orange-700">
+                  {item.title}
+                </span>
+                <ArrowRight
+                  className="ml-auto size-3.5 shrink-0 -translate-x-1 text-orange-500 opacity-0 transition-all group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100"
+                  aria-hidden="true"
+                />
+              </NavigationMenu.Link>
+            </li>
+          ))}
+        </ul>
+      ) : null}
+      {section.groups?.map((group) => (
+        <div key={group.title} className="mt-6 border-t border-border pt-5">
+          <p className="text-sm font-bold text-foreground">{group.title}</p>
+          <ul className="mt-2 grid gap-1 sm:grid-cols-2">
+            {group.items.map((item) => (
+              <li key={item.id}>
+                <NavigationMenu.Link
+                  closeOnClick
+                  render={<Link href={item.href as Route} />}
+                  className="group flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-muted-foreground transition-colors outline-none hover:bg-orange-50 hover:text-orange-700 focus-visible:bg-orange-50 focus-visible:text-orange-700 focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  <span className="size-1.5 shrink-0 rounded-full bg-orange-500" aria-hidden="true" />
+                  <span>{item.title}</span>
+                </NavigationMenu.Link>
+              </li>
+            ))}
+          </ul>
         </div>
-        <span className="font-mono text-[10px] text-muted-foreground">{section.items.length} paths</span>
-      </div>
-      <ul className={cn("mt-5 grid grid-flow-col grid-rows-3 gap-x-3 gap-y-1", columns)}>
-        {section.items.map((item, index) => (
-          <li key={item.id}>
-            <NavigationMenu.Link
-              closeOnClick
-              render={<Link href={item.href as Route} />}
-              className="group flex min-h-16 items-center gap-3 rounded-lg px-3 py-2.5 transition-colors outline-none hover:bg-orange-50 focus-visible:bg-orange-50 focus-visible:ring-2 focus-visible:ring-ring"
-            >
-              <span className="w-5 font-mono text-[10px] font-semibold text-orange-600/70">
-                {String(index + 1).padStart(2, "0")}
-              </span>
-              <span className="min-w-0 text-sm font-semibold leading-snug text-foreground transition-colors group-hover:text-orange-700">
-                {item.title}
-              </span>
-              <ArrowRight
-                className="ml-auto size-3.5 shrink-0 -translate-x-1 text-orange-500 opacity-0 transition-all group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100"
-                aria-hidden="true"
-              />
-            </NavigationMenu.Link>
-          </li>
-        ))}
-      </ul>
+      ))}
     </MegaMenuFrame>
   );
 }
@@ -161,7 +175,7 @@ export function DesktopNav({ sections }: { sections: Section[] }) {
     >
       <NavigationMenu.List className="flex items-center gap-0.5 whitespace-nowrap">
         {sections.map((section) => {
-          if (section.items.length === 0 && !section.wings) {
+          if (section.items.length === 0 && !section.wings && !section.groups?.length) {
             return (
               <NavigationMenu.Item key={section.id}>
                 <NavigationMenu.Link

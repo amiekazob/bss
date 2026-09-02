@@ -83,6 +83,10 @@ export type ContentPage =
   | { kind: "section"; section: Section; items: Section["items"] }
   | { kind: "item"; section: Section; item: Section["items"][number]; siblings: Section["items"] };
 
+function getSectionItems(section: Section) {
+  return [...section.items, ...(section.groups?.flatMap((group) => group.items) ?? [])];
+}
+
 export async function getContentPageByPath(pathname: string): Promise<ContentPage | undefined> {
   "use cache";
   cacheLife("max");
@@ -90,11 +94,11 @@ export async function getContentPageByPath(pathname: string): Promise<ContentPag
 
   for (const section of navigationSections) {
     if (section.href === pathname) {
-      return { kind: "section", section, items: section.items };
+      return { kind: "section", section, items: getSectionItems(section) };
     }
-    const item = section.items.find((candidate) => candidate.href === pathname);
+    const item = getSectionItems(section).find((candidate) => candidate.href === pathname);
     if (item) {
-      return { kind: "item", section, item, siblings: section.items };
+      return { kind: "item", section, item, siblings: getSectionItems(section) };
     }
   }
 
@@ -105,7 +109,7 @@ export function getAllContentPaths(): string[] {
   const paths = new Set<string>();
   for (const section of navigationSections) {
     paths.add(section.href);
-    for (const item of section.items) {
+    for (const item of getSectionItems(section)) {
       paths.add(item.href);
     }
   }
@@ -286,7 +290,7 @@ export async function getSearchEntries(): Promise<SearchEntry[]> {
       href: section.href,
       type: "section",
     },
-    ...section.items.map((item) => ({
+    ...getSectionItems(section).map((item) => ({
       id: item.id,
       title: item.title,
       description: item.description ?? section.description,

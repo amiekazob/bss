@@ -14,6 +14,11 @@ export const navigationLinkSchema = z.object({
   description: z.string().min(1).optional(),
 });
 
+export const navigationGroupSchema = z.object({
+  title: z.string().min(1),
+  items: z.array(navigationLinkSchema).min(1),
+});
+
 export const divisionSchema = z.object({
   id: slugSchema,
   title: z.string().min(1),
@@ -36,6 +41,7 @@ export const sectionSchema = z.object({
   href: hrefSchema,
   description: z.string().min(1),
   items: z.array(navigationLinkSchema),
+  groups: z.array(navigationGroupSchema).optional(),
   wings: z.array(wingSchema).optional(),
 });
 
@@ -164,6 +170,7 @@ export const articleCategorySchema = z.enum([
 });
 
 export type NavigationLink = z.infer<typeof navigationLinkSchema>;
+export type NavigationGroup = z.infer<typeof navigationGroupSchema>;
 export type Division = z.infer<typeof divisionSchema>;
 export type Wing = z.infer<typeof wingSchema>;
 export type Section = z.infer<typeof sectionSchema>;

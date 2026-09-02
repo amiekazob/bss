@@ -40,7 +40,7 @@ export function MobileNav({ sections }: { sections: Section[] }) {
           <nav aria-label="Mobile" className="flex-1 overflow-y-auto px-3 py-3">
             <Accordion.Root multiple>
               {sections.map((section) =>
-                section.items.length === 0 && !section.wings ? (
+                section.items.length === 0 && !section.wings && !section.groups?.length ? (
                   <div key={section.id}>
                     <Link
                       href={section.href as Route}
@@ -90,19 +90,42 @@ export function MobileNav({ sections }: { sections: Section[] }) {
                           ))}
                         </ul>
                       ) : (
-                        <ul>
-                          {section.items.map((item) => (
-                            <li key={item.id}>
-                              <Link
-                                href={item.href as Route}
-                                onClick={() => setOpen(false)}
-                                className="block rounded-md px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-                              >
-                                {item.title}
-                              </Link>
-                            </li>
+                        <>
+                          {section.items.length > 0 ? (
+                            <ul>
+                              {section.items.map((item) => (
+                                <li key={item.id}>
+                                  <Link
+                                    href={item.href as Route}
+                                    onClick={() => setOpen(false)}
+                                    className="block rounded-md px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                                  >
+                                    {item.title}
+                                  </Link>
+                                </li>
+                              ))}
+                            </ul>
+                          ) : null}
+                          {section.groups?.map((group) => (
+                            <div key={group.title} className="mt-4 border-t pt-3">
+                              <p className="px-3 text-sm font-bold text-foreground">{group.title}</p>
+                              <ul className="mt-1">
+                                {group.items.map((item) => (
+                                  <li key={item.id}>
+                                    <Link
+                                      href={item.href as Route}
+                                      onClick={() => setOpen(false)}
+                                      className="flex items-center gap-2 rounded-md px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                                    >
+                                      <span className="size-1.5 shrink-0 rounded-full bg-orange-500" aria-hidden="true" />
+                                      {item.title}
+                                    </Link>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
                           ))}
-                        </ul>
+                        </>
                       )}
                     </Accordion.Panel>
                   </Accordion.Item>
