@@ -43,7 +43,7 @@ export function SiteHeaderClient({ sections }: { sections: Section[] }) {
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/75 backdrop-blur-xl">
       <div className="border-b border-border/30 bg-[#0a0a0b] text-zinc-400">
-        <div className="mx-auto flex h-9 w-full max-w-[1400px] items-center justify-between gap-4 px-4 text-[11px] font-medium sm:px-6 lg:px-8">
+        <div className="flex h-9 w-full items-center justify-between gap-4 px-4 text-xs font-medium sm:px-6 lg:px-8">
           <a
             href="tel:+8801700000000"
             className="inline-flex items-center gap-1.5 transition-colors hover:text-orange-400"
@@ -52,54 +52,40 @@ export function SiteHeaderClient({ sections }: { sections: Section[] }) {
             {siteConfig.contact.phone}
           </a>
           <div className="ml-auto flex items-center gap-4">
-            <a
-              href={`mailto:${siteConfig.contact.email}`}
-              className="inline-flex items-center gap-1.5 transition-colors hover:text-orange-400"
+            <Link
+              href={"/contact" as Route}
+              className="inline-flex items-center gap-1.5 font-semibold text-orange-400 transition-colors hover:text-orange-300"
             >
               <Mail className="size-3.5" aria-hidden="true" />
-              <span className="hidden md:inline">
-                {siteConfig.contact.email}
-              </span>
-              <span className="md:hidden">Email</span>
-            </a>
+              Contact Us
+            </Link>
             <span
-              className="hidden h-3 w-px bg-white/15 md:block"
+              className="h-3 w-px bg-white"
               aria-hidden="true"
             />
             <Link
-              href={"/contact" as Route}
-              className="font-semibold text-orange-400 transition-colors hover:text-orange-300"
+              href={"/fellowship" as Route}
+              className="bss-fellow-link font-semibold text-orange-400 transition-colors hover:text-orange-300"
             >
-              Contact BSS
+              <span className="bss-fellow-link-label">Become a Fellow</span>
             </Link>
           </div>
         </div>
       </div>
       <div className="border-b border-border/35">
-        <div className="mx-auto flex h-16 w-full max-w-[1400px] items-center gap-3 px-4 sm:px-6 lg:px-8">
+        <div className="grid h-16 w-full grid-cols-[auto_1fr_auto] items-center gap-3 px-4 sm:px-6 lg:px-8">
           <Logo compact className="shrink-0" />
           <DesktopNav sections={sections} />
-          <div className="ml-auto flex shrink-0 items-center gap-1.5">
+          <div className="flex shrink-0 items-center gap-1.5 justify-self-end">
             <Button
               variant="ghost"
               size="sm"
               aria-label="Search the website (press /)"
               onClick={() => setSearchOpen(true)}
-              className="h-8 rounded-md px-2 text-[11px] text-muted-foreground"
+              className="h-8 rounded-md px-2 text-xs text-muted-foreground"
             >
               <Search className="size-3.5" aria-hidden="true" />
               <span className="hidden 2xl:inline">Search</span>
-            </Button>
-            <span
-              className="mx-1 hidden h-4 w-px bg-border lg:block"
-              aria-hidden="true"
-            />
-            <Button
-              render={<Link href={"/fellowship" as Route} />}
-              size="sm"
-              className="hidden h-8 rounded-md bg-orange-500 px-3 text-[11px] text-white hover:bg-orange-400 sm:inline-flex"
-            >
-              Become a Fellow
             </Button>
             <MobileNav sections={sections} />
           </div>

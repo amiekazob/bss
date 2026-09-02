@@ -136,6 +136,40 @@
     overflow: visible;
   }
 
+  .bss-fellow-link {
+    color: #fb923c;
+  }
+
+  .bss-fellow-link-label {
+    display: inline-block;
+    background-image: linear-gradient(
+      105deg,
+      #fb923c 0%,
+      #fb923c 38%,
+      #fff7ed 50%,
+      #fb923c 62%,
+      #fb923c 100%
+    );
+    background-position: 100% 0;
+    background-size: 240% 100%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    will-change: background-position;
+    animation: bss-fellow-shine 3.2s linear infinite;
+  }
+
+  .bss-fellow-link:hover .bss-fellow-link-label {
+    animation-duration: 1.6s;
+  }
+
+  @keyframes bss-fellow-shine {
+    to {
+      background-position: -140% 0;
+    }
+  }
+
   .bss-glitch {
     position: relative;
   }
@@ -257,6 +291,10 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
+    .bss-fellow-link-label {
+      animation: none;
+    }
+
     .bss-glitch::before,
     .bss-glitch::after {
       animation: none;

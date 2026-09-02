@@ -110,21 +110,6 @@ export function MobileNav({ sections }: { sections: Section[] }) {
               )}
             </Accordion.Root>
           </nav>
-          <div className="shrink-0 border-t p-4">
-            <Button
-              render={<Link href={"/fellowship" as Route} onClick={() => setOpen(false)} />}
-              className="w-full"
-            >
-              Become a Fellow
-            </Button>
-            <Button
-              variant="outline"
-              render={<Link href={"/contact" as Route} onClick={() => setOpen(false)} />}
-              className="mt-2 w-full"
-            >
-              Contact
-            </Button>
-          </div>
         </Dialog.Popup>
       </Dialog.Portal>
     </Dialog.Root>

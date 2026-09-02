@@ -20,12 +20,12 @@ export function Logo({
     >
       <BssLogoMark className="size-9 shrink-0 sm:size-10" />
       <span className="flex min-w-0 flex-col leading-tight">
-        <span className="text-[11px] font-bold tracking-tight whitespace-nowrap text-foreground sm:hidden">
+        <span className="text-xs font-bold tracking-tight whitespace-nowrap text-foreground sm:hidden">
           Bangladesh Semiconductor Society
         </span>
         <span
           className={cn(
-            "hidden text-sm font-extrabold tracking-tight sm:block",
+            "hidden text-base font-extrabold tracking-tight sm:block",
             tone === "inverse" ? "text-white" : "text-foreground",
           )}
         >
@@ -33,7 +33,7 @@ export function Logo({
         </span>
         <span
           className={cn(
-            "truncate text-[11px] font-medium",
+            "truncate text-xs font-medium",
             compact ? "hidden 2xl:block" : "hidden sm:block",
             tone === "inverse" ? "text-zinc-500" : "text-muted-foreground",
           )}

@@ -11,7 +11,7 @@ import { getDivisionHref, getWingHref } from "@/content/wings";
 import { cn } from "@/lib/utils";
 
 const navItemClass =
-  "flex h-10 items-center gap-1 rounded-md px-2 text-[10px] font-semibold tracking-tight text-muted-foreground transition-colors outline-none hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring data-[popup-open]:bg-muted data-[popup-open]:text-foreground xl:text-[11px]";
+  "flex h-10 items-center gap-1 rounded-md px-2 text-[11px] font-semibold tracking-tight text-muted-foreground transition-colors outline-none hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring data-[popup-open]:bg-muted data-[popup-open]:text-foreground xl:text-xs";
 
 const panelClass =
   "w-[min(74rem,calc(100vw-2rem))] overflow-hidden rounded-[1.25rem] border border-navy-900/10 bg-popover shadow-[0_24px_70px_rgb(18_42_77_/_0.2)] outline-none transition-[opacity,transform] duration-200 data-starting-style:-translate-y-1 data-starting-style:opacity-0 data-ending-style:-translate-y-1 data-ending-style:opacity-0";
@@ -157,7 +157,7 @@ export function DesktopNav({ sections }: { sections: Section[] }) {
       aria-label="Primary navigation"
       delay={80}
       closeDelay={150}
-      className="hidden xl:block"
+      className="hidden justify-self-center xl:block"
     >
       <NavigationMenu.List className="flex items-center gap-0.5 whitespace-nowrap">
         {sections.map((section) => {
