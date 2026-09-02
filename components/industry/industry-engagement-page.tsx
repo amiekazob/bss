@@ -24,6 +24,7 @@ import {
 import { Breadcrumbs } from "@/components/site/breadcrumbs";
 import { Container } from "@/components/site/container";
 import { Reveal } from "@/components/site/reveal";
+import { ButtonLink } from "@/components/ui/button";
 import { getArticlesByCategory } from "@/content/articles";
 import type { Article, ProgrammePage } from "@/content/schema";
 import { getPublishedEvents } from "@/lib/content";
@@ -221,12 +222,12 @@ export async function IndustryEngagementPage({ programme }: { programme: Program
             <p className="mt-5 text-lg font-semibold leading-relaxed text-orange-200 sm:text-xl">{programme.tagline}</p>
             <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-200">{programme.description}</p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/contact" className="inline-flex h-11 items-center gap-2 rounded-lg bg-orange-500 px-5 text-sm font-semibold text-white transition-colors hover:bg-orange-400 focus-visible:ring-2 focus-visible:ring-white">
+              <ButtonLink href="/contact" className="h-11 rounded-lg px-5 text-sm font-semibold focus-visible:ring-white">
                 <Handshake className="size-4" aria-hidden="true" /> Partner with BSS
-              </Link>
-              <a href="#engagement-opportunities" className="inline-flex h-11 items-center gap-2 rounded-lg border border-white/30 px-5 text-sm font-semibold text-white transition-colors hover:border-orange-300 hover:bg-white/5 focus-visible:ring-2 focus-visible:ring-white">
+              </ButtonLink>
+              <ButtonLink href="#engagement-opportunities" variant="outline" className="h-11 rounded-lg border-white/30 bg-transparent px-5 text-sm font-semibold text-white hover:border-orange-300 hover:bg-white/5 focus-visible:ring-white">
                 Explore engagement opportunities <ArrowRight className="size-4" aria-hidden="true" />
-              </a>
+              </ButtonLink>
             </div>
           </Reveal>
         </Container>
@@ -287,9 +288,9 @@ export async function IndustryEngagementPage({ programme }: { programme: Program
               <p className="text-xs font-bold tracking-[0.18em] text-orange-700 uppercase">{partners.heading}</p>
               <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">A network built around shared capability</h2>
               <p className="mt-4 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">BSS welcomes engagement with organizations across the semiconductor and broader microelectronics ecosystem.</p>
-              <Link href="/contact" className="mt-6 inline-flex h-10 items-center gap-2 rounded-lg border border-orange-500 px-4 text-sm font-semibold text-orange-700 transition-colors hover:bg-orange-500 hover:text-white">
+              <ButtonLink href="/contact" variant="outline" className="mt-6 h-10 rounded-lg border-orange-500 px-4 text-sm font-semibold text-orange-700 hover:bg-orange-500 hover:text-white">
                 Discuss a partnership <ArrowRight className="size-4" aria-hidden="true" />
-              </Link>
+              </ButtonLink>
             </Reveal>
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
               {partners.bullets?.map((partner, index) => {
@@ -387,9 +388,9 @@ export async function IndustryEngagementPage({ programme }: { programme: Program
                       <span className="inline-flex items-center gap-2"><CalendarDays className="size-4 text-orange-700" aria-hidden="true" />{formatDate(featuredEvent.startDate)}</span>
                       <span className="inline-flex items-center gap-2"><MapPin className="size-4 text-orange-700" aria-hidden="true" />{featuredEvent.location ?? "Online"}</span>
                     </div>
-                    <Link href={featuredEvent.href as Route} className="mt-6 inline-flex h-10 items-center gap-2 rounded-lg bg-orange-500 px-4 text-sm font-semibold text-white transition-colors hover:bg-orange-400">
+                    <ButtonLink href={featuredEvent.href} className="mt-6 h-10 rounded-lg px-4 text-sm font-semibold">
                       View programme <ArrowRight className="size-4" aria-hidden="true" />
-                    </Link>
+                    </ButtonLink>
                   </div>
                 ) : (
                   <p className="mt-5 text-sm leading-relaxed text-muted-foreground">New engagement programmes will be published here.</p>
@@ -413,8 +414,8 @@ export async function IndustryEngagementPage({ programme }: { programme: Program
                   <p className="mt-4 max-w-2xl text-sm leading-relaxed text-slate-300">Whether you represent a company, university, research organization, professional community, or technology venture, BSS welcomes meaningful collaboration.</p>
                 </div>
                 <div className="flex flex-wrap gap-2 lg:max-w-sm lg:justify-end">
-                  <Link href="/contact" className="inline-flex h-10 items-center gap-2 rounded-lg bg-orange-500 px-4 text-xs font-semibold text-white hover:bg-orange-400"><Handshake className="size-3.5" aria-hidden="true" /> Partner with BSS</Link>
-                  <Link href="/contact" className="inline-flex h-10 items-center gap-2 rounded-lg border border-white/25 px-4 text-xs font-semibold text-white hover:border-orange-300 hover:bg-white/5">Contact industry engagement <ArrowRight className="size-3.5" aria-hidden="true" /></Link>
+                  <ButtonLink href="/contact" className="h-10 rounded-lg px-4 text-xs font-semibold"><Handshake className="size-3.5" aria-hidden="true" /> Partner with BSS</ButtonLink>
+                  <ButtonLink href="/contact" variant="outline" className="h-10 rounded-lg border-white/25 bg-transparent px-4 text-xs font-semibold text-white hover:border-orange-300 hover:bg-white/5">Contact industry engagement <ArrowRight className="size-3.5" aria-hidden="true" /></ButtonLink>
                 </div>
               </div>
             </div>

@@ -1,5 +1,3 @@
-import Link from "next/link";
-import type { Route } from "next";
 import {
   ArrowRight,
   Boxes,
@@ -18,6 +16,7 @@ import {
 import { Breadcrumbs } from "@/components/site/breadcrumbs";
 import { Container } from "@/components/site/container";
 import { Reveal } from "@/components/site/reveal";
+import { ButtonLink } from "@/components/ui/button";
 import type { ProgrammePage } from "@/content/schema";
 import { cn } from "@/lib/utils";
 
@@ -297,10 +296,10 @@ function ClusterMap() {
 
 function SectionLink({ href, children }: { href: string; children: React.ReactNode }) {
   return (
-    <Link href={href as Route} className="mt-5 flex items-center justify-between rounded-lg bg-orange-500 px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-orange-400">
+    <ButtonLink href={href} className="mt-5 h-auto min-h-9 w-full rounded-lg px-3 py-2 text-xs font-semibold">
       {children}
       <ArrowRight className="size-3.5" aria-hidden="true" />
-    </Link>
+    </ButtonLink>
   );
 }
 
@@ -325,12 +324,12 @@ export function EcosystemDevelopmentPage({ programme }: { programme: ProgrammePa
               <p className="mt-6 max-w-2xl text-sm font-semibold leading-relaxed text-orange-200 sm:text-base">{programme.tagline}</p>
               <p className="mt-3 max-w-2xl text-base leading-relaxed text-slate-200">{programme.description}</p>
               <div className="mt-8 flex flex-wrap gap-3">
-                <a href="#ecosystem-atlas" className="inline-flex h-11 items-center gap-2 rounded-lg bg-orange-500 px-5 text-sm font-semibold text-white transition-colors hover:bg-orange-400 focus-visible:ring-2 focus-visible:ring-white">
+                <ButtonLink href="#ecosystem-atlas" className="h-11 rounded-lg px-5 text-sm font-semibold focus-visible:ring-white">
                   Explore the ecosystem <ArrowRight className="size-4" aria-hidden="true" />
-                </a>
-                <Link href="/contact" className="inline-flex h-11 items-center gap-2 rounded-lg border border-white/25 px-5 text-sm font-semibold text-white transition-colors hover:border-orange-300 hover:bg-white/5 focus-visible:ring-2 focus-visible:ring-white">
+                </ButtonLink>
+                <ButtonLink href="/contact" variant="outline" className="h-11 rounded-lg border-white/25 bg-transparent px-5 text-sm font-semibold text-white hover:border-orange-300 hover:bg-white/5 focus-visible:ring-white">
                   Join the ecosystem <ArrowRight className="size-4" aria-hidden="true" />
-                </Link>
+                </ButtonLink>
               </div>
             </Reveal>
             <Reveal delay={0.1} className="mx-auto w-full max-w-2xl lg:max-w-none"><EcosystemChipVisual /></Reveal>
@@ -459,7 +458,7 @@ export function EcosystemDevelopmentPage({ programme }: { programme: ProgrammePa
             <Reveal><Panel number={7} title="Innovation & entrepreneurship" subtitle="From ideas to industry"><BulletList items={entrepreneurship} columns={2} /><SectionLink href="/industry/startups-and-entrepreneurship">Explore startups & entrepreneurship</SectionLink></Panel></Reveal>
             <Reveal delay={0.04}><Panel number={8} title="Investment & financial ecosystem" subtitle="Capital for ecosystem growth"><BulletList items={investment} columns={2} /><SectionLink href="/industry/investment-and-business-development">Explore investment & business development</SectionLink></Panel></Reveal>
             <Reveal delay={0.08}><Panel number={9} title="Infrastructure ecosystem" subtitle="Building infrastructure for growth"><div className="grid grid-cols-2 gap-2">{infrastructure.map((item) => <div key={item} className="rounded-lg border border-border bg-slate-50 p-2 text-center"><Factory className="mx-auto size-4 text-orange-600" aria-hidden="true" /><span className="mt-1.5 block text-[10px] font-semibold leading-tight text-foreground">{item}</span></div>)}</div></Panel></Reveal>
-            <Reveal delay={0.12}><Panel number={10} title="Industrial clusters" subtitle="Creating semiconductor and electronics clusters"><ClusterMap /><ol className="mt-2 space-y-1">{clusters.map((item, index) => <li key={item} className="flex items-center gap-2 text-[10px] text-slate-600"><span className="size-2 rounded-full bg-orange-500" style={{ opacity: 1 - index * 0.08 }} />{item}</li>)}</ol><a href="#intelligence" className="mt-4 flex items-center justify-between rounded-lg bg-[#10243e] px-3 py-2 text-xs font-semibold text-white">Explore ecosystem map <ArrowRight className="size-3.5" aria-hidden="true" /></a></Panel></Reveal>
+            <Reveal delay={0.12}><Panel number={10} title="Industrial clusters" subtitle="Creating semiconductor and electronics clusters"><ClusterMap /><ol className="mt-2 space-y-1">{clusters.map((item, index) => <li key={item} className="flex items-center gap-2 text-[10px] text-slate-600"><span className="size-2 rounded-full bg-orange-500" style={{ opacity: 1 - index * 0.08 }} />{item}</li>)}</ol><ButtonLink href="#intelligence" variant="secondary" className="mt-4 h-auto min-h-9 w-full rounded-lg bg-[#10243e] px-3 py-2 text-xs font-semibold text-white">Explore ecosystem map <ArrowRight className="size-3.5" aria-hidden="true" /></ButtonLink></Panel></Reveal>
           </div>
 
           <div className="mt-4 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
@@ -522,8 +521,8 @@ export function EcosystemDevelopmentPage({ programme }: { programme: ProgrammePa
                   <h2 className="mt-3 font-display text-3xl font-bold leading-tight tracking-[-0.04em] sm:text-4xl">A globally competitive industry requires more than companies. It requires connected institutions, skilled people, research, capital, infrastructure, policy and international partnerships.</h2>
                 </div>
                 <div className="flex flex-wrap gap-2 lg:max-w-xs lg:justify-end">
-                  <Link href="/industry" className="inline-flex h-10 items-center gap-2 rounded-lg bg-orange-500 px-4 text-xs font-semibold text-white hover:bg-orange-400">Explore the ecosystem <ArrowRight className="size-3.5" aria-hidden="true" /></Link>
-                  <Link href="/contact" className="inline-flex h-10 items-center gap-2 rounded-lg border border-white/20 px-4 text-xs font-semibold text-white hover:border-orange-300 hover:bg-white/5">Partner with BSS <ArrowRight className="size-3.5" aria-hidden="true" /></Link>
+                  <ButtonLink href="/industry" className="h-10 rounded-lg px-4 text-xs font-semibold">Explore the ecosystem <ArrowRight className="size-3.5" aria-hidden="true" /></ButtonLink>
+                  <ButtonLink href="/contact" variant="outline" className="h-10 rounded-lg border-white/20 bg-transparent px-4 text-xs font-semibold text-white hover:border-orange-300 hover:bg-white/5">Partner with BSS <ArrowRight className="size-3.5" aria-hidden="true" /></ButtonLink>
                 </div>
               </div>
             </div>

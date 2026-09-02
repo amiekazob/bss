@@ -120,6 +120,201 @@
 }
 
 @layer utilities {
+  .bss-button {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+  }
+
+  .bss-button-wrapper {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: inherit;
+    min-width: 100%;
+    justify-content: center;
+    color: inherit !important;
+  }
+
+  .bss-button-content {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: inherit;
+    color: inherit !important;
+  }
+
+  .bss-button-fluid {
+    --bss-fluid-duration: 7s;
+    --bss-fluid-orange: rgb(255 237 213 / 55%);
+    --bss-fluid-navy: rgb(13 33 59 / 18%);
+    --bss-fluid-teal: rgb(13 148 136 / 16%);
+    --bss-fluid-cream: rgb(255 255 255 / 48%);
+    color: #0d213b !important;
+    background: radial-gradient(circle at 50% 120%, #fdba74 0%, #fb923c 54%, #f97316 100%) !important;
+    border-color: rgb(154 52 18 / 20%) !important;
+    box-shadow: inset 0 1px 1px rgb(255 255 255 / 42%), inset 0 -2px 5px rgb(194 65 12 / 18%), 0 6px 16px rgb(194 65 12 / 18%);
+  }
+
+  .bss-button-fluid-secondary {
+    --bss-fluid-orange: rgb(255 255 255 / 45%);
+    --bss-fluid-navy: rgb(13 33 59 / 16%);
+    --bss-fluid-teal: rgb(14 116 144 / 16%);
+    --bss-fluid-cream: rgb(255 255 255 / 52%);
+    color: #0d213b !important;
+    background: radial-gradient(circle at 50% 120%, #e0f2fe 0%, #bae6fd 54%, #7dd3fc 100%) !important;
+    border-color: rgb(13 33 59 / 16%) !important;
+    box-shadow: inset 0 1px 1px rgb(255 255 255 / 55%), inset 0 -2px 5px rgb(14 116 144 / 12%), 0 6px 16px rgb(13 33 59 / 12%);
+  }
+
+  .bss-button-fluid-danger {
+    --bss-fluid-orange: rgb(255 228 230 / 55%);
+    --bss-fluid-navy: rgb(136 19 55 / 16%);
+    --bss-fluid-teal: rgb(251 113 133 / 18%);
+    --bss-fluid-cream: rgb(255 255 255 / 45%);
+    color: #881337 !important;
+    background: radial-gradient(circle at 50% 120%, #fecdd3 0%, #fda4af 54%, #fb7185 100%) !important;
+    border-color: rgb(136 19 55 / 16%) !important;
+    box-shadow: inset 0 1px 1px rgb(255 255 255 / 45%), inset 0 -2px 5px rgb(190 24 93 / 14%), 0 6px 16px rgb(190 24 93 / 14%);
+  }
+
+  .bss-button-fluid:hover {
+    --bss-fluid-duration: 1.4s;
+    transform: translateY(-1px);
+  }
+
+  .bss-button-fluid-circle {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 999px;
+    filter: blur(var(--bss-fluid-blur, 0.6rem));
+    background: var(--bss-fluid-background, transparent);
+    opacity: 0.9;
+    pointer-events: none;
+    transform: translate(var(--bss-fluid-x, 0), var(--bss-fluid-y, 0));
+    animation: var(--bss-fluid-animation, none) var(--bss-fluid-duration) linear infinite;
+  }
+
+  .bss-button-fluid-circle-1,
+  .bss-button-fluid-circle-9,
+  .bss-button-fluid-circle-10 {
+    --bss-fluid-background: var(--bss-fluid-cream);
+  }
+
+  .bss-button-fluid-circle-3,
+  .bss-button-fluid-circle-4 {
+    --bss-fluid-background: var(--bss-fluid-navy);
+    --bss-fluid-blur: 0.9rem;
+  }
+
+  .bss-button-fluid-circle-5,
+  .bss-button-fluid-circle-6 {
+    --bss-fluid-background: var(--bss-fluid-teal);
+    --bss-fluid-blur: 1rem;
+  }
+
+  .bss-button-fluid-circle-2,
+  .bss-button-fluid-circle-7,
+  .bss-button-fluid-circle-8,
+  .bss-button-fluid-circle-11,
+  .bss-button-fluid-circle-12 {
+    --bss-fluid-background: var(--bss-fluid-orange);
+    --bss-fluid-blur: 0.8rem;
+  }
+
+  .bss-button-fluid-circle-1 { --bss-fluid-x: 0; --bss-fluid-y: -2.5rem; --bss-fluid-animation: bss-fluid-circle-1; }
+  .bss-button-fluid-circle-2 { --bss-fluid-x: 5.75rem; --bss-fluid-y: 0.5rem; --bss-fluid-animation: bss-fluid-circle-2; }
+  .bss-button-fluid-circle-3 { --bss-fluid-x: -0.75rem; --bss-fluid-y: -0.75rem; --bss-fluid-animation: bss-fluid-circle-3; }
+  .bss-button-fluid-circle-4 { --bss-fluid-x: 5rem; --bss-fluid-y: -0.75rem; --bss-fluid-animation: bss-fluid-circle-4; }
+  .bss-button-fluid-circle-5 { --bss-fluid-x: 0.75rem; --bss-fluid-y: -0.25rem; --bss-fluid-animation: bss-fluid-circle-5; }
+  .bss-button-fluid-circle-6 { --bss-fluid-x: 3.5rem; --bss-fluid-y: 1rem; --bss-fluid-animation: bss-fluid-circle-6; }
+  .bss-button-fluid-circle-7 { --bss-fluid-x: 0.5rem; --bss-fluid-y: 1.75rem; --bss-fluid-animation: bss-fluid-circle-7; }
+  .bss-button-fluid-circle-8 { --bss-fluid-x: 1.75rem; --bss-fluid-y: -0.25rem; --bss-fluid-animation: bss-fluid-circle-8; }
+  .bss-button-fluid-circle-9 { --bss-fluid-x: 1.25rem; --bss-fluid-y: -0.75rem; --bss-fluid-animation: bss-fluid-circle-9; }
+  .bss-button-fluid-circle-10 { --bss-fluid-x: 4rem; --bss-fluid-y: 1rem; --bss-fluid-animation: bss-fluid-circle-10; }
+  .bss-button-fluid-circle-11 { --bss-fluid-x: 0.25rem; --bss-fluid-y: 0.25rem; --bss-fluid-animation: bss-fluid-circle-11; }
+  .bss-button-fluid-circle-12 { --bss-fluid-x: 3.25rem; --bss-fluid-y: 0.25rem; --bss-fluid-animation: bss-fluid-circle-12; }
+
+  .bss-button-quiet .bss-button-wrapper,
+  .bss-button:not(.bss-button-fluid) .bss-button-wrapper {
+    min-width: auto;
+  }
+
+  .bss-button-quiet .bss-button-fluid-circle,
+  .bss-button:not(.bss-button-fluid) .bss-button-fluid-circle {
+    display: none;
+  }
+
+  @keyframes bss-fluid-circle-1 {
+    33% { transform: translate(0, 1rem); }
+    66% { transform: translate(0.75rem, 4rem); }
+  }
+
+  @keyframes bss-fluid-circle-2 {
+    33% { transform: translate(5rem, -0.625rem); }
+    66% { transform: translate(4.5rem, -3rem); }
+  }
+
+  @keyframes bss-fluid-circle-3 {
+    33% { transform: translate(1.25rem, 0.75rem); }
+    66% { transform: translate(0.75rem, 0.25rem); }
+  }
+
+  @keyframes bss-fluid-circle-4 {
+    33% { transform: translate(4.75rem, -0.75rem); }
+    66% { transform: translate(7rem, -0.5rem); }
+  }
+
+  @keyframes bss-fluid-circle-5 {
+    33% { transform: translate(5.25rem, 1.75rem); }
+    66% { transform: translate(2.5rem, -2rem); }
+  }
+
+  @keyframes bss-fluid-circle-6 {
+    33% { transform: translate(1.75rem, -1rem); }
+    66% { transform: translate(4.75rem, -3.5rem); }
+  }
+
+  @keyframes bss-fluid-circle-7 {
+    33% { transform: translate(0.5rem, 1.75rem); }
+    66% { transform: translate(1.25rem, -3.75rem); }
+  }
+
+  @keyframes bss-fluid-circle-8 {
+    33% { transform: translate(2rem, -0.25rem); }
+    66% { transform: translate(3.5rem, -1.25rem); }
+  }
+
+  @keyframes bss-fluid-circle-9 {
+    33% { transform: translate(1.25rem, -0.75rem); }
+    66% { transform: translate(5rem, -0.5rem); }
+  }
+
+  @keyframes bss-fluid-circle-10 {
+    33% { transform: translate(4.25rem, 1.25rem); }
+    66% { transform: translate(6.25rem, 1.75rem); }
+  }
+
+  @keyframes bss-fluid-circle-11 {
+    33% { transform: translate(0.25rem, 0.25rem); }
+    66% { transform: translate(4.25rem, 1.25rem); }
+  }
+
+  @keyframes bss-fluid-circle-12 {
+    33% { transform: translate(3.5rem, 0); }
+    66% { transform: translate(3.75rem, -2rem); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bss-button-fluid-circle {
+      animation: none;
+    }
+  }
+
   .bss-glass {
     border: 1px solid rgb(15 23 42 / 10%);
     background: #ffffff;

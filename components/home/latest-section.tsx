@@ -5,6 +5,7 @@ import { getArticlesByCategory } from "@/content/articles";
 import { formatDate } from "@/lib/format";
 import { Container } from "@/components/site/container";
 import { Reveal } from "@/components/site/reveal";
+import { ButtonLink } from "@/components/ui/button";
 import type { Article } from "@/content/schema";
 
 const categoryIcons = {
@@ -77,13 +78,13 @@ export function LatestSection() {
           ))}
         </div>
         <Reveal delay={0.15} className="mt-10 text-center">
-          <Link
-            href={"/more/news-updates" as Route}
-            className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-orange-600 to-orange-500 px-8 text-sm font-bold text-white shadow-[0_10px_30px_rgb(234_88_12_/_30%)] transition-all hover:from-orange-500 hover:to-orange-400"
+          <ButtonLink
+            href="/more/news-updates"
+            className="h-12 rounded-full px-8 text-sm font-bold"
           >
             View All Articles
             <ArrowRight className="size-4" aria-hidden="true" />
-          </Link>
+          </ButtonLink>
         </Reveal>
       </Container>
     </section>

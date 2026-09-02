@@ -19,6 +19,7 @@ import {
 import { Breadcrumbs } from "@/components/site/breadcrumbs";
 import { Container } from "@/components/site/container";
 import { Reveal } from "@/components/site/reveal";
+import { ButtonLink } from "@/components/ui/button";
 import type { ProgrammePage } from "@/content/schema";
 import { cn } from "@/lib/utils";
 
@@ -444,8 +445,8 @@ export function InvestmentBusinessDevelopmentPage({ programme }: { programme: Pr
               <p className="mt-3 max-w-2xl text-base font-semibold leading-relaxed text-slate-100">Connecting capital, businesses and global opportunities across Bangladesh&apos;s semiconductor ecosystem.</p>
               <p className="mt-4 max-w-2xl text-sm leading-relaxed text-slate-200 sm:text-base">{programme.description}</p>
               <div className="mt-8 flex flex-wrap gap-3">
-                <a href="#investment-atlas" className="inline-flex h-11 items-center gap-2 rounded-lg bg-orange-500 px-5 text-sm font-semibold text-white transition-colors hover:bg-orange-400 focus-visible:ring-2 focus-visible:ring-white">Explore investment opportunities <ArrowRight className="size-4" aria-hidden="true" /></a>
-                <a href="#business-opportunities" className="inline-flex h-11 items-center gap-2 rounded-lg border border-white/30 px-5 text-sm font-semibold text-white transition-colors hover:border-orange-300 hover:bg-white/5 focus-visible:ring-2 focus-visible:ring-white">Explore business opportunities <ArrowRight className="size-4" aria-hidden="true" /></a>
+                <ButtonLink href="#investment-atlas" className="h-11 rounded-lg px-5 text-sm font-semibold focus-visible:ring-white">Explore investment opportunities <ArrowRight className="size-4" aria-hidden="true" /></ButtonLink>
+                <ButtonLink href="#business-opportunities" variant="outline" className="h-11 rounded-lg border-white/30 bg-transparent px-5 text-sm font-semibold text-white hover:border-orange-300 hover:bg-white/5 focus-visible:ring-white">Explore business opportunities <ArrowRight className="size-4" aria-hidden="true" /></ButtonLink>
               </div>
             </Reveal>
             <Reveal delay={0.1} className="hidden lg:block"><CapitalNetworkVisual /></Reveal>
@@ -582,7 +583,7 @@ export function InvestmentBusinessDevelopmentPage({ programme }: { programme: Pr
                 <Image src="/images/slider-6.jpg" alt="" fill sizes="(min-width: 1280px) 30vw, 100vw" className="-z-20 object-cover opacity-20" />
                 <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-br from-[#0d213b] via-[#0d213b]/95 to-[#0d213b]/60" />
                 <div><p className="text-xs font-bold tracking-[0.18em] text-orange-300 uppercase">Invest. Partner. Build. Grow.</p><h2 className="mt-3 font-display text-3xl font-bold leading-tight tracking-[-0.04em]">Be part of Bangladesh&apos;s semiconductor future.</h2><p className="mt-4 text-sm leading-relaxed text-slate-300">Whether you are an investor, financial institution, business, technology provider or international partner, connect with opportunities in Bangladesh&apos;s growing semiconductor ecosystem.</p></div>
-                <div className="mt-7 flex flex-wrap gap-2"><a href="#investment-atlas" className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-orange-500 px-3 text-[11px] font-semibold text-white hover:bg-orange-400">Explore investment opportunities <ArrowRight className="size-3" aria-hidden="true" /></a><a href="#business-opportunities" className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-white/25 px-3 text-[11px] font-semibold text-white hover:border-orange-300 hover:bg-white/5">Explore business opportunities <ArrowRight className="size-3" aria-hidden="true" /></a><Link href="/contact" className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-white/25 px-3 text-[11px] font-semibold text-white hover:border-orange-300 hover:bg-white/5">Contact BSS <ArrowRight className="size-3" aria-hidden="true" /></Link></div>
+                <div className="mt-7 flex flex-wrap gap-2"><ButtonLink href="#investment-atlas" className="h-9 rounded-lg px-3 text-[11px] font-semibold">Explore investment opportunities <ArrowRight className="size-3" aria-hidden="true" /></ButtonLink><ButtonLink href="#business-opportunities" variant="outline" className="h-9 rounded-lg border-white/25 bg-transparent px-3 text-[11px] font-semibold text-white hover:border-orange-300 hover:bg-white/5">Explore business opportunities <ArrowRight className="size-3" aria-hidden="true" /></ButtonLink><ButtonLink href="/contact" variant="outline" className="h-9 rounded-lg border-white/25 bg-transparent px-3 text-[11px] font-semibold text-white hover:border-orange-300 hover:bg-white/5">Contact BSS <ArrowRight className="size-3" aria-hidden="true" /></ButtonLink></div>
               </div>
             </Reveal>
           </div>
@@ -601,7 +602,7 @@ export function InvestmentBusinessDevelopmentPage({ programme }: { programme: Pr
                   <h2 className="mt-3 font-display text-3xl font-bold leading-tight tracking-[-0.04em] sm:text-4xl">Investment follows capability, collaboration and credible long-term opportunity.</h2>
                   <p className="mt-4 max-w-2xl text-sm leading-relaxed text-slate-300">BSS helps strengthen the connections among capital, technology, talent, industry, research and global markets needed to grow Bangladesh&apos;s semiconductor ecosystem.</p>
                 </div>
-                <div className="flex flex-wrap gap-2 lg:max-w-sm lg:justify-end"><Link href="/contact" className="inline-flex h-10 items-center gap-2 rounded-lg bg-orange-500 px-4 text-xs font-semibold text-white hover:bg-orange-400"><Handshake className="size-3.5" aria-hidden="true" /> Partner with BSS</Link><a href="#investment-atlas" className="inline-flex h-10 items-center gap-2 rounded-lg border border-white/25 px-4 text-xs font-semibold text-white hover:border-orange-300 hover:bg-white/5">Explore the atlas <ArrowRight className="size-3.5" aria-hidden="true" /></a></div>
+                <div className="flex flex-wrap gap-2 lg:max-w-sm lg:justify-end"><ButtonLink href="/contact" className="h-10 rounded-lg px-4 text-xs font-semibold"><Handshake className="size-3.5" aria-hidden="true" /> Partner with BSS</ButtonLink><ButtonLink href="#investment-atlas" variant="outline" className="h-10 rounded-lg border-white/25 bg-transparent px-4 text-xs font-semibold text-white hover:border-orange-300 hover:bg-white/5">Explore the atlas <ArrowRight className="size-3.5" aria-hidden="true" /></ButtonLink></div>
               </div>
             </div>
           </Reveal>

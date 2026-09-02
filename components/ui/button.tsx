@@ -1,23 +1,27 @@
 import { Button as ButtonPrimitive } from "@base-ui/react/button"
 import { cva, type VariantProps } from "class-variance-authority"
+import Link from "next/link"
+import type { Route } from "next"
 
 import { cn } from "@/lib/utils"
 
+const fluidCircles = Array.from({ length: 12 }, (_, index) => index + 1)
+
 const buttonVariants = cva(
-  "group/button inline-flex shrink-0 items-center justify-center rounded-2xl border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30 active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "bss-button group/button relative isolate inline-flex shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30 active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground hover:bg-primary/80",
+        default: "bss-button-fluid bg-primary text-primary-foreground",
         outline:
           "border-border bg-background hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground",
         secondary:
-          "bg-secondary text-secondary-foreground hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)] aria-expanded:bg-secondary aria-expanded:text-secondary-foreground",
+          "bss-button-fluid bss-button-fluid-secondary bg-secondary text-secondary-foreground aria-expanded:bg-secondary aria-expanded:text-secondary-foreground",
         ghost:
-          "hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground",
+          "bss-button-quiet hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground",
         destructive:
-          "bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20",
-        link: "text-primary underline-offset-4 hover:underline",
+          "bss-button-fluid bss-button-fluid-danger bg-destructive/10 text-destructive focus-visible:border-destructive/40 focus-visible:ring-destructive/20",
+        link: "bss-button-quiet text-primary underline-offset-4 hover:underline",
       },
       size: {
         default:
@@ -42,6 +46,7 @@ function Button({
   className,
   variant = "default",
   size = "default",
+  children,
   ...props
 }: ButtonPrimitive.Props & VariantProps<typeof buttonVariants>) {
   return (
@@ -49,8 +54,35 @@ function Button({
       data-slot="button"
       className={cn(buttonVariants({ variant, size, className }))}
       {...props}
+    >
+      <span className="bss-button-wrapper">
+        {fluidCircles.map((circle) => (
+          <span
+            key={circle}
+            className={`bss-button-fluid-circle bss-button-fluid-circle-${circle}`}
+            aria-hidden="true"
+          />
+        ))}
+        <span className="bss-button-content">{children}</span>
+      </span>
+    </ButtonPrimitive>
+  )
+}
+
+type ButtonLinkProps = Omit<ButtonPrimitive.Props, "render"> &
+  VariantProps<typeof buttonVariants> & {
+    href: string
+  }
+
+function ButtonLink({ href, ...props }: ButtonLinkProps) {
+  return (
+    <Button
+      render={
+        href.startsWith("/") ? <Link href={href as Route} /> : <a href={href} />
+      }
+      {...props}
     />
   )
 }
 
-export { Button, buttonVariants }
+export { Button, ButtonLink, buttonVariants }

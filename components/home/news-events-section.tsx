@@ -8,6 +8,7 @@ import { getPublishedEvents } from "@/lib/content";
 import { formatDate } from "@/lib/format";
 import { Container } from "@/components/site/container";
 import { Reveal } from "@/components/site/reveal";
+import { ButtonLink } from "@/components/ui/button";
 import type { Article, Event } from "@/content/schema";
 
 const newsImages = [
@@ -144,13 +145,13 @@ export async function NewsEventsSection() {
                 upcoming events shaping Bangladesh&apos;s semiconductor community.
               </p>
             </div>
-            <Link
-              href={"/more/news-updates" as Route}
-              className="inline-flex h-10 items-center gap-1.5 rounded-full bg-orange-600 px-5 text-sm font-semibold text-white transition-colors hover:bg-orange-500"
+            <ButtonLink
+              href="/more/news-updates"
+              className="h-10 rounded-full px-5 text-sm font-semibold"
             >
               View All
               <ArrowRight className="size-4" aria-hidden="true" />
-            </Link>
+            </ButtonLink>
           </div>
         </Reveal>
         <div className="mt-10 grid gap-5 md:grid-cols-3">

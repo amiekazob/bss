@@ -25,6 +25,7 @@ import {
 import { Breadcrumbs } from "@/components/site/breadcrumbs";
 import { Container } from "@/components/site/container";
 import { Reveal } from "@/components/site/reveal";
+import { ButtonLink } from "@/components/ui/button";
 import { getArticlesByCategory } from "@/content/articles";
 import type { Article, ProgrammePage } from "@/content/schema";
 import { formatDate } from "@/lib/format";
@@ -298,8 +299,8 @@ export function SemiconductorIndustryPage({ programme }: { programme: ProgrammeP
             <p className="mt-3 max-w-[27ch] whitespace-normal break-words text-base font-semibold leading-relaxed text-slate-100 sm:max-w-2xl">{programme.tagline}</p>
             <p className="mt-4 max-w-[40ch] whitespace-normal break-words text-sm leading-relaxed text-slate-200 sm:max-w-2xl sm:text-base">{programme.description}</p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <a href="#value-chain" className="inline-flex h-11 items-center gap-2 rounded-lg bg-orange-500 px-5 text-sm font-semibold text-white transition-colors hover:bg-orange-400 focus-visible:ring-2 focus-visible:ring-white">Explore the value chain <ArrowRight className="size-4" aria-hidden="true" /></a>
-              <a href="#bangladesh-industry" className="inline-flex h-11 items-center gap-2 rounded-lg border border-white/30 px-5 text-sm font-semibold text-white transition-colors hover:border-orange-300 hover:bg-white/5 focus-visible:ring-2 focus-visible:ring-white">Bangladesh semiconductor ecosystem <ArrowRight className="size-4" aria-hidden="true" /></a>
+              <ButtonLink href="#value-chain" className="h-11 rounded-lg px-5 text-sm font-semibold focus-visible:ring-white">Explore the value chain <ArrowRight className="size-4" aria-hidden="true" /></ButtonLink>
+              <ButtonLink href="#bangladesh-industry" variant="outline" className="h-11 rounded-lg border-white/30 bg-transparent px-5 text-sm font-semibold text-white hover:border-orange-300 hover:bg-white/5 focus-visible:ring-white">Bangladesh semiconductor ecosystem <ArrowRight className="size-4" aria-hidden="true" /></ButtonLink>
             </div>
           </div>
         </Container>
@@ -410,7 +411,7 @@ export function SemiconductorIndustryPage({ programme }: { programme: ProgrammeP
               <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-[#0d213b] via-[#0d213b]/95 to-[#0d213b]/55" />
               <div className="relative grid items-end gap-8 lg:grid-cols-[1fr_auto]">
                 <div className="max-w-3xl"><p className="text-xs font-bold tracking-[0.18em] text-orange-300 uppercase">Build Bangladesh&apos;s semiconductor future</p><h2 className="mt-3 font-display text-3xl font-bold leading-tight tracking-[-0.04em] sm:text-4xl">Together, we can build a resilient, innovative and globally competitive semiconductor industry.</h2><p className="mt-4 max-w-2xl text-sm leading-relaxed text-slate-300">Connect with BSS across research, talent, industry, policy and ecosystem development.</p></div>
-                <div className="flex flex-wrap gap-2 lg:max-w-sm lg:justify-end"><Link href="/contact" className="inline-flex h-10 items-center gap-2 rounded-lg bg-orange-500 px-4 text-xs font-semibold text-white hover:bg-orange-400"><Handshake className="size-3.5" aria-hidden="true" /> Partner with BSS</Link><Link href="/industry" className="inline-flex h-10 items-center gap-2 rounded-lg border border-white/25 px-4 text-xs font-semibold text-white hover:border-orange-300 hover:bg-white/5">Explore industry & ecosystem <ArrowRight className="size-3.5" aria-hidden="true" /></Link><Link href="/research" className="inline-flex h-10 items-center gap-2 rounded-lg border border-white/25 px-4 text-xs font-semibold text-white hover:border-orange-300 hover:bg-white/5">Explore research <ArrowRight className="size-3.5" aria-hidden="true" /></Link></div>
+                <div className="flex flex-wrap gap-2 lg:max-w-sm lg:justify-end"><ButtonLink href="/contact" className="h-10 rounded-lg px-4 text-xs font-semibold"><Handshake className="size-3.5" aria-hidden="true" /> Partner with BSS</ButtonLink><ButtonLink href="/industry" variant="outline" className="h-10 rounded-lg border-white/25 bg-transparent px-4 text-xs font-semibold text-white hover:border-orange-300 hover:bg-white/5">Explore industry & ecosystem <ArrowRight className="size-3.5" aria-hidden="true" /></ButtonLink><ButtonLink href="/research" variant="outline" className="h-10 rounded-lg border-white/25 bg-transparent px-4 text-xs font-semibold text-white hover:border-orange-300 hover:bg-white/5">Explore research <ArrowRight className="size-3.5" aria-hidden="true" /></ButtonLink></div>
               </div>
             </div>
           </Reveal>

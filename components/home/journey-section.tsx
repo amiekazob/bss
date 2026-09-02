@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Route } from "next";
 import { Building2, Compass, FlaskConical, GraduationCap, Sparkles } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Button, ButtonLink } from "@/components/ui/button";
 import { Container } from "@/components/site/container";
 import { Reveal } from "@/components/site/reveal";
 
@@ -56,12 +56,13 @@ export function JourneySection() {
                 <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
                   {step.tagline}
                 </p>
-                <Link
-                  href={step.href as Route}
-                  className="mt-6 inline-flex h-10 items-center justify-center rounded-lg border border-orange-600/30 bg-orange-50 px-4 text-sm font-bold text-orange-700 transition-colors hover:bg-orange-600 hover:text-white"
+                <ButtonLink
+                  href={step.href}
+                  variant="outline"
+                  className="mt-6 h-10 rounded-lg border-orange-600/30 bg-orange-50 px-4 text-sm font-bold text-orange-700 hover:bg-orange-600 hover:text-white"
                 >
                   Explore
-                </Link>
+                </ButtonLink>
               </article>
             </Reveal>
           ))}
