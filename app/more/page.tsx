@@ -98,7 +98,7 @@ export default function MorePage() {
                   </p>
                 </div>
                 <Link
-                  href={"/news/connecting-bangladesh-global-semiconductor-community" as Route}
+                  href={"/news/bangladesh-semiconductor-society-collaborates-with-center-for-bangladesh-and-globalization-to-advance-semiconductor-policy-and-global-engagement" as Route}
                   className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-orange-700 hover:text-orange-600"
                 >
                   Read the vision

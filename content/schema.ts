@@ -165,6 +165,8 @@ export const articleCategorySchema = z.enum([
   title: z.string().min(1),
   date: dateSchema,
   excerpt: z.string().min(1),
+  image: z.string().min(1),
+  imageAlt: z.string().min(1),
   category: articleCategorySchema,
   body: z.array(programmeSectionSchema).min(1),
 });

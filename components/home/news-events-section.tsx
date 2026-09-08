@@ -3,19 +3,13 @@ import Link from "next/link";
 import type { Route } from "next";
 import { ArrowRight, CalendarDays, MapPin } from "lucide-react";
 import { getArticlesByCategory } from "@/content/articles";
-import { homeSlides } from "@/content/home";
 import { getPublishedEvents } from "@/lib/content";
 import { formatDate } from "@/lib/format";
 import { Container } from "@/components/site/container";
 import { Reveal } from "@/components/site/reveal";
 import { ButtonLink } from "@/components/ui/button";
+import { NewsCarousel } from "@/components/home/news-carousel";
 import type { Article, Event } from "@/content/schema";
-
-const newsImages = [
-  { src: homeSlides[0].image, alt: homeSlides[0].imageAlt },
-  { src: homeSlides[3].image, alt: homeSlides[3].imageAlt },
-  { src: homeSlides[4].image, alt: homeSlides[4].imageAlt },
-] as const;
 
 function CardImage({
   src,
@@ -40,15 +34,15 @@ function CardImage({
   );
 }
 
-function NewsCard({ article, image }: { article: Article; image: { src: string; alt: string } }) {
+function NewsCard({ article }: { article: Article }) {
   return (
     <Link
       href={`/news/${article.slug}` as Route}
       className="group flex h-full flex-col rounded-[1.5rem] border border-border bg-white p-5 shadow-[0_2px_6px_rgb(15_23_42_/_4%),0_16px_40px_rgb(15_23_42_/_6%)] transition-all hover:-translate-y-0.5 hover:border-orange-600/30 hover:shadow-[0_24px_60px_rgb(234_88_12_/_12%)]"
     >
       <CardImage
-        src={image.src}
-        alt={image.alt}
+        src={article.image}
+        alt={article.imageAlt}
         overlay={
           <span className="absolute top-3 left-3 rounded-md bg-black/60 px-2.5 py-1 text-[10px] font-bold tracking-wide text-white uppercase backdrop-blur">
             {article.kicker}
@@ -124,9 +118,8 @@ function EventMiniCard({ event, image }: { event: Event; image: { src: string; a
 }
 
 export async function NewsEventsSection() {
-  const news = getArticlesByCategory("news").slice(0, 2);
+  const news = getArticlesByCategory("news");
   const [featuredEvent] = await getPublishedEvents();
-  const secondNews = getArticlesByCategory("publication").slice(0, 1);
 
   return (
     <section className="bg-white py-16 sm:py-24">
@@ -154,22 +147,25 @@ export async function NewsEventsSection() {
             </ButtonLink>
           </div>
         </Reveal>
-        <div className="mt-10 grid gap-5 md:grid-cols-3">
+        <NewsCarousel>
           {news.map((article, index) => (
-            <Reveal key={article.id} delay={index * 0.06}>
-              <NewsCard article={article} image={newsImages[index]} />
+            <Reveal
+              key={article.id}
+              delay={(index % 3) * 0.06}
+              className="w-full shrink-0 snap-start sm:w-[22rem] lg:w-[25rem]"
+            >
+              <NewsCard article={article} />
             </Reveal>
           ))}
           {featuredEvent ? (
-            <Reveal delay={0.12}>
-              <EventMiniCard event={featuredEvent} image={newsImages[2]} />
-            </Reveal>
-          ) : secondNews[0] ? (
-            <Reveal delay={0.12}>
-              <NewsCard article={secondNews[0]} image={newsImages[2]} />
+            <Reveal delay={0.12} className="w-full shrink-0 snap-start sm:w-[22rem] lg:w-[25rem]">
+              <EventMiniCard
+                event={featuredEvent}
+                image={{ src: "/images/slider-6.jpg", alt: "Semiconductor circuit technology" }}
+              />
             </Reveal>
           ) : null}
-        </div>
+        </NewsCarousel>
       </Container>
     </section>
   );
