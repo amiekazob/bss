@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { ProgrammePageView } from "@/components/site/programme-page";
 import { StructuredDetailPage } from "@/components/site/structured-detail-page";
 import { UpdatesListing } from "@/components/site/updates-listing";
+import { ResearchAreasPage } from "@/components/research/research-areas-page";
 import { getProgrammePageBySlug } from "@/lib/content";
 import { getStructuredDetail, getStructuredParams, structuredSections } from "@/content/structured-sections";
 
@@ -17,6 +18,14 @@ export async function generateMetadata({ params }: PageProps<"/research/[slug]">
       title: "Research Updates",
       description: structuredSections.research.description,
       alternates: { canonical: "/research/research-updates" },
+    };
+  }
+  if (slug === "research-areas") {
+    return {
+      title: "Research Areas",
+      description:
+        "Semiconductor technology is entering an era where progress will depend not only on scaling, but on new materials, devices, architectures, integration approaches and computing paradigms.",
+      alternates: { canonical: "/research/research-areas" },
     };
   }
   const programme = await getProgrammePageBySlug(slug);
@@ -35,6 +44,9 @@ export default async function ResearchDetailPage({ params }: PageProps<"/researc
   const { slug } = await params;
   if (slug === "research-updates") {
     return <UpdatesListing root="research" />;
+  }
+  if (slug === "research-areas") {
+    return <ResearchAreasPage />;
   }
   const programme = await getProgrammePageBySlug(slug);
   if (programme) {

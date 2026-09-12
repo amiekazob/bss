@@ -46,13 +46,11 @@ function ArticleSkeleton() {
     <div className="bg-[#f7f9fc] py-10 sm:py-14">
       <Container>
         <div className="h-4 w-40 animate-pulse rounded bg-slate-200" />
-        <div className="mt-10 grid gap-8 lg:grid-cols-[1fr_0.8fr]">
-          <div className="space-y-5">
-            <div className="h-5 w-44 animate-pulse rounded bg-slate-200" />
-            <div className="h-28 max-w-3xl animate-pulse rounded bg-slate-200" />
-            <div className="h-16 max-w-2xl animate-pulse rounded bg-slate-200" />
-          </div>
-          <div className="aspect-[4/3] animate-pulse rounded-[1.25rem] bg-slate-200" />
+        <div className="mt-10 aspect-[16/9] w-full animate-pulse rounded-[1.5rem] bg-slate-200 sm:aspect-[21/9]" />
+        <div className="mt-10 max-w-4xl space-y-5">
+          <div className="h-5 w-44 animate-pulse rounded bg-slate-200" />
+          <div className="h-28 max-w-3xl animate-pulse rounded bg-slate-200" />
+          <div className="h-16 max-w-2xl animate-pulse rounded bg-slate-200" />
         </div>
       </Container>
     </div>
@@ -177,8 +175,20 @@ async function ArticleContent({
               { label: article.title },
             ]}
           />
-          <div className="mt-10 grid items-end gap-10 lg:grid-cols-[1fr_0.82fr] lg:gap-14">
-            <div className="min-w-0">
+          <figure className="relative mt-10 aspect-[16/9] w-full overflow-hidden rounded-[1.5rem] border border-slate-200 bg-slate-200 shadow-[0_20px_60px_rgb(13_33_59_/_0.12)] sm:aspect-[21/9]">
+            <Image
+              src={article.image}
+              alt={article.imageAlt}
+              fill
+              priority
+              sizes="100vw"
+              className="object-cover"
+            />
+            <figcaption className="absolute right-3 bottom-3 rounded-md bg-[#0d213b]/80 px-2.5 py-1 text-[9px] font-semibold tracking-wide text-white uppercase backdrop-blur">
+              Semiconductor technology
+            </figcaption>
+          </figure>
+          <div className="mt-10 max-w-4xl">
               <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-[10px] font-bold tracking-[0.16em] uppercase">
                 <span className="inline-flex items-center gap-1.5 text-orange-700">
                   <Newspaper className="size-3.5" aria-hidden="true" />
@@ -202,20 +212,6 @@ async function ArticleContent({
                 <span>News desk</span>
               </div>
             </div>
-            <figure className="relative aspect-[4/3] overflow-hidden rounded-[1.5rem] border border-slate-200 bg-slate-200 shadow-[0_20px_60px_rgb(13_33_59_/_0.12)]">
-              <Image
-                src={article.image}
-                alt={article.imageAlt}
-                fill
-                priority
-                sizes="(min-width: 1024px) 40vw, 100vw"
-                className="object-cover"
-              />
-              <figcaption className="absolute right-3 bottom-3 rounded-md bg-[#0d213b]/80 px-2.5 py-1 text-[9px] font-semibold tracking-wide text-white uppercase backdrop-blur">
-                Semiconductor technology
-              </figcaption>
-            </figure>
-          </div>
         </Container>
       </section>
       <section className="bg-white py-12 sm:py-16 lg:py-20">
