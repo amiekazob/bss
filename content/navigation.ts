@@ -1,6 +1,11 @@
 import { sectionSchema, navigationLinkSchema } from "@/content/schema";
 
-const link = (id: string, title: string, href: string) => ({ id, title, href });
+const link = (id: string, title: string, href: string, description?: string) => ({
+  id,
+  title,
+  href,
+  ...(description ? { description } : {}),
+});
 
 export const navigationSections = sectionSchema.array().parse([
   {
@@ -8,94 +13,92 @@ export const navigationSections = sectionSchema.array().parse([
     title: "About BSS",
     href: "/about",
     description: "Learn about the Bangladesh Semiconductor Society, its founder, vision, mission, objectives and governance.",
-    items: [
-      link("about-the-society", "About the Society", "/about/society"),
-      link("our-founder", "A Visionary Pragmatist: Our Founder", "/about/founder"),
-      link("vision-mission", "Vision & Mission", "/about/vision-mission"),
-      link("objectives", "Objectives", "/about/objectives"),
-      link("global-board", "Global Board", "/about/global-board"),
-      link("leadership", "Leadership", "/about/leadership"),
-      link("governing-body", "Governing Body", "/about/governing-body"),
-      link("organisational-structure", "Organisational Structure", "/wings"),
+    items: [],
+    groups: [
+      {
+        title: "The Society",
+        items: [
+          link("about-the-society", "About the Society", "/about/society"),
+          link("our-founder", "A Visionary Pragmatist: Our Founder", "/about/founder"),
+          link("vision-mission", "Vision & Mission", "/about/vision-mission"),
+          link("objectives", "Objectives", "/about/objectives"),
+        ],
+      },
+      {
+        title: "Boards & Councils",
+        items: [
+          link("global-board", "Global Board", "/about/global-board"),
+          link("advisors", "Advisors", "/about/advisors"),
+          link("advisory-council", "Advisory Council", "/about/advisory-council"),
+          link("international-advisory-council", "International Advisory Council", "/about/international-advisory-council"),
+        ],
+      },
+      {
+        title: "Boards & Governance",
+        items: [
+          link("governing-body", "Governing Body", "/about/governing-body"),
+          link("governance", "Governance", "/about/governance"),
+        ],
+      },
     ],
   },
   {
-    id: "research",
-    title: "Research & Innovation",
-    href: "/research",
-    description: "Advancing knowledge, technology and innovation across the semiconductor ecosystem.",
-    items: [
-      link("research-updates", "Research Updates", "/research/research-updates"),
-      link("research-areas", "Research Areas", "/research/research-areas"),
-      link("research-programs", "Research Programs", "/research/research-programs"),
-      link("semiconductor-technology-ic-design", "Semiconductor Technology & IC Design", "/research/semiconductor-technology-and-ic-design"),
-      link("advanced-materials-emerging-technologies", "Advanced Materials & Emerging Technologies", "/research/advanced-materials-and-emerging-technologies"),
-      link("research-collaboration", "Research Collaboration", "/research/research-collaboration"),
-      link("innovation-technology-transfer", "Innovation & Technology Transfer", "/research/innovation-and-technology-transfer"),
+    id: "research-areas",
+    title: "Research Areas",
+    href: "/research/research-areas",
+    description: "Explore the semiconductor technologies and disciplines that BSS advances through research.",
+    items: [],
+  },
+  {
+    id: "stay-informed",
+    title: "Stay Informed",
+    href: "/stay-informed",
+    description: "News, articles, announcements, events, press and media coverage, and newsletters from the Bangladesh Semiconductor Society.",
+    items: [],
+    groups: [
+      {
+        title: "News & Insights",
+        items: [
+          link("news", "News", "/stay-informed/news-updates"),
+          link("semiconductor-insights", "Semiconductor Insights", "/stay-informed/semiconductor-insights"),
+          link("articles", "Articles", "/stay-informed/articles"),
+        ],
+      },
+      {
+        title: "Press Releases & Events",
+        items: [
+          link("press-release", "Press Release", "/stay-informed/press-releases"),
+          link("events", "Events", "/stay-informed/events"),
+        ],
+      },
+      {
+        title: "Media & Newsletter",
+        items: [
+          link("press-and-media", "Press and Media", "/stay-informed/press-and-media", "Find BSS press statements, media coverage and press contact information."),
+          link("newsletter", "Newsletter", "/stay-informed/newsletter", "Explore newsletter updates and announcements from the Society."),
+        ],
+      },
     ],
   },
   {
-    id: "education",
-    title: "Education & Professional Development",
-    href: "/education",
-    description: "Building knowledge, skills and capabilities for the semiconductor future.",
-    items: [
-      link("education-training-updates", "Education & Training Updates", "/education/education-and-training-updates"),
-      link("semiconductor-education", "Semiconductor Education", "/education/semiconductor-education"),
-      link("training-capacity-building", "Training & Capacity Building", "/education/training-and-capacity-building"),
-      link("professional-development", "Professional Development", "/education/professional-development"),
-      link("workshops-technical-courses", "Workshops & Technical Courses", "/education/workshops-and-technical-courses"),
-      link("student-early-career-programs", "Student & Early-Career Programs", "/education/student-and-early-career-programs"),
-      link("industry-academia-learning", "Industry-Academia Learning", "/education/industry-academia-learning"),
-    ],
-  },
-  {
-    id: "industry",
-    title: "Industry & Ecosystem",
-    href: "/industry",
-    description: "Connecting ideas, innovation and industry across Bangladesh's semiconductor ecosystem.",
-    items: [
-      link("industry-updates", "Industry Updates", "/industry/industry-updates"),
-      link("semiconductor-industry", "Semiconductor Industry", "/industry/semiconductor-industry"),
-      link("industry-engagement", "Industry Engagement", "/industry/industry-engagement"),
-      link("startups-entrepreneurship", "Startups & Entrepreneurship", "/industry/startups-and-entrepreneurship"),
-      link("supply-chain-manufacturing", "Supply Chain & Manufacturing Ecosystem", "/industry/supply-chain-and-manufacturing-ecosystem"),
-      link("investment-business-development", "Investment & Business Development", "/industry/investment-and-business-development"),
-      link("ecosystem-development", "Ecosystem Development", "/industry/ecosystem-development"),
-    ],
-  },
-  {
-    id: "publications",
-    title: "Publications & Knowledge",
-    href: "/publications",
-    description: "Sharing knowledge, research and insights for the semiconductor community.",
-    items: [
-      link("bss-journal", "BSS Journal", "/publications/bss-journal"),
-      link("research-publications", "Research Publications", "/publications/research-publications"),
-      link("technical-publications", "Technical Publications", "/publications/technical-publications"),
-      link("industry-publications", "Industry Publications", "/publications/industry-publications"),
-      link("policy-strategy-publications", "Policy & Strategy Publications", "/publications/policy-strategy-publications"),
-      link("educational-resources", "Educational Resources", "/publications/educational-resources"),
-      link("bss-newsletter", "BSS Newsletter", "/publications/bss-newsletter"),
-      link("books-special-publications", "Books & Special Publications", "/publications/books-special-publications"),
-      link("publication-opportunities", "Publication Opportunities", "/publications/publication-opportunities"),
-    ],
-  },
-  {
-    id: "events",
-    title: "Events",
-    href: "/events",
-    description: "Discover events shaping Bangladesh's semiconductor community.",
-    items: [
-      link("upcoming-events", "Upcoming Events", "/events/upcoming-events"),
-      link("conferences-summits", "Conferences & Summits", "/events/conferences-summits"),
-      link("seminars-symposiums", "Seminars & Symposiums", "/events/seminars-symposiums"),
-      link("workshops-training-events", "Workshops & Training Events", "/events/workshops-training-events"),
-      link("competitions-challenges", "Competitions & Challenges", "/events/competitions-challenges"),
-      link("exhibitions-showcases", "Exhibitions & Technology Showcases", "/events/exhibitions-technology-showcases"),
-      link("webinars-online-events", "Webinars & Online Events", "/events/webinars-online-events"),
-      link("past-events", "Past Events", "/events/past-events"),
-      link("call-for-participation", "Call for Participation", "/events/call-for-participation"),
+    id: "get-involved",
+    title: "Get Involved",
+    href: "/get-involved",
+    description: "Explore careers, internships, partnerships and ways to connect with the Bangladesh Semiconductor Society.",
+    items: [],
+    groups: [
+      {
+        title: "Contribute",
+        items: [
+          link("career", "Career", "/get-involved/careers", "Explore career pathways connected to Bangladesh’s semiconductor ecosystem."),
+          link("internship", "Internship", "/get-involved/internship", "Explore practical learning pathways for students and early-career professionals."),
+          link("partner-with-us", "Partner with Us", "/get-involved/partner-with-us", "Collaborate with BSS across research, education, workforce development and industry engagement."),
+        ],
+      },
+      {
+        title: "Get in Touch",
+        items: [link("contact-us", "Contact Us", "/get-involved/contact-us", "Contact the Society about membership, partnerships, events or general enquiries.")],
+      },
     ],
   },
   {
@@ -103,15 +106,27 @@ export const navigationSections = sectionSchema.array().parse([
     title: "Fellowship",
     href: "/fellowship",
     description: "Professional recognition pathways for individuals contributing to Bangladesh's semiconductor ecosystem.",
-    items: [
-      link("fellowship", "Fellowship", "/fellowship"),
-      link("professional-fellowship", "Professional Fellowship", "/fellowship/professional-fellowship"),
-      link("research-fellowship", "Research Fellowship", "/fellowship/research-fellowship"),
-      link("student-fellowship", "Student Fellowship", "/fellowship/student-fellowship"),
-      link("honorary-fellowship", "Honorary Fellowship", "/fellowship/honorary-fellowship"),
-      link("distinguished-fellowship", "Distinguished Fellowship", "/fellowship/distinguished-fellowship"),
-      link("corporate-technology-fellowship", "Corporate Technology Fellowship", "/fellowship/corporate-technology-fellowship"),
-      link("corporate-executive-fellowship", "Corporate Executive Fellowship", "/fellowship/corporate-executive-fellowship"),
+    items: [],
+    groups: [
+      {
+        title: "Overview",
+        items: [link("fellowship", "Fellowship", "/fellowship")],
+      },
+      {
+        title: "Fellowship Pathways",
+        items: [
+          link("professional-fellowship", "Professional Fellowship", "/fellowship/professional-fellowship"),
+          link("research-fellowship", "Research Fellowship", "/fellowship/research-fellowship"),
+          link("student-fellowship", "Student Fellowship", "/fellowship/student-fellowship"),
+        ],
+      },
+      {
+        title: "Distinguished Recognition",
+        items: [
+          link("honorary-fellowship", "Honorary Fellowship", "/fellowship/honorary-fellowship"),
+          link("distinguished-fellowship", "Distinguished Fellowship", "/fellowship/distinguished-fellowship"),
+        ],
+      },
     ],
   },
   {
@@ -119,18 +134,32 @@ export const navigationSections = sectionSchema.array().parse([
     title: "Advisory Council",
     href: "/about/advisory-council",
     description: "Connect with the advisory councils guiding BSS across policy, technology, industry, finance and global affairs.",
-    items: [
-      link("government-affairs-advisory-council", "Government Affairs Advisory Council", "/about/advisory-council/government-affairs-advisory-council"),
-      link("policy-regulatory-advisory-council", "Policy & Regulatory Advisory Council", "/about/advisory-council/policy-regulatory-advisory-council"),
-      link("technology-semiconductor-advisory-council", "Technology & Semiconductor Advisory Council", "/about/advisory-council/technology-semiconductor-advisory-council"),
-      link("industry-manufacturing-advisory-council", "Industry & Manufacturing Advisory Council", "/about/advisory-council/industry-manufacturing-advisory-council"),
-      link("academic-research-advisory-council", "Academic & Research Advisory Council", "/about/advisory-council/academic-research-advisory-council"),
-      link("investment-venture-capital-advisory-council", "Investment & Venture Capital Advisory Council", "/about/advisory-council/investment-venture-capital-advisory-council"),
-      link("banking-finance-advisory-council", "Banking & Finance Advisory Council", "/about/advisory-council/banking-finance-advisory-council"),
-      link("legal-ip-compliance-advisory-council", "Legal, IP & Compliance Advisory Council", "/about/advisory-council/legal-ip-compliance-advisory-council"),
-      link("international-global-affairs-advisory-council", "International & Global Affairs Advisory Council", "/about/advisory-council/international-global-affairs-advisory-council"),
-    ],
+    items: [],
     groups: [
+      {
+        title: "Policy & Technology",
+        items: [
+          link("government-affairs-advisory-council", "Government Affairs Advisory Council", "/about/advisory-council/government-affairs-advisory-council"),
+          link("policy-regulatory-advisory-council", "Policy & Regulatory Advisory Council", "/about/advisory-council/policy-regulatory-advisory-council"),
+          link("technology-semiconductor-advisory-council", "Technology & Semiconductor Advisory Council", "/about/advisory-council/technology-semiconductor-advisory-council"),
+        ],
+      },
+      {
+        title: "Industry, Research & Investment",
+        items: [
+          link("industry-manufacturing-advisory-council", "Industry & Manufacturing Advisory Council", "/about/advisory-council/industry-manufacturing-advisory-council"),
+          link("academic-research-advisory-council", "Academic & Research Advisory Council", "/about/advisory-council/academic-research-advisory-council"),
+          link("investment-venture-capital-advisory-council", "Investment & Venture Capital Advisory Council", "/about/advisory-council/investment-venture-capital-advisory-council"),
+        ],
+      },
+      {
+        title: "Finance & Global Affairs",
+        items: [
+          link("banking-finance-advisory-council", "Banking & Finance Advisory Council", "/about/advisory-council/banking-finance-advisory-council"),
+          link("legal-ip-compliance-advisory-council", "Legal, IP & Compliance Advisory Council", "/about/advisory-council/legal-ip-compliance-advisory-council"),
+          link("international-global-affairs-advisory-council", "International & Global Affairs Advisory Council", "/about/advisory-council/international-global-affairs-advisory-council"),
+        ],
+      },
       {
         title: "Engagement",
         items: [
@@ -143,60 +172,16 @@ export const navigationSections = sectionSchema.array().parse([
     ],
   },
   {
-    id: "affiliation",
-    title: "Affiliation",
-    href: "/affiliation",
-    description: "Explore affiliation pathways for organizations and institutions connected to Bangladesh's semiconductor ecosystem.",
-    items: [],
-    groups: [
-      {
-        title: "Why Affiliation",
-        items: [
-          link("affiliation-vision-mission", "Vision & Mission", "/affiliation/why-affiliation/vision-mission"),
-          link("about-affiliation", "About Affiliation", "/affiliation/why-affiliation/about-affiliation"),
-          link("why-become-an-affiliate", "Why Become an Affiliate", "/affiliation/why-affiliation/why-become-an-affiliate"),
-          link("benefits-of-affiliation", "Benefits of Affiliation", "/affiliation/why-affiliation/benefits-of-affiliation"),
-        ],
-      },
-      {
-        title: "Corporate & Institutional Affiliation",
-        items: [
-          link("companies-corporations", "Companies & Corporations", "/affiliation/corporate-institutional-affiliation/companies-corporations"),
-          link("banks-financial-institutions", "Banks & Financial Institutions", "/affiliation/corporate-institutional-affiliation/banks-financial-institutions"),
-          link("technology-electronics-companies", "Technology & Electronics Companies", "/affiliation/corporate-institutional-affiliation/technology-electronics-companies"),
-          link("manufacturing-industrial-organizations", "Manufacturing & Industrial Organizations", "/affiliation/corporate-institutional-affiliation/manufacturing-industrial-organizations"),
-          link("telecommunications-infrastructure", "Telecommunications & Infrastructure", "/affiliation/corporate-institutional-affiliation/telecommunications-infrastructure"),
-          link("healthcare-pharmaceutical-organizations", "Healthcare & Pharmaceutical Organizations", "/affiliation/corporate-institutional-affiliation/healthcare-pharmaceutical-organizations"),
-          link("universities-research-institutions", "Universities & Research Institutions", "/affiliation/corporate-institutional-affiliation/universities-research-institutions"),
-          link("professional-bodies-industry-associations", "Professional Bodies & Industry Associations", "/affiliation/corporate-institutional-affiliation/professional-bodies-industry-associations"),
-          link("public-development-organizations", "Public & Development Organizations", "/affiliation/corporate-institutional-affiliation/public-development-organizations"),
-          link("international-multilateral-organizations", "International & Multilateral Organizations", "/affiliation/corporate-institutional-affiliation/international-multilateral-organizations"),
-        ],
-      },
-      {
-        title: "Affiliation Resources",
-        items: [
-          link("eligibility-requirements", "Eligibility & Requirements", "/affiliation/affiliation-resources/eligibility-requirements"),
-          link("affiliation-process", "Affiliation Process", "/affiliation/affiliation-resources/affiliation-process"),
-          link("affiliation-guidelines", "Affiliation Guidelines", "/affiliation/affiliation-resources/affiliation-guidelines"),
-          link("our-affiliates", "Our Affiliates", "/affiliation/affiliation-resources/our-affiliates"),
-          link("international-partnerships", "International Partnerships", "/affiliation/affiliation-resources/international-partnerships"),
-          link("become-an-affiliate", "Become an Affiliate", "/affiliation/affiliation-resources/become-an-affiliate"),
-        ],
-      },
-    ],
-  },
-  {
     id: "more",
     title: "More",
     href: "/more",
-    description: "Policy, resources, opportunities, news and ways to connect with the society.",
-    items: [
-      link("policy-standards-international-affairs", "Policy, Standards & International Affairs", "/more/policy-standards-international-affairs"),
-      link("resources", "Resources", "/more/resources"),
-      link("opportunities", "Opportunities", "/more/opportunities"),
-      link("news-updates", "News & Updates", "/more/news-updates"),
-      link("contact-bss", "Contact BSS", "/contact"),
+    description: "Policy, standards and international affairs from the society.",
+    items: [],
+    groups: [
+      {
+        title: "Policy & Standards",
+        items: [link("policy-standards-international-affairs", "Policy, Standards & International Affairs", "/more/policy-standards-international-affairs")],
+      },
     ],
   },
 ]);

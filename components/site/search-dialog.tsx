@@ -19,8 +19,6 @@ type SearchDialogProps = {
 const typeLabels: Record<SearchEntry["type"], string> = {
   section: "Section",
   navigation: "Page",
-  wing: "Wing",
-  division: "Division",
   event: "Event",
   publication: "Publication",
   article: "Article",
@@ -55,7 +53,7 @@ export function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
         <Dialog.Popup className="fixed top-[12vh] left-1/2 z-[80] w-[min(40rem,calc(100vw-2rem))] -translate-x-1/2 rounded-2xl border bg-popover p-2 shadow-2xl outline-none transition-[opacity,scale] duration-200 data-starting-style:scale-95 data-starting-style:opacity-0 data-ending-style:scale-95 data-ending-style:opacity-0">
           <Dialog.Title className="sr-only">Search the website</Dialog.Title>
           <Dialog.Description className="sr-only">
-            Search sections, wings, divisions, events and publications.
+            Search BSS pages, articles and events.
           </Dialog.Description>
           <Combobox.Root<SearchItem>
             key={open ? "search-open" : "search-closed"}
@@ -70,7 +68,7 @@ export function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
               <Search className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
               <Combobox.Input
                 autoFocus
-                placeholder="Search sections, wings, events, publications…"
+                placeholder="Search pages, articles, events…"
                 aria-label="Search"
                 className="h-11 w-full bg-transparent text-sm text-foreground outline-none placeholder:text-muted-foreground"
               />

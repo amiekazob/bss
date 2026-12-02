@@ -1,171 +1,103 @@
-import Image from "next/image";
-import Link from "next/link";
 import type { Route } from "next";
-import { ArrowRight, CalendarDays, MapPin } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import Link from "next/link";
 import { getArticlesByCategory } from "@/content/articles";
 import { getPublishedEvents } from "@/lib/content";
 import { formatDate } from "@/lib/format";
 import { Container } from "@/components/site/container";
 import { Reveal } from "@/components/site/reveal";
 import { ButtonLink } from "@/components/ui/button";
-import { NewsCarousel } from "@/components/home/news-carousel";
 import type { Article, Event } from "@/content/schema";
 
-function CardImage({
-  src,
-  alt,
-  overlay,
-}: {
-  src: string;
-  alt: string;
-  overlay: React.ReactNode;
-}) {
-  return (
-    <div className="relative h-44 overflow-hidden rounded-xl border border-border">
-      <Image
-        src={src}
-        alt={alt}
-        fill
-        sizes="(min-width: 768px) 33vw, 100vw"
-        className="object-cover transition-transform duration-500 group-hover:scale-105"
-      />
-      {overlay}
-    </div>
-  );
+type FeedCardItem = {
+  id: string;
+  title: string;
+  href: Route;
+  date: string;
+  label: string;
+};
+
+function getNewsCard(article: Article): FeedCardItem {
+  return {
+    id: article.id,
+    title: article.title,
+    href: `/news/${article.slug}` as Route,
+    date: article.date,
+    label: article.kicker || "News",
+  };
 }
 
-function NewsCard({ article }: { article: Article }) {
-  return (
-    <Link
-      href={`/news/${article.slug}` as Route}
-      className="group flex h-full flex-col rounded-[1.5rem] border border-border bg-white p-5 shadow-[0_2px_6px_rgb(15_23_42_/_4%),0_16px_40px_rgb(15_23_42_/_6%)] transition-all hover:-translate-y-0.5 hover:border-orange-600/30 hover:shadow-[0_24px_60px_rgb(234_88_12_/_12%)]"
-    >
-      <CardImage
-        src={article.image}
-        alt={article.imageAlt}
-        overlay={
-          <span className="absolute top-3 left-3 rounded-md bg-black/60 px-2.5 py-1 text-[10px] font-bold tracking-wide text-white uppercase backdrop-blur">
-            {article.kicker}
-          </span>
-        }
-      />
-      <div className="mt-5 flex flex-1 flex-col">
-        <h3 className="text-lg leading-snug font-bold text-foreground group-hover:text-orange-700">
-          {article.title}
-        </h3>
-        <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
-          {article.excerpt}
-        </p>
-        <div className="mt-5 flex items-center justify-between border-t border-border pt-4">
-          <span className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
-            <CalendarDays className="size-3.5" aria-hidden="true" />
-            {formatDate(article.date)}
-          </span>
-          <span className="inline-flex items-center gap-1.5 text-xs font-bold text-orange-700">
-            Read More
-            <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-          </span>
-        </div>
-      </div>
-    </Link>
-  );
-}
-
-function EventMiniCard({ event, image }: { event: Event; image: { src: string; alt: string } }) {
-  const day = new Date(event.startDate).getDate();
-  const month = new Date(event.startDate)
-    .toLocaleString("en", { month: "short" })
-    .toUpperCase();
-
-  return (
-    <Link
-      href={event.href as Route}
-      className="group flex h-full flex-col rounded-[1.5rem] border border-border bg-white p-5 shadow-[0_2px_6px_rgb(15_23_42_/_4%),0_16px_40px_rgb(15_23_42_/_6%)] transition-all hover:-translate-y-0.5 hover:border-orange-600/30 hover:shadow-[0_24px_60px_rgb(234_88_12_/_12%)]"
-    >
-      <CardImage
-        src={image.src}
-        alt={image.alt}
-        overlay={
-          <span className="absolute bottom-3 left-3 flex size-12 flex-col items-center justify-center rounded-xl border border-orange-600/25 bg-white text-orange-700 shadow-lg">
-            <span className="text-lg leading-none font-extrabold">{day}</span>
-            <span className="mt-0.5 text-[9px] font-bold tracking-widest">{month}</span>
-          </span>
-        }
-      />
-      <div className="mt-5 flex flex-1 flex-col">
-        <span className="rounded-md bg-slate-100 px-2.5 py-1 text-[10px] font-bold tracking-wide text-slate-600 uppercase w-fit">
-          Featured Event
-        </span>
-        <h3 className="mt-3 text-lg leading-snug font-bold text-foreground group-hover:text-orange-700">
-          {event.title}
-        </h3>
-        <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
-          {event.excerpt}
-        </p>
-        <div className="mt-5 flex items-center justify-between border-t border-border pt-4">
-          <span className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
-            <MapPin className="size-3.5" aria-hidden="true" />
-            {event.location ?? "Online"}
-          </span>
-          <span className="inline-flex items-center gap-1.5 text-xs font-bold text-orange-700">
-            View Event
-            <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-          </span>
-        </div>
-      </div>
-    </Link>
-  );
+function getEventCard(event: Event): FeedCardItem {
+  return {
+    id: event.id,
+    title: event.title,
+    href: event.href as Route,
+    date: event.startDate,
+    label: "Event",
+  };
 }
 
 export async function NewsEventsSection() {
-  const news = getArticlesByCategory("news");
-  const [featuredEvent] = await getPublishedEvents();
+  const news = getArticlesByCategory("news")
+    .slice()
+    .sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
+  const events = await getPublishedEvents();
+  const items: FeedCardItem[] = [
+    ...news.slice(0, 3).map(getNewsCard),
+    ...(events[0] ? [getEventCard(events[0])] : []),
+    ...news.slice(3, 4).map(getNewsCard),
+  ].slice(0, 4);
+
+  if (items.length === 0) return null;
 
   return (
-    <section className="bg-white py-16 sm:py-24">
-      <Container>
-        <Reveal>
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div className="max-w-2xl">
-              <p className="text-xs font-bold tracking-[0.18em] text-orange-700 uppercase">
-                Stay informed
-              </p>
-              <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
-                News and Events
-              </h2>
-              <p className="mt-3 text-base leading-relaxed text-muted-foreground">
-                The latest developments, activities, and announcements from the Society, alongside
-                upcoming events shaping Bangladesh&apos;s semiconductor community.
-              </p>
-            </div>
-            <ButtonLink
-              href="/more/news-updates"
-              className="h-10 rounded-full px-5 text-sm font-semibold"
-            >
-              View All
-              <ArrowRight className="size-4" aria-hidden="true" />
-            </ButtonLink>
+    <section className="bg-white pt-6 pb-12 sm:pt-10 sm:pb-16">
+      <Container className="max-w-none px-[4.5vw] sm:px-[4.5vw] lg:px-[4.5vw]">
+        <div className="border-t border-[#222] pt-6 sm:pt-7">
+          <Reveal>
+            <h2 className="text-[clamp(2rem,2.6vw,3rem)] leading-[1.1] font-bold tracking-[-0.035em] text-foreground">
+              News and Events
+            </h2>
+          </Reveal>
+
+          <div className="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+            {items.map((item, index) => (
+              <Reveal key={item.id} delay={index * 0.06}>
+                <Link
+                  href={item.href}
+                  className="group flex h-full min-h-[220px] flex-col rounded-[1.25rem] border border-[#e4ded7] bg-white p-6 transition-colors hover:border-[#c8a760] hover:bg-[#fbfaf7]"
+                >
+                  <span className="inline-flex w-fit items-center rounded-md border border-orange-300/30 bg-orange-50 px-2.5 py-1 text-xs font-bold tracking-wide text-orange-700 uppercase">
+                    {item.label}
+                  </span>
+                  <h3 className="mt-4 flex-1 text-lg leading-snug font-bold text-[#122a4d] transition-colors group-hover:text-orange-700">
+                    {item.title}
+                  </h3>
+                  <div className="mt-5 flex items-center justify-between gap-3 border-t border-[#e4ded7] pt-3">
+                    <time className="text-xs font-medium text-[#657188]" dateTime={item.date}>
+                      {formatDate(item.date)}
+                    </time>
+                    <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#122a4d]">
+                      Read more
+                      <ArrowRight className="size-4" aria-hidden="true" />
+                    </span>
+                  </div>
+                </Link>
+              </Reveal>
+            ))}
           </div>
+        </div>
+
+        <Reveal delay={0.12} className="mt-10 text-center">
+          <ButtonLink
+            href="/stay-informed/news-updates"
+            variant="static"
+            className="h-[52px] rounded-none bg-[#122a4d] px-6 text-base font-semibold text-white transition-none hover:bg-[#1d3b66]"
+          >
+            See all News & Events
+            <ArrowRight className="size-4" aria-hidden="true" />
+          </ButtonLink>
         </Reveal>
-        <NewsCarousel>
-          {news.map((article, index) => (
-            <Reveal
-              key={article.id}
-              delay={(index % 3) * 0.06}
-              className="w-full shrink-0 snap-start sm:w-[22rem] lg:w-[25rem]"
-            >
-              <NewsCard article={article} />
-            </Reveal>
-          ))}
-          {featuredEvent ? (
-            <Reveal delay={0.12} className="w-full shrink-0 snap-start sm:w-[22rem] lg:w-[25rem]">
-              <EventMiniCard
-                event={featuredEvent}
-                image={{ src: "/images/slider-6.jpg", alt: "Semiconductor circuit technology" }}
-              />
-            </Reveal>
-          ) : null}
-        </NewsCarousel>
       </Container>
     </section>
   );

@@ -1,17 +1,17 @@
 import { cacheLife, cacheTag } from "next/cache";
 import { articles as articleData } from "@/content/articles";
+import { insightArticles } from "@/content/insights";
 import { events } from "@/content/events";
 import { fellowshipTypes } from "@/content/fellowship";
 import { navigationSections, utilityNavigation } from "@/content/navigation";
-import { news } from "@/content/news";
+import { news, pressReleaseContent, type PressReleaseRecord } from "@/content/news";
 import { people } from "@/content/people";
 import { programmePages } from "@/content/programmes";
 import { publications } from "@/content/publications";
-import { getDivisionHref, getWingHref, wings } from "@/content/wings";
+import { wings } from "@/content/wings";
 import { searchEntrySchema } from "@/content/schema";
 import type {
   Article,
-  Division,
   Event,
   EventStatus,
   FellowshipType,
@@ -24,13 +24,9 @@ import type {
   Wing,
 } from "@/content/schema";
 
-export { getDivisionHref, getWingHref };
+const allArticleData = [...articleData, ...insightArticles];
 
 export async function getNavigation(): Promise<Section[]> {
-  "use cache";
-  cacheLife("max");
-  cacheTag("content:navigation");
-
   return navigationSections;
 }
 
@@ -56,27 +52,6 @@ export async function getAllWings(): Promise<Wing[]> {
   cacheTag("content:wings");
 
   return wings;
-}
-
-export async function getWingById(id: string): Promise<Wing | undefined> {
-  "use cache";
-  cacheLife("max");
-  cacheTag(`content:wing:${id}`);
-
-  return wings.find((wing) => wing.id === id);
-}
-
-export async function getDivisionById(
-  wingId: string,
-  divisionId: string,
-): Promise<Division | undefined> {
-  "use cache";
-  cacheLife("max");
-  cacheTag(`content:division:${wingId}:${divisionId}`);
-
-  return wings
-    .find((wing) => wing.id === wingId)
-    ?.divisions.find((division) => division.id === divisionId);
 }
 
 export type ContentPage =
@@ -237,6 +212,14 @@ export async function getAllNews(): Promise<News[]> {
   return news;
 }
 
+export async function getAllPressReleases(): Promise<PressReleaseRecord[]> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("content:press-releases");
+
+  return pressReleaseContent;
+}
+
 export async function getProgrammePageBySlug(slug: string): Promise<ProgrammePage | undefined> {
   "use cache";
   cacheLife("max");
@@ -250,7 +233,7 @@ export async function getAllArticles(): Promise<Article[]> {
   cacheLife("hours");
   cacheTag("content:articles");
 
-  return articleData;
+  return allArticleData;
 }
 
 export async function getArticleBySlug(slug: string): Promise<Article | undefined> {
@@ -258,22 +241,14 @@ export async function getArticleBySlug(slug: string): Promise<Article | undefine
   cacheLife("hours");
   cacheTag(`content:article:${slug}`);
 
-  return articleData.find((article) => article.slug === slug);
+  return allArticleData.find((article) => article.slug === slug);
 }
 
 export async function getAllFellowshipTypes(): Promise<FellowshipType[]> {
-  "use cache";
-  cacheLife("max");
-  cacheTag("content:fellowship");
-
   return fellowshipTypes;
 }
 
 export async function getFellowshipTypeBySlug(slug: string): Promise<FellowshipType | undefined> {
-  "use cache";
-  cacheLife("max");
-  cacheTag(`content:fellowship:${slug}`);
-
   return fellowshipTypes.find((type) => type.slug === slug);
 }
 
@@ -299,23 +274,6 @@ export async function getSearchEntries(): Promise<SearchEntry[]> {
     })),
   ]);
 
-  const wingEntries = wings.flatMap<SearchEntry>((wing) => [
-    {
-      id: wing.id,
-      title: wing.title,
-      description: wing.description,
-      href: getWingHref(wing.id),
-      type: "wing",
-    },
-    ...wing.divisions.map((division) => ({
-      id: `${wing.id}-${division.id}`,
-      title: division.title,
-      description: division.description,
-      href: getDivisionHref(wing.id, division.id),
-      type: "division" as const,
-    })),
-  ]);
-
   const eventEntries = events.filter((event) => event.status === "published").map<SearchEntry>((event) => ({
     id: event.id,
     title: event.title,
@@ -324,17 +282,7 @@ export async function getSearchEntries(): Promise<SearchEntry[]> {
     type: "event",
   }));
 
-  const publicationEntries = publications
-    .filter((publication) => publication.status === "published")
-    .map<SearchEntry>((publication) => ({
-      id: publication.id,
-      title: publication.title,
-      description: publication.excerpt,
-      href: publication.href,
-      type: "publication",
-    }));
-
-  const articleEntries = articleData.map<SearchEntry>((article) => ({
+  const articleEntries = allArticleData.map<SearchEntry>((article) => ({
     id: article.id,
     title: article.title,
     description: article.excerpt,
@@ -344,5 +292,5 @@ export async function getSearchEntries(): Promise<SearchEntry[]> {
 
   return searchEntrySchema
     .array()
-    .parse([...sectionEntries, ...wingEntries, ...eventEntries, ...publicationEntries, ...articleEntries]);
+    .parse([...sectionEntries, ...eventEntries, ...articleEntries]);
 }

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Route } from "next";
-import { Building2, Compass, FlaskConical, GraduationCap, Sparkles } from "lucide-react";
+import { Compass, FlaskConical, Sparkles } from "lucide-react";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { Container } from "@/components/site/container";
 import { Reveal } from "@/components/site/reveal";
@@ -8,21 +8,9 @@ import { Reveal } from "@/components/site/reveal";
 const steps = [
   {
     icon: FlaskConical,
-    title: "Research & Innovation",
-    tagline: "Advancing knowledge, technology and innovation across the semiconductor ecosystem.",
-    href: "/research",
-  },
-  {
-    icon: GraduationCap,
-    title: "Education & Professional Development",
-    tagline: "Building knowledge, skills and capabilities for the semiconductor future.",
-    href: "/education",
-  },
-  {
-    icon: Building2,
-    title: "Industry & Ecosystem",
-    tagline: "Connecting ideas, innovation and industry across Bangladesh's ecosystem.",
-    href: "/industry",
+    title: "Research Areas",
+    tagline: "Explore semiconductor technologies and disciplines across the research ecosystem.",
+    href: "/research/research-areas",
   },
 ] as const;
 
@@ -43,10 +31,10 @@ export function JourneySection() {
             engagement and ecosystem growth.
           </p>
         </Reveal>
-        <div className="mt-12 grid gap-5 md:grid-cols-3">
+        <div className="mt-12 grid justify-items-center gap-5">
           {steps.map((step, index) => (
             <Reveal key={step.title} delay={index * 0.08}>
-              <article className="flex h-full flex-col rounded-[1.5rem] bg-white p-7 shadow-[0_2px_6px_rgb(15_23_42_/_4%),0_16px_40px_rgb(15_23_42_/_6%)] transition-all hover:-translate-y-0.5 hover:shadow-[0_24px_60px_rgb(234_88_12_/_12%)]">
+              <article className="flex h-full w-full max-w-2xl flex-col rounded-[1.5rem] bg-white p-7 shadow-[0_2px_6px_rgb(15_23_42_/_4%),0_16px_40px_rgb(15_23_42_/_6%)] transition-all hover:-translate-y-0.5 hover:shadow-[0_24px_60px_rgb(234_88_12_/_12%)]">
                 <span className="flex size-12 items-center justify-center rounded-xl border border-orange-600/25 bg-orange-50 text-orange-700">
                   <step.icon className="size-6" aria-hidden="true" />
                 </span>

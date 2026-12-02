@@ -1,6 +1,4 @@
-import { Breadcrumbs } from "@/components/site/breadcrumbs";
-import { Container } from "@/components/site/container";
-import { PageHeader } from "@/components/site/page-header";
+import { AboutReferenceLayout } from "@/components/site/about-page";
 import { RichBody } from "@/components/site/rich-content";
 import type { ProgrammePage } from "@/content/schema";
 
@@ -14,34 +12,30 @@ export function ProgrammePageView({
   sectionHref: string;
 }) {
   return (
-    <>
-      <PageHeader eyebrow={sectionTitle} title={programme.title} description={programme.tagline} />
-      <section className="bg-white py-14 sm:py-16">
-        <Container>
-          <Breadcrumbs
-            items={[
-              { label: "Home", href: "/" },
-              { label: sectionTitle, href: sectionHref },
-              { label: programme.title },
-            ]}
-          />
-          <div className="mt-8 grid gap-6 lg:grid-cols-[1fr_16rem]">
-            <div className="min-w-0">
-              <RichBody sections={programme.sections} pathway={programme.pathway} />
-            </div>
-            <aside className="hidden lg:block">
-              <div className="bss-glass sticky top-28 rounded-[1.25rem] p-5">
-                <p className="text-[10px] font-bold tracking-[0.16em] text-orange-700 uppercase">
-                  In this section
-                </p>
-                <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
-                  {programme.description}
-                </p>
-              </div>
-            </aside>
+    <AboutReferenceLayout
+      title={programme.title}
+      description={programme.tagline}
+      breadcrumbs={[
+        { label: "Home", href: "/" },
+        { label: sectionTitle, href: sectionHref },
+        { label: programme.title },
+      ]}
+    >
+      <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_15rem] lg:gap-12">
+        <div className="min-w-0">
+          <RichBody sections={programme.sections} pathway={programme.pathway} />
+        </div>
+        <aside className="hidden lg:block">
+          <div className="sticky top-28 border-l border-[#e4ded7] py-6 pl-5">
+            <p className="text-[10px] font-bold tracking-[0.16em] text-orange-700 uppercase">
+              In this section
+            </p>
+            <p className="mt-2 text-[15px] leading-[27px] text-[#657188]">
+              {programme.description}
+            </p>
           </div>
-        </Container>
-      </section>
-    </>
+        </aside>
+      </div>
+    </AboutReferenceLayout>
   );
 }

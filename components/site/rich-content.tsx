@@ -5,18 +5,16 @@ export function PathwayStrip({ pathway }: { pathway: string }) {
   const steps = pathway.split("→").map((step) => step.trim()).filter(Boolean);
 
   return (
-    <div className="bss-glass rounded-[1.25rem] p-5">
+    <div className="border-y border-[#e4ded7] py-6 md:col-span-2">
       <p className="text-[10px] font-bold tracking-[0.16em] text-orange-700 uppercase">
         Our pathway
       </p>
-      <ol className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-2 text-xs font-semibold text-slate-700">
+      <ol className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-2 text-[15px] font-medium text-[#657188]">
         {steps.map((step, index) => (
           <li key={step} className="flex items-center gap-2">
-            <span className="rounded-md border border-orange-200 bg-orange-50 px-2.5 py-1 text-orange-800">
-              {step}
-            </span>
+            <span>{step}</span>
             {index < steps.length - 1 ? (
-              <ArrowRight className="size-3.5 text-slate-400" aria-hidden="true" />
+              <ArrowRight className="size-3.5 text-orange-600" aria-hidden="true" />
             ) : null}
           </li>
         ))}
@@ -33,24 +31,24 @@ export function RichBody({
   pathway?: string;
 }) {
   return (
-    <div className="space-y-5">
+    <div className="grid grid-cols-1 gap-x-16 md:grid-cols-2">
       {pathway ? <PathwayStrip pathway={pathway} /> : null}
-      {sections.map((section) => (
-        <article key={section.heading} className="bss-glass rounded-[1.25rem] p-6 sm:p-7">
-          <h2 className="text-lg font-bold text-foreground">{section.heading}</h2>
+      {sections.map((section, index) => (
+        <article key={section.heading} className="border-t border-[#e4ded7] py-7 sm:py-9">
+          <h2 className="mb-4 grid grid-cols-[30px_minmax(0,1fr)] gap-[13px] font-serif text-[23px] leading-[1.12] font-medium tracking-[-0.035em] text-[#171b27] md:text-[30px]">
+            <span>{String(index + 1).padStart(2, "0")}</span>
+            <span>{section.heading}</span>
+          </h2>
           {section.paragraphs?.map((paragraph) => (
-            <p key={paragraph} className="mt-3 text-sm leading-relaxed text-muted-foreground">
+            <p key={paragraph} className="mt-3 max-w-[520px] text-[15px] leading-[27px] text-[#657188]">
               {paragraph}
             </p>
           ))}
           {section.bullets && section.bullets.length > 0 ? (
-            <ul className="mt-4 grid gap-2.5 sm:grid-cols-2">
+            <ul className="mt-4 grid gap-3 sm:grid-cols-2">
               {section.bullets.map((bullet) => (
-                <li
-                  key={bullet}
-                  className="flex items-start gap-2.5 rounded-lg border border-border bg-slate-50/60 p-3 text-sm leading-snug text-slate-700"
-                >
-                  <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-orange-600" aria-hidden="true" />
+                <li key={bullet} className="flex items-start gap-2.5 text-[15px] leading-[27px] text-[#657188]">
+                  <CheckCircle2 className="mt-1 size-4 shrink-0 text-orange-600" aria-hidden="true" />
                   {bullet}
                 </li>
               ))}

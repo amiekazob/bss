@@ -1,61 +1,3 @@
-import { slideSchema } from "@/content/schema";
-
-export const homeSlides = slideSchema.array().parse([
-  {
-    id: "semiconductor-technology",
-    eyebrow: "Semiconductor Technology",
-    title: "Advancing Semiconductor Research & Technology",
-    subtitle:
-      "Building knowledge, innovation and capability for the semiconductor future.",
-    image: "/images/slider-1.jpg",
-    imageAlt: "Semiconductor technology imagery",
-  },
-  {
-    id: "research-innovation",
-    eyebrow: "Research & Innovation",
-    title: "From Research to Innovation",
-    subtitle:
-      "Advancing semiconductor technology, IC design and emerging electronic systems.",
-    image: "/images/slider-2.jpg",
-    imageAlt: "Research and innovation imagery",
-  },
-  {
-    id: "advancing-research",
-    eyebrow: "Advancing Research",
-    title: "Advancing Semiconductor Research",
-    subtitle: "Fostering research, collaboration and technological innovation.",
-    image: "/images/slider-3.jpg",
-    imageAlt: "Semiconductor research imagery",
-  },
-  {
-    id: "education-talent",
-    eyebrow: "Education & Talent",
-    title: "Building the Next Generation of Semiconductor Talent",
-    subtitle:
-      "Connecting education, skills, research and professional development.",
-    image: "/images/slider-4.jpg",
-    imageAlt: "Semiconductor education and talent imagery",
-  },
-  {
-    id: "industry-ecosystem",
-    eyebrow: "Industry & Ecosystem",
-    title: "Connecting Research, Industry & Innovation",
-    subtitle:
-      "Strengthening the semiconductor ecosystem through collaboration and opportunity.",
-    image: "/images/slider-5.jpg",
-    imageAlt: "Semiconductor industry imagery",
-  },
-  {
-    id: "global-community",
-    eyebrow: "Global Semiconductor Community",
-    title: "Connecting Bangladesh with the Global Semiconductor Community",
-    subtitle:
-      "Building international collaboration, knowledge exchange and partnerships.",
-    image: "/images/slider-6.jpg",
-    imageAlt: "Global semiconductor community imagery",
-  },
-]);
-
 export const homeContent = {
   research: {
     tagline: "Advancing knowledge, technology and innovation across the semiconductor ecosystem.",
@@ -117,33 +59,33 @@ export const achievements = [
 
 export const faqs = [
   {
-    question: "How can I become a member of BSS?",
+    question: "Does BSS offer membership to the public?",
     answer:
-      "Membership is through the Society's Fellowship pathways. Explore the fellowship categories, review the eligibility for your stage, and express interest through the contact form — the Society will guide you through the process.",
+      "BSS does not offer open membership to the general public. Those interested in contributing can explore the Society’s Fellowship pathways or contact BSS for guidance.",
   },
   {
     question: "Who can join the Society?",
     answer:
-      "Students, early-career professionals, engineers, researchers, academics, technology professionals, and companies or institutions engaged with the semiconductor ecosystem can all connect with the Society.",
+      "BSS does not offer open membership to the public. Students, researchers, academics, engineers, industry professionals, and institutions can engage through specific fellowship pathways, programmes, events, research, and collaboration opportunities, subject to each opportunity’s eligibility.",
   },
   {
     question: "What does the Society do?",
     answer:
-      "BSS advances semiconductor knowledge through research programmes, education and professional development, industry engagement, publications, technical events, policy research, and international collaboration.",
+      "BSS works to advance semiconductor science, technology, and talent in Bangladesh. Its work includes research, education and skills development, industry–academia engagement, publications, events, policy research, and international collaboration.",
   },
   {
     question: "How can I collaborate with BSS?",
     answer:
-      "Send a message through the contact form describing your area of interest. The Society welcomes collaboration with universities, research institutions, industry partners, investors and international organizations.",
+      "Use the Contact Us form to describe your organisation, area of interest, and proposed collaboration. BSS engages with universities, research institutions, industry, public-sector organisations, and international partners; the team will review your enquiry and follow up.",
   },
   {
     question: "Where are events held?",
     answer:
-      "Society events take place across Bangladesh, with the flagship forums in Dhaka, alongside online webinars and sessions that anyone can join remotely.",
+      "Event dates, venues, formats, and participation details are announced on the Events page when an event is scheduled. Check that page for the latest information and any registration instructions.",
   },
   {
     question: "How does a fellowship work?",
     answer:
-      "Each fellowship category has defined eligibility. After expressing interest, your application is reviewed by the Society, and recognition is confirmed through the governing body.",
+      "BSS offers fellowship pathways for different stages and forms of contribution. Eligibility and application instructions vary by pathway and are listed on its page; open-call details are published when applications are invited. Fellowship recognition is subject to the Society’s review process.",
   },
 ] as const;

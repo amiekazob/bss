@@ -1,9 +1,17 @@
 import { ImageResponse } from "next/og";
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { siteConfig } from "@/lib/site";
 
 export const alt = `${siteConfig.name} — ${siteConfig.tagline}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
+
+const logoData = await readFile(
+  join(process.cwd(), "public/images/bss-logo-symbol.png"),
+  "base64",
+);
+const logoSrc = `data:image/png;base64,${logoData}`;
 
 export default async function OpengraphImage() {
   return new ImageResponse(
@@ -22,20 +30,25 @@ export default async function OpengraphImage() {
         <div style={{ display: "flex", alignItems: "center", gap: 28 }}>
           <div
             style={{
-              width: 104,
-              height: 104,
-              borderRadius: 26,
-              background: "#ea580c",
+              width: 120,
+              height: 120,
+              borderRadius: 24,
+              border: "1px solid #e5e7eb",
+              background: "#ffffff",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              color: "#ffffff",
-              fontSize: 40,
-              fontWeight: 800,
-              letterSpacing: 2,
+              overflow: "hidden",
             }}
           >
-            BSS
+            {/* ImageResponse requires a native img element for embedded local assets. */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={logoSrc}
+              alt="Bangladesh Semiconductor Society emblem"
+              width={106}
+              height={106}
+            />
           </div>
           <div style={{ display: "flex", flexDirection: "column" }}>
             <div

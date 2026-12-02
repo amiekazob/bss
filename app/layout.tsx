@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { Geist_Mono, Hanken_Grotesk } from "next/font/google";
-import localFont from "next/font/local";
 import { Suspense } from "react";
 import "./globals.css";
 import { cn } from "@/lib/utils";
@@ -15,13 +14,6 @@ const hankenGrotesk = Hanken_Grotesk({
   subsets: ["latin"],
 });
 
-const stackSansNotch = localFont({
-  src: "./fonts/stack-sans-notch-latin.woff2",
-  variable: "--font-space-grotesk",
-  weight: "700",
-  display: "swap",
-});
-
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
@@ -30,28 +22,14 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: `${siteConfig.name} | ${siteConfig.tagline}`,
-    template: `%s | ${siteConfig.name}`,
+    default: "Bangladesh Semiconductor Society | Advancing Bangladesh’s Chip Future",
+    template: "%s | BSS",
   },
   description: siteConfig.description,
-  keywords: [
-    "Bangladesh Semiconductor Society",
-    "BSS",
-    "semiconductor",
-    "VLSI",
-    "chip design",
-    "integrated circuits",
-    "Bangladesh",
-    "semiconductor research",
-    "semiconductor industry",
-  ],
   applicationName: siteConfig.name,
   authors: [{ name: siteConfig.name, url: siteConfig.url }],
   creator: siteConfig.name,
   publisher: siteConfig.name,
-  alternates: {
-    canonical: "/",
-  },
   openGraph: {
     type: "website",
     locale: "en_US",
@@ -84,12 +62,39 @@ export const viewport: Viewport = {
 
 const organizationJsonLd = {
   "@context": "https://schema.org",
-  "@type": "Organization",
-  name: siteConfig.name,
-  alternateName: siteConfig.shortName,
-  url: siteConfig.url,
-  description: siteConfig.description,
-  email: siteConfig.contact.email,
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${siteConfig.url}/#organization`,
+      name: siteConfig.name,
+      alternateName: siteConfig.shortName,
+      url: siteConfig.url,
+      description: siteConfig.description,
+      email: siteConfig.contact.email,
+      contactPoint: {
+        "@type": "ContactPoint",
+        contactType: "general enquiries",
+        email: siteConfig.contact.email,
+      },
+      address: {
+        "@type": "PostalAddress",
+        ...siteConfig.contact.address,
+      },
+      logo: {
+        "@type": "ImageObject",
+        url: `${siteConfig.url}/images/bss-logo-symbol.png`,
+      },
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${siteConfig.url}/#website`,
+      url: siteConfig.url,
+      name: siteConfig.name,
+      alternateName: siteConfig.shortName,
+      publisher: { "@id": `${siteConfig.url}/#organization` },
+      inLanguage: "en",
+    },
+  ],
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -99,7 +104,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={cn(
         "h-full antialiased",
         hankenGrotesk.variable,
-        stackSansNotch.variable,
         geistMono.variable,
       )}
     >

@@ -1,99 +1,76 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
-import type { Route } from "next";
-import { ArrowRight, Quote } from "lucide-react";
+import { AboutReferenceLayout } from "@/components/site/about-page";
 import { aboutContent } from "@/content/about";
-import { Breadcrumbs } from "@/components/site/breadcrumbs";
-import { Container } from "@/components/site/container";
-import { PageHeader } from "@/components/site/page-header";
-import { Reveal } from "@/components/site/reveal";
+import { withSeoMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Our Founder",
+export const metadata: Metadata = withSeoMetadata({
+  title: "A Visionary Pragmatist: Our Founder",
   description:
-    "Samiul Alam Shajal, Founder & President of the Bangladesh Semiconductor Society, and his vision for Bangladesh's semiconductor future.",
+    "Samiul Alam Shajal, Founder & President of the Bangladesh Semiconductor Society, and his vision for semiconductor advancement.",
   alternates: { canonical: "/about/founder" },
-};
+});
+
+const sectionHeadingClass =
+  "font-serif text-[26px] leading-tight font-medium tracking-[-0.035em] text-[#171b27] sm:text-[32px]";
 
 export default function FounderPage() {
   const founder = aboutContent.founder;
-  const message = aboutContent.founderMessage;
 
   return (
-    <>
-      <PageHeader
-        eyebrow="About BSS"
-        title="A Visionary Pragmatist: Our Founder"
-        description={`${founder.name}, ${founder.role}.`}
-      />
-      <section className="bg-white py-14 sm:py-16">
-        <Container>
-          <Breadcrumbs
-            items={[
-              { label: "Home", href: "/" },
-              { label: "About BSS", href: "/about" },
-              { label: "A Visionary Pragmatist: Our Founder" },
-            ]}
-          />
-          <div className="mt-8 grid gap-8 lg:grid-cols-[18rem_1fr]">
-            <Reveal>
-              <div className="lg:sticky lg:top-28">
-                <div className="overflow-hidden rounded-2xl border border-border shadow-[0_20px_60px_rgb(15_23_42_/_8%)]">
-                  <Image
-                    src={founder.photo}
-                    alt={`Portrait of ${founder.name}`}
-                    width={450}
-                    height={600}
-                    className="h-full w-full object-cover"
-                  />
-                </div>
-                <p className="mt-4 text-center text-sm font-bold text-foreground">{founder.name}</p>
-                <p className="mt-0.5 text-center text-xs text-muted-foreground">{founder.role}</p>
-              </div>
-            </Reveal>
-            <div className="min-w-0">
-              <Reveal>
-                <article className="bss-glass rounded-[1.5rem] p-6 sm:p-8">
-                  <h2 className="text-lg font-bold text-foreground">{founder.title}</h2>
-                  <div className="mt-4 space-y-5">
-                    {founder.paragraphs.map((paragraph) => (
-                      <p key={paragraph} className="text-sm leading-relaxed text-muted-foreground">
-                        {paragraph}
-                      </p>
-                    ))}
-                  </div>
-                </article>
-              </Reveal>
-              <Reveal delay={0.08} className="mt-6">
-                <article className="bss-glass rounded-[1.5rem] border-orange-300/40 p-6 sm:p-8">
-                  <Quote className="size-7 text-orange-400" aria-hidden="true" />
-                  <blockquote className="mt-3">
-                    <p className="text-lg leading-relaxed font-medium text-foreground">
-                      &ldquo;{message.message}&rdquo;
-                    </p>
-                  </blockquote>
-                  <footer className="mt-5">
-                    <p className="text-sm font-bold text-foreground">{message.name}</p>
-                    <p className="mt-0.5 text-xs text-muted-foreground">
-                      {message.role}, {message.organization}
-                    </p>
-                  </footer>
-                </article>
-              </Reveal>
-              <Reveal delay={0.12} className="mt-6">
-                <Link
-                  href={"/about/governing-body" as Route}
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-orange-700 hover:text-orange-600"
-                >
-                  Meet the Governing Body
-                  <ArrowRight className="size-4" aria-hidden="true" />
-                </Link>
-              </Reveal>
-            </div>
+    <AboutReferenceLayout
+      title="A Visionary Pragmatist: Our Founder"
+      description={`${founder.name}, ${founder.role}.`}
+      breadcrumbs={[
+        { label: "Home", href: "/" },
+        { label: "About BSS", href: "/about" },
+        { label: "A Visionary Pragmatist: Our Founder" },
+      ]}
+    >
+      <div className="grid gap-8 lg:grid-cols-[18rem_1fr]">
+        <aside className="mx-auto max-w-[18rem] lg:sticky lg:top-28">
+          <div className="overflow-hidden rounded-[1.25rem] bg-[#f2efe3] shadow-[0_18px_54px_rgba(18,42,77,0.12)]">
+            <Image
+              src={founder.photo}
+              alt={`Portrait of ${founder.name}`}
+              width={450}
+              height={600}
+              className="h-auto w-full object-contain"
+              priority
+            />
           </div>
-        </Container>
-      </section>
-    </>
+          <p className="mt-4 text-center font-serif text-xl font-medium text-[#171b27]">
+            {founder.name}
+          </p>
+          <p className="mt-1 text-center text-sm text-[#657188]">
+            {founder.role}
+          </p>
+        </aside>
+
+        <div className="min-w-0">
+          {founder.sections.map((section) => (
+            <section
+              key={section.title}
+              className="border-t border-[#e4ded7] py-7 sm:py-9"
+            >
+              <h2 className={sectionHeadingClass}>{section.title}</h2>
+              <div className="mt-5 space-y-5 text-[15px] leading-[27px] text-[#657188]">
+                {section.paragraphs.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+              </div>
+            </section>
+          ))}
+
+          <footer className="border-t border-[#e4ded7] py-7 sm:py-9">
+            <p className="text-sm font-bold text-[#122a4d]">{founder.name}</p>
+            <p className="mt-1 text-sm text-[#657188]">Founder &amp; President</p>
+            <p className="mt-0.5 text-sm text-[#657188]">
+              Bangladesh Semiconductor Society
+            </p>
+          </footer>
+        </div>
+      </div>
+    </AboutReferenceLayout>
   );
 }

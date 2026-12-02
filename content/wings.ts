@@ -1,10 +1,5 @@
 import { wingSchema } from "@/content/schema";
 
-export const getWingHref = (wingId: string) => `/wings/${wingId}` as const;
-
-export const getDivisionHref = (wingId: string, divisionId: string) =>
-  `/wings/${wingId}/${divisionId}` as const;
-
 export const wings = wingSchema.array().parse([
   {
     id: "research-technology",

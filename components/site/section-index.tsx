@@ -1,35 +1,23 @@
 import Link from "next/link";
 import type { Route } from "next";
 import { ArrowRight, Newspaper } from "lucide-react";
-import { Breadcrumbs } from "@/components/site/breadcrumbs";
-import { Container } from "@/components/site/container";
-import { PageHeader } from "@/components/site/page-header";
+import { AboutReferenceLayout } from "@/components/site/about-page";
 import { Reveal } from "@/components/site/reveal";
 import { getArticlesByCategory } from "@/content/articles";
 import { getProgrammePage } from "@/content/programmes";
 import { getStructuredParams, structuredSections } from "@/content/structured-sections";
 import { formatDate } from "@/lib/format";
 
-export type SectionRoot = "research" | "education" | "industry";
+export type SectionRoot = "education";
 
 const updatesConfig: Record<
   SectionRoot,
   { slug: string; title: string; description: string }
 > = {
-  research: {
-    slug: "research-updates",
-    title: "Research Updates",
-    description: "Announcements, milestones and highlights from BSS research activity.",
-  },
   education: {
     slug: "education-and-training-updates",
     title: "Education & Training Updates",
     description: "Announcements from BSS education, training and professional development activity.",
-  },
-  industry: {
-    slug: "industry-updates",
-    title: "Industry Updates",
-    description: "Sector developments, partnership news and announcements from the industry programme.",
   },
 };
 
@@ -46,83 +34,84 @@ export function SectionIndex({ root }: { root: SectionRoot }) {
   const [featured] = articles;
 
   return (
-    <>
-      <PageHeader eyebrow={section.title} title={section.title} description={section.description} />
-      <section className="bg-white py-14 sm:py-16">
-        <Container>
-          <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: section.title }]} />
-          {featured ? (
-            <Reveal className="mt-8">
+    <AboutReferenceLayout
+      title={section.title}
+      description={section.description}
+      breadcrumbs={[{ label: "Home", href: "/" }, { label: section.title }]}
+    >
+      {featured ? (
+        <Reveal>
+          <article className="max-w-[760px] border-y border-[#e4ded7] py-7 sm:py-9">
+            <p className="inline-flex items-center gap-1.5 text-[10px] font-bold tracking-[0.16em] text-orange-700 uppercase">
+              <Newspaper className="size-3.5" aria-hidden="true" />
+              {featured.kicker}
+            </p>
+            <h2 className="mt-3 font-serif text-[27px] leading-tight font-medium tracking-[-0.035em] text-[#171b27] sm:text-[34px]">
+              <Link href={`/news/${featured.slug}` as Route} className="hover:text-orange-700">
+                {featured.title}
+              </Link>
+            </h2>
+            <p className="mt-4 max-w-[650px] text-[15px] leading-[27px] text-[#657188]">
+              {featured.excerpt}
+            </p>
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+              <p className="text-xs text-[#657188]">{formatDate(featured.date)}</p>
               <Link
                 href={`/news/${featured.slug}` as Route}
-                className="group bss-glass flex flex-col gap-4 rounded-[1.5rem] p-6 transition-all hover:-translate-y-0.5 hover:border-orange-300/40 sm:flex-row sm:items-center sm:p-8"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-orange-700 hover:text-orange-600"
               >
-                <div className="min-w-0 flex-1">
-                  <span className="inline-flex w-fit items-center gap-1.5 rounded-md border border-orange-300/30 bg-orange-50 px-2.5 py-1 text-xs font-bold tracking-wide text-orange-700 uppercase">
-                    <Newspaper className="size-3.5" aria-hidden="true" />
-                    {featured.kicker}
-                  </span>
-                  <h2 className="mt-3 text-xl leading-snug font-bold text-foreground">
-                    {featured.title}
-                  </h2>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                    {featured.excerpt}
-                  </p>
-                  <p className="mt-3 text-xs font-medium text-muted-foreground">
-                    {formatDate(featured.date)}
-                  </p>
-                </div>
-                <span className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-orange-700">
-                  Read update
-                  <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-                </span>
+                Read update
+                <ArrowRight className="size-4" aria-hidden="true" />
               </Link>
-            </Reveal>
-          ) : null}
-          <div className="mt-10">
-            <Reveal>
-              <div className="flex flex-wrap items-end justify-between gap-3">
-                <div>
-                  <p className="text-xs font-bold tracking-[0.18em] text-orange-700 uppercase">
-                    Programme areas
-                  </p>
-                  <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-foreground">
-                    Explore the section
-                  </h2>
-                </div>
-                <Link
-                  href={`/${root}/${updates.slug}` as Route}
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-orange-700 hover:text-orange-600"
-                >
-                  {updates.title}
-                  <ArrowRight className="size-4" aria-hidden="true" />
-                </Link>
-              </div>
-            </Reveal>
-            <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {programmes.map((programme, index) => (
-                <Reveal key={programme.id} delay={(index % 3) * 0.05}>
-                  <Link
-                    href={`/${root}/${programme.slug}` as Route}
-                    className="group bss-glass flex h-full flex-col rounded-[1.25rem] p-6 transition-all hover:-translate-y-0.5 hover:border-orange-300/40"
-                  >
-                    <h3 className="text-base leading-snug font-bold text-foreground">
-                      {programme.title}
-                    </h3>
-                    <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
-                      {programme.tagline}
-                    </p>
-                    <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-orange-700">
-                      Explore
-                      <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-                    </span>
-                  </Link>
-                </Reveal>
-              ))}
             </div>
+          </article>
+        </Reveal>
+      ) : null}
+
+      <div className="mt-10 grid grid-cols-1 gap-x-16 md:grid-cols-2">
+        <div className="mb-4 flex flex-wrap items-end justify-between gap-3 md:col-span-2">
+          <div>
+            <p className="text-[10px] font-bold tracking-[0.16em] text-orange-700 uppercase">
+              Programme areas
+            </p>
+            <h2 className="mt-2 font-serif text-[30px] leading-tight font-medium tracking-[-0.035em] text-[#171b27] sm:text-[36px]">
+              Explore the section
+            </h2>
           </div>
-        </Container>
-      </section>
-    </>
+          <Link
+            href={`/${root}/${updates.slug}` as Route}
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-orange-700 hover:text-orange-600"
+          >
+            {updates.title}
+            <ArrowRight className="size-4" aria-hidden="true" />
+          </Link>
+        </div>
+        {programmes.map((programme, index) => (
+          <Reveal
+            key={programme.id}
+            delay={(index % 2) * 0.06}
+            className={index === programmes.length - 1 ? "md:col-span-2 md:max-w-[760px]" : undefined}
+          >
+            <article className="border-t border-[#e4ded7] py-7 sm:py-9">
+              <h3 className="font-serif text-[23px] leading-[1.12] font-medium tracking-[-0.035em] text-[#171b27] md:text-[30px]">
+                <Link href={`/${root}/${programme.slug}` as Route} className="hover:text-orange-700">
+                  {programme.title}
+                </Link>
+              </h3>
+              <p className="mt-4 max-w-[520px] text-[15px] leading-[27px] text-[#657188]">
+                {programme.tagline}
+              </p>
+              <Link
+                href={`/${root}/${programme.slug}` as Route}
+                className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-orange-700 hover:text-orange-600"
+              >
+                Explore
+                <ArrowRight className="size-4" aria-hidden="true" />
+              </Link>
+            </article>
+          </Reveal>
+        ))}
+      </div>
+    </AboutReferenceLayout>
   );
 }

@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="84" y1="38" x2="1457" y2="1010" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FBF8F1"/>
+      <stop offset="1" stop-color="#EAF0F4"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="107" y1="0" x2="1230" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#C6761B"/>
+      <stop offset="1" stop-color="#D78A2F"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="matrix(-531 478 -550 -611 1546 92)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#CFE0EE" stop-opacity=".58"/>
+      <stop offset="1" stop-color="#CFE0EE" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="34" height="34" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.4" fill="#61748A" fill-opacity=".10"/>
+    </pattern>
+  </defs>
+  <rect width="1600" height="1000" rx="30" fill="url(#bg)"/>
+  <rect width="1600" height="1000" rx="30" fill="url(#glow)"/>
+  <path d="M0 0h380L0 380V0Zm1600 590v410h-410l410-410Z" fill="url(#dots)"/>
+  <g opacity=".2" stroke="#557088" stroke-width="2">
+    <path d="M1318 0v64h72v55h82v54h128M0 748h63v-46h71v-45h69v-44h85"/>
+    <circle cx="1318" cy="64" r="5" fill="#557088"/><circle cx="1390" cy="119" r="5" fill="#557088"/><circle cx="203" cy="657" r="5" fill="#557088"/>
+  </g>
+
+  <g transform="translate(76 52)">
+    <rect width="52" height="52" rx="14" fill="#F8E8CD" stroke="#C47A21" stroke-opacity=".9"/>
+    <path d="M14 26h24M26 14v24M18 18l16 16m0-16L18 34" stroke="#A45F13" stroke-width="2.4" stroke-linecap="round"/>
+    <text x="72" y="22" fill="#A45F13" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" letter-spacing="2.5">ASIA'S SEMICONDUCTOR JOURNEYS</text>
+    <text x="72" y="48" fill="#102A43" font-family="Arial, Helvetica, sans-serif" font-size="39" font-weight="700" letter-spacing="-1.2">Building an industry takes time</text>
+    <text x="74" y="78" fill="#526579" font-family="Arial, Helvetica, sans-serif" font-size="17">A starting point. A milestone. The years in between.</text>
+  </g>
+
+  <g font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" letter-spacing="1.8" fill="#526579">
+    <text x="104" y="216">COUNTRY</text>
+    <text x="514" y="216">START / FIRST STEP</text>
+    <text x="918" y="216">TIME TO A DATED MILESTONE</text>
+  </g>
+  <path d="M78 232h1444" stroke="#71859A" stroke-opacity=".45"/>
+
+  <!-- Singapore -->
+  <g>
+    <rect x="78" y="246" width="1444" height="94" rx="14" fill="#FFFFFF" stroke="#D6E0E8" stroke-width="1"/>
+    <circle cx="111" cy="293" r="15" fill="#F8E8CD" stroke="#C47A21" stroke-opacity=".85"/>
+    <text x="146" y="289" fill="#102A43" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700">Singapore</text>
+    <text x="146" y="315" fill="#526579" font-family="Arial, Helvetica, sans-serif" font-size="13">FIRST SEMICONDUCTOR FACILITY</text>
+    <text x="514" y="290" fill="#A45F13" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700">1968</text>
+    <text x="514" y="315" fill="#526579" font-family="Arial, Helvetica, sans-serif" font-size="13">National Semiconductor opens</text>
+    <text x="918" y="291" fill="#102A43" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700">16 years</text>
+    <text x="1086" y="291" fill="#526579" font-family="Arial, Helvetica, sans-serif" font-size="15">to first wafer fab · 1984</text>
+    <path d="M514 326h871" stroke="#D4DDE5" stroke-width="2"/>
+    <path d="M514 326h235" stroke="#C47A21" stroke-width="2"/>
+  </g>
+
+  <!-- Malaysia -->
+  <g>
+    <rect x="78" y="350" width="1444" height="94" rx="14" fill="#F2F6F9" stroke="#D6E0E8" stroke-width="1"/>
+    <circle cx="111" cy="397" r="15" fill="#F8E8CD" stroke="#C47A21" stroke-opacity=".85"/>
+    <text x="146" y="393" fill="#102A43" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700">Malaysia</text>
+    <text x="146" y="419" fill="#526579" font-family="Arial, Helvetica, sans-serif" font-size="13">INTEL'S FIRST OVERSEAS PRODUCTION SITE</text>
+    <text x="514" y="394" fill="#A45F13" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700">1972</text>
+    <text x="514" y="419" fill="#526579" font-family="Arial, Helvetica, sans-serif" font-size="13">Penang assembly facility</text>
+    <text x="918" y="395" fill="#102A43" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700">54 years</text>
+    <text x="1064" y="395" fill="#526579" font-family="Arial, Helvetica, sans-serif" font-size="15">of ecosystem development by 2026 · ongoing</text>
+    <path d="M514 430h871" stroke="#D4DDE5" stroke-width="2"/>
+    <path d="M514 430h683" stroke="#C47A21" stroke-width="2"/>
+  </g>
+
+  <!-- Japan -->
+  <g>
+    <rect x="78" y="454" width="1444" height="94" rx="14" fill="#FFFFFF" stroke="#D6E0E8" stroke-width="1"/>
+    <circle cx="111" cy="501" r="15" fill="#F8E8CD" stroke="#C47A21" stroke-opacity=".85"/>
+    <text x="146" y="497" fill="#102A43" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700">Japan</text>
+    <text x="146" y="523" fill="#526579" font-family="Arial, Helvetica, sans-serif" font-size="13">CAPABILITY BUILDING: 1960s</text>
+    <text x="514" y="498" fill="#A45F13" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700">1976</text>
+    <text x="514" y="523" fill="#526579" font-family="Arial, Helvetica, sans-serif" font-size="13">Super LSI joint research begins</text>
+    <text x="918" y="499" fill="#102A43" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700">~10 years</text>
+    <text x="1063" y="499" fill="#526579" font-family="Arial, Helvetica, sans-serif" font-size="15">to major competition · 1980s</text>
+    <path d="M514 534h871" stroke="#D4DDE5" stroke-width="2"/>
+    <path d="M514 534h424" stroke="#C47A21" stroke-width="2"/>
+  </g>
+
+  <!-- South Korea -->
+  <g>
+    <rect x="78" y="558" width="1444" height="94" rx="14" fill="#F2F6F9" stroke="#D6E0E8" stroke-width="1"/>
+    <circle cx="111" cy="605" r="15" fill="#F8E8CD" stroke="#C47A21" stroke-opacity=".85"/>
+    <text x="146" y="601" fill="#102A43" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700">South Korea</text>
+    <text x="146" y="627" fill="#526579" font-family="Arial, Helvetica, sans-serif" font-size="13">FIRST SEMICONDUCTOR PRODUCTION</text>
+    <text x="514" y="602" fill="#A45F13" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700">1965</text>
+    <text x="514" y="627" fill="#526579" font-family="Arial, Helvetica, sans-serif" font-size="13">Early discrete-device production</text>
+    <text x="918" y="603" fill="#102A43" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700">~20 years</text>
+    <text x="1073" y="603" fill="#526579" font-family="Arial, Helvetica, sans-serif" font-size="15">to major competition · 1980s</text>
+    <path d="M514 638h871" stroke="#D4DDE5" stroke-width="2"/>
+    <path d="M514 638h544" stroke="#C47A21" stroke-width="2"/>
+  </g>
+
+  <!-- Vietnam -->
+  <g>
+    <rect x="78" y="662" width="1444" height="94" rx="14" fill="#FFFFFF" stroke="#D6E0E8" stroke-width="1"/>
+    <circle cx="111" cy="709" r="15" fill="#F8E8CD" stroke="#C47A21" stroke-opacity=".85"/>
+    <text x="146" y="705" fill="#102A43" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700">Vietnam</text>
+    <text x="146" y="731" fill="#526579" font-family="Arial, Helvetica, sans-serif" font-size="13">INTEL INVESTMENT ANNOUNCED</text>
+    <text x="514" y="706" fill="#A45F13" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700">2006</text>
+    <text x="514" y="731" fill="#526579" font-family="Arial, Helvetica, sans-serif" font-size="13">Assembly &amp; test facility planned</text>
+    <text x="918" y="707" fill="#102A43" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700">4 years</text>
+    <text x="1054" y="707" fill="#526579" font-family="Arial, Helvetica, sans-serif" font-size="15">to first production · 2010</text>
+    <path d="M514 742h871" stroke="#D4DDE5" stroke-width="2"/>
+    <path d="M514 742h170" stroke="#C47A21" stroke-width="2"/>
+  </g>
+
+  <!-- Bangladesh: open question -->
+  <g>
+    <rect x="78" y="774" width="1444" height="142" rx="18" fill="#FFF2D8" stroke="url(#gold)" stroke-width="2"/>
+    <circle cx="116" cy="845" r="25" fill="#F8E8CD" stroke="#C47A21" stroke-width="1.5"/>
+    <text x="109" y="856" fill="#A45F13" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="700">?</text>
+    <text x="160" y="829" fill="#102A43" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700">Bangladesh</text>
+    <text x="160" y="860" fill="#A45F13" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" letter-spacing="1.2">OUR TIMELINE IS STILL A QUESTION</text>
+    <text x="612" y="824" fill="#43576D" font-family="Arial, Helvetica, sans-serif" font-size="16">What is the clear starting point?</text>
+    <text x="612" y="852" fill="#43576D" font-family="Arial, Helvetica, sans-serif" font-size="16">Which capability milestone comes first?</text>
+    <text x="612" y="880" fill="#43576D" font-family="Arial, Helvetica, sans-serif" font-size="16">How many years will sustained execution take?</text>
+    <!-- puzzled engineer -->
+    <g transform="translate(1370 816)">
+      <path d="M0 93c5-27 26-42 50-42s45 15 50 42" fill="#1C3B5D" stroke="#72859A" stroke-width="2"/>
+      <path d="M23 37c0-21 12-34 28-34 17 0 29 13 29 34v8c0 19-12 32-29 32-16 0-28-13-28-32v-8Z" fill="#D8A578" stroke="#F0D0AE" stroke-width="2"/>
+      <path d="M23 38c2-23 12-36 29-36 18 0 28 14 28 36-8-8-17-12-28-12-11 0-21 4-29 12Z" fill="#243042"/>
+      <path d="M35 43h7m19 0h7m-25 18c5-4 13-4 18 0" stroke="#29394A" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M79 5c0-12 9-20 22-20h28c13 0 22 9 22 21s-9 21-22 21h-7l-13 11 2-12c-18-1-32-8-32-26Z" fill="#FFFFFF" stroke="#C47A21" stroke-width="2"/>
+      <text x="111" y="16" text-anchor="middle" fill="#D58E36" font-family="Arial, Helvetica, sans-serif" font-size="29" font-weight="700">?</text>
+    </g>
+  </g>
+
+  <text x="80" y="954" fill="#526579" font-family="Arial, Helvetica, sans-serif" font-size="14">* Milestones differ and are approximate—not like-for-like measures of a finished semiconductor ecosystem.</text>
+  <text x="80" y="978" fill="#526579" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" letter-spacing="1.3">SOURCES: SINGAPORE EDB · INTEL · JAPAN METI · KOREA NATIONAL ARCHIVES · VIET NAM GOVERNMENT</text>
+</svg>

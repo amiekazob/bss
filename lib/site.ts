@@ -1,20 +1,12 @@
-const fallbackSiteUrl = "https://bdsemiconductor.org";
+const fallbackSiteUrl = "https://semiconductorsociety-bd.org";
 
 function resolveSiteUrl(): string {
-  const candidates = [
-    process.env.NEXT_PUBLIC_SITE_URL,
-    process.env.NEXT_PUBLIC_VERCEL_URL
-      ? `https://${process.env.NEXT_PUBLIC_VERCEL_URL}`
-      : undefined,
-  ];
-
-  for (const candidate of candidates) {
-    const trimmed = candidate?.trim();
-    if (!trimmed) continue;
+  const configured = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+  if (configured) {
     try {
-      return new URL(trimmed).toString().replace(/\/+$/, "");
+      return new URL(configured).toString().replace(/\/+$/, "");
     } catch {
-      continue;
+      // Use the verified public domain if an override is malformed.
     }
   }
 
@@ -31,8 +23,14 @@ export const siteConfig = {
     "The national professional society advancing semiconductor research, education, workforce development, industry and innovation in Bangladesh.",
   tagline: "Advancing Bangladesh's semiconductor future",
   contact: {
-    email: "info@bdsemiconductor.org",
-    phone: "+880 1700-000000",
+    email: "info@semiconductorsociety-bd.org",
+    address: {
+      streetAddress:
+        "3/D, Kabbokosh Building, Kawran Bazar, Opposite the Directorate General of Family Planning (DGFP), Ministry of Health and Family Welfare",
+      addressLocality: "Dhaka",
+      postalCode: "1215",
+      addressCountry: "BD",
+    },
   },
   links: {} as Record<string, string>,
 } as const;

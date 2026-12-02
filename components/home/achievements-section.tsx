@@ -47,7 +47,7 @@ export function AchievementsSection() {
                     {achievement.date}
                   </span>
                   <ButtonLink
-                    href="/more/news-updates"
+                    href="/stay-informed/news-updates"
                     className="h-9 rounded-lg px-3.5 text-xs font-semibold"
                   >
                     View More
@@ -59,7 +59,7 @@ export function AchievementsSection() {
         </div>
         <Reveal delay={0.15} className="mt-10 text-center">
           <ButtonLink
-            href="/more/news-updates"
+            href="/stay-informed/news-updates"
             className="h-12 rounded-full px-8 text-sm font-bold"
           >
             View all News &amp; Updates

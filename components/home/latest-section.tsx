@@ -1,91 +1,82 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { Route } from "next";
-import { ArrowRight, BookOpen, Globe2, Newspaper } from "lucide-react";
-import { getArticlesByCategory } from "@/content/articles";
-import { formatDate } from "@/lib/format";
+import { ArrowRight } from "lucide-react";
+import { articles } from "@/content/articles";
 import { Container } from "@/components/site/container";
 import { Reveal } from "@/components/site/reveal";
 import { ButtonLink } from "@/components/ui/button";
-import type { Article } from "@/content/schema";
 
-const categoryIcons = {
-  publication: BookOpen,
-  global: Globe2,
-  news: Newspaper,
-} as const;
+const homepageFeaturedArticleSlugs = [
+  "why-a-shortage-of-computer-chips-can-disrupt-car-production-and-raise-prices",
+  "can-a-computer-chip-be-hacked-the-hidden-world-of-hardware-security",
+  "who-powers-chatgpt-understanding-the-ai-chips-behind-modern-artificial-intelligence",
+  "beyond-universities-why-bangladesh-needs-strong-scientific-research-institutions-to-build-its-semiconductor-industry",
+];
 
-function ArticleCard({ article }: { article: Article }) {
-  const Icon = categoryIcons[article.category as keyof typeof categoryIcons] ?? Newspaper;
-
-  return (
-    <Link
-      href={`/news/${article.slug}` as Route}
-      className="group flex h-full flex-col rounded-[1.5rem] border border-border bg-white p-6 shadow-[0_2px_6px_rgb(15_23_42_/_4%),0_16px_40px_rgb(15_23_42_/_6%)] transition-all hover:-translate-y-0.5 hover:border-orange-600/30 hover:shadow-[0_24px_60px_rgb(234_88_12_/_12%)]"
-    >
-      <div className="flex items-center gap-3">
-        <span className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-orange-600/25 bg-orange-50 text-orange-700">
-          <Icon className="size-4" aria-hidden="true" />
-        </span>
-        <span className="rounded-md bg-slate-100 px-2.5 py-1 text-[10px] font-bold tracking-wide text-slate-600 uppercase">
-          {article.kicker}
-        </span>
-      </div>
-      <h3 className="mt-5 text-lg leading-snug font-bold text-foreground group-hover:text-orange-700">
-        {article.title}
-      </h3>
-      <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
-        {article.excerpt}
-      </p>
-      <div className="mt-5 flex items-center justify-between border-t border-border pt-4">
-        <span className="text-xs font-medium text-muted-foreground">{formatDate(article.date)}</span>
-        <span className="inline-flex items-center gap-1.5 text-xs font-bold text-orange-700">
-          Read Article
-          <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-        </span>
-      </div>
-    </Link>
-  );
-}
+const featuredArticles = articles
+  .filter((article) => article.showOnArticlesPage && !article.editorialType)
+  .sort((a, b) => {
+    const aPriority = homepageFeaturedArticleSlugs.indexOf(a.slug);
+    const bPriority = homepageFeaturedArticleSlugs.indexOf(b.slug);
+    if (aPriority !== -1 || bPriority !== -1) {
+      if (aPriority === -1) return 1;
+      if (bPriority === -1) return -1;
+      return aPriority - bPriority;
+    }
+    return b.date.localeCompare(a.date);
+  })
+  .slice(0, 4);
 
 export function LatestSection() {
-  const publication = getArticlesByCategory("publication").slice(0, 1);
-  const global = getArticlesByCategory("global").slice(0, 1);
-  const research = getArticlesByCategory("research").slice(0, 1);
-  const articles = [...publication, ...global, ...research];
-
-  if (articles.length === 0) return null;
+  if (featuredArticles.length === 0) return null;
 
   return (
-    <section className="bg-white py-16 sm:py-24">
-      <Container>
-        <Reveal className="mx-auto max-w-2xl text-center">
-          <span className="inline-flex items-center gap-2 rounded-full border border-orange-600/25 bg-orange-50 px-3 py-1.5 text-[10px] font-bold tracking-[0.18em] text-orange-700 uppercase sm:text-xs">
-            <BookOpen className="size-3.5" aria-hidden="true" />
-            Knowledge &amp; perspectives
-          </span>
-          <h2 className="mt-5 text-3xl font-extrabold tracking-tight text-balance text-foreground sm:text-4xl">
-            Check Our Latest
+    <section className="bg-white pt-12 pb-6 sm:pt-16 sm:pb-10">
+      <Container className="max-w-none px-[4.5vw] sm:px-[4.5vw] lg:px-[4.5vw]">
+        <Reveal>
+          <h2 className="text-[clamp(2rem,2.6vw,3rem)] leading-[1.1] font-bold tracking-[-0.035em] text-foreground">
+            Articles
           </h2>
-          <p className="mt-3 text-base leading-relaxed text-muted-foreground">
-            Stay connected with the latest articles, research and insights from the Society.
-          </p>
         </Reveal>
-        <div className="mt-12 grid gap-5 md:grid-cols-3">
-          {articles.slice(0, 3).map((article, index) => (
-            <Reveal key={article.id} delay={index * 0.08}>
-              <ArticleCard article={article} />
+
+        <div className="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+          {featuredArticles.map((article, index) => (
+            <Reveal key={article.id} delay={index * 0.06}>
+              <Link
+                href={`/news/${article.slug}` as Route}
+                className="group block h-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-600"
+              >
+                <div className="relative aspect-[1.79] overflow-hidden bg-slate-100">
+                  <Image
+                    src={article.image}
+                    alt={article.imageAlt}
+                    fill
+                    sizes="(min-width: 1024px) 23vw, (min-width: 640px) 45vw, 100vw"
+                    className="object-cover transition-transform duration-500 group-hover:scale-[1.035]"
+                  />
+                </div>
+                <h3 className="mt-4 text-[clamp(1.2rem,1.6vw,1.875rem)] leading-[1.3] font-medium tracking-[-0.02em] text-foreground transition-colors group-hover:text-orange-700">
+                  {article.title}
+                </h3>
+                <p className="mt-5 text-[clamp(0.9rem,1.05vw,1.25rem)] leading-relaxed text-muted-foreground">
+                  Bangladesh Semiconductor Society
+                </p>
+              </Link>
             </Reveal>
           ))}
         </div>
-        <Reveal delay={0.15} className="mt-10 text-center">
+
+        <div className="mt-10 text-center">
           <ButtonLink
-            href="/more/news-updates"
-            className="h-12 rounded-full px-8 text-sm font-bold"
+            href="/stay-informed/articles#research-feed"
+            variant="static"
+            className="h-[52px] rounded-none bg-[#122a4d] px-6 text-base font-semibold text-white transition-none hover:bg-[#1d3b66]"
           >
-            View All Articles
+            See more on Articles
             <ArrowRight className="size-4" aria-hidden="true" />
           </ButtonLink>
-        </Reveal>
+        </div>
       </Container>
     </section>
   );

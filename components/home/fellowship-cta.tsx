@@ -8,7 +8,7 @@ import { Reveal } from "@/components/site/reveal";
 
 export function FellowshipCta() {
   return (
-    <section className="relative overflow-hidden bg-[#0a0a0b] py-16 sm:py-20">
+    <section className="relative overflow-hidden bg-[#122a4d] py-16 sm:py-20">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         <div className="absolute bottom-[-14rem] left-1/2 size-[36rem] -translate-x-1/2 rounded-full bg-orange-600/25 blur-3xl" />
       </div>
@@ -34,7 +34,7 @@ export function FellowshipCta() {
               </Button>
               <Button
                 variant="outline"
-                render={<Link href={"/contact" as Route} />}
+                render={<Link href={"/get-involved/contact-us" as Route} />}
                 className="h-11 rounded-lg border-white/15 bg-white/[0.03] px-6 text-white hover:border-white/30 hover:bg-white/10"
               >
                 Get Involved

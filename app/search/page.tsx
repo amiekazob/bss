@@ -1,16 +1,16 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { Breadcrumbs } from "@/components/site/breadcrumbs";
 import { Container } from "@/components/site/container";
 import { PageHeader } from "@/components/site/page-header";
 import { SearchField, SearchResults } from "@/components/site/search-results";
+import { withSeoMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSeoMetadata({
   title: "Search",
   description: "Search the Bangladesh Semiconductor Society website.",
   alternates: { canonical: "/search" },
   robots: { index: false, follow: true },
-};
+});
 
 function SearchSkeleton() {
   return (
@@ -28,11 +28,11 @@ export default function SearchPage() {
       <PageHeader
         eyebrow="Search"
         title="Search the society"
-        description="Find sections, wings, divisions, events and publications across the BSS website."
+        description="Find BSS pages, articles, and events."
+        breadcrumbItems={[{ label: "Home", href: "/" }, { label: "Search" }]}
       />
       <section className="relative overflow-hidden bg-background py-14 sm:py-16">
         <Container className="relative">
-          <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Search" }]} />
           <Suspense fallback={<div className="bss-glass mt-8 h-12 rounded-[1.25rem]" />}>
             <SearchField />
           </Suspense>

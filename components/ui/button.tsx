@@ -13,6 +13,7 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default: "bss-button-fluid bg-primary text-primary-foreground",
+        static: "bg-primary text-primary-foreground",
         outline:
           "border-border bg-background hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground",
         secondary:
@@ -47,12 +48,16 @@ function Button({
   variant = "default",
   size = "default",
   children,
+  render,
+  nativeButton,
   ...props
 }: ButtonPrimitive.Props & VariantProps<typeof buttonVariants>) {
   return (
     <ButtonPrimitive
       data-slot="button"
       className={cn(buttonVariants({ variant, size, className }))}
+      render={render}
+      nativeButton={nativeButton ?? (render == null)}
       {...props}
     >
       <span className="bss-button-wrapper">

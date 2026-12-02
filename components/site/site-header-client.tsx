@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
-import { Mail, Phone, Search } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Mail, Search } from "lucide-react";
 import type { Route } from "next";
 import { Button } from "@/components/ui/button";
 import { DesktopNav } from "@/components/site/desktop-nav";
@@ -14,6 +14,7 @@ import { siteConfig } from "@/lib/site";
 
 export function SiteHeaderClient({ sections }: { sections: Section[] }) {
   const [searchOpen, setSearchOpen] = useState(false);
+  const megaMenuAnchorRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const handler = (event: KeyboardEvent) => {
@@ -41,50 +42,50 @@ export function SiteHeaderClient({ sections }: { sections: Section[] }) {
   }, []);
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/75 backdrop-blur-xl">
-      <div className="border-b border-border/30 bg-[#0a0a0b] text-zinc-400">
-        <div className="flex h-9 w-full items-center justify-between gap-4 px-4 text-xs font-medium sm:px-6 lg:px-8">
+    <header className="sticky top-0 z-50 w-full border-b border-[#e9e4d9] bg-white/95 shadow-[0_4px_20px_rgba(18,42,77,0.07)] backdrop-blur-xl">
+      <div className="border-b border-white/10 bg-[#122a4d] text-white/75">
+        <div className="mx-auto flex h-8 max-w-[1440px] items-center justify-between gap-3 px-3 text-[10px] font-medium sm:gap-4 sm:px-6 sm:text-[11px] xl:px-10">
           <a
-            href="tel:+8801700000000"
-            className="inline-flex items-center gap-1.5 transition-colors hover:text-orange-400"
+            href={`mailto:${siteConfig.contact.email}`}
+            className="hidden items-center gap-1.5 transition-colors hover:text-[#f1dca7] sm:inline-flex"
           >
-            <Phone className="size-3.5 text-orange-400" aria-hidden="true" />
-            {siteConfig.contact.phone}
+            <Mail className="size-3.5 text-[#d6b568]" aria-hidden="true" />
+            {siteConfig.contact.email}
           </a>
-          <div className="ml-auto flex items-center gap-4">
+          <div className="ml-auto flex items-center gap-3 sm:gap-4">
             <Link
-              href={"/contact" as Route}
-              className="inline-flex items-center gap-1.5 font-semibold text-orange-400 transition-colors hover:text-orange-300"
+              href={"/get-involved/contact-us" as Route}
+              className="inline-flex items-center gap-1.5 font-semibold text-[#e0c27a] transition-colors hover:text-[#f4e6c5]"
             >
               <Mail className="size-3.5" aria-hidden="true" />
               Contact Us
             </Link>
             <span
-              className="h-3 w-px bg-white"
+              className="h-3 w-px bg-white/25"
               aria-hidden="true"
             />
             <Link
               href={"/fellowship" as Route}
-              className="bss-fellow-link font-semibold text-orange-400 transition-colors hover:text-orange-300"
+              className="bss-fellow-link font-semibold text-[#e0c27a] transition-colors hover:text-[#f4e6c5]"
             >
               <span className="bss-fellow-link-label">Become a Fellow</span>
             </Link>
           </div>
         </div>
       </div>
-      <div className="border-b border-border/35">
-        <div className="grid h-16 w-full grid-cols-[auto_1fr_auto] items-center gap-3 px-4 sm:px-6 lg:px-8">
-          <Logo compact className="shrink-0" />
-          <DesktopNav sections={sections} />
-          <div className="flex shrink-0 items-center gap-1.5 justify-self-end">
+      <div className="bg-white/95">
+        <div ref={megaMenuAnchorRef} className="mx-auto grid h-[68px] max-w-[1440px] grid-cols-[auto_1fr_auto] items-center gap-1 px-3 sm:h-[76px] sm:gap-4 sm:px-6 xl:gap-6 xl:px-10">
+          <Logo className="min-w-0" />
+          <DesktopNav sections={sections} anchorRef={megaMenuAnchorRef} />
+          <div className="flex shrink-0 items-center gap-1 justify-self-end sm:gap-1.5">
             <Button
               variant="ghost"
               size="sm"
               aria-label="Search the website (press /)"
               onClick={() => setSearchOpen(true)}
-              className="h-8 rounded-md px-2 text-xs text-muted-foreground"
+              className="h-9 rounded-full px-2 text-[#334b6a] transition-colors hover:bg-[#fff2dc] hover:text-[#122a4d] 2xl:gap-2 2xl:px-3"
             >
-              <Search className="size-3.5" aria-hidden="true" />
+              <Search className="size-4" aria-hidden="true" />
               <span className="hidden 2xl:inline">Search</span>
             </Button>
             <MobileNav sections={sections} />

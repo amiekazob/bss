@@ -1,191 +1,154 @@
 "use client";
 
 import Link from "next/link";
-import type { ReactNode } from "react";
 import { NavigationMenu } from "@base-ui/react/navigation-menu";
-import { ArrowRight, ChevronDown, CircuitBoard } from "lucide-react";
+import { ChevronRight, Plus } from "lucide-react";
 import { usePathname } from "next/navigation";
+import { useState } from "react";
 import type { Route } from "next";
-import type { Section, Wing } from "@/content/schema";
-import { getDivisionHref, getWingHref } from "@/content/wings";
+import type { Section } from "@/content/schema";
 import { cn } from "@/lib/utils";
 
 const navItemClass =
-  "flex h-10 items-center gap-1 rounded-md px-2 text-[11px] font-semibold tracking-tight text-muted-foreground transition-colors outline-none hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring data-[popup-open]:bg-muted data-[popup-open]:text-foreground xl:text-xs";
-
-const panelClass =
-  "w-[min(74rem,calc(100vw-2rem))] overflow-hidden rounded-[1.25rem] border border-navy-900/10 bg-popover shadow-[0_24px_70px_rgb(18_42_77_/_0.2)] outline-none transition-[opacity,transform] duration-200 data-starting-style:-translate-y-1 data-starting-style:opacity-0 data-ending-style:-translate-y-1 data-ending-style:opacity-0";
+  "relative flex h-11 items-center rounded-md px-2 text-[13px] font-medium tracking-[-0.015em] text-[#334b6a] transition-colors outline-none hover:bg-[#fff2dc] hover:text-[#122a4d] focus-visible:ring-2 focus-visible:ring-[#e19a2d] focus-visible:ring-offset-2";
 
 function isActive(href: string, pathname: string) {
   return href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
 }
 
-function SectionIntro({ section }: { section: Section }) {
+function isSectionActive(section: Section, pathname: string) {
   return (
-    <div className="relative isolate flex min-h-full flex-col overflow-hidden bg-[#10243e] px-6 py-7 text-white">
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 opacity-50 [background-image:linear-gradient(rgb(255_255_255_/_0.06)_1px,transparent_1px),linear-gradient(90deg,rgb(255_255_255_/_0.06)_1px,transparent_1px)] [background-size:1.65rem_1.65rem]"
-      />
-      <div aria-hidden="true" className="absolute -bottom-14 -right-14 size-52 rounded-full border border-orange-400/20" />
-      <CircuitBoard
-        aria-hidden="true"
-        className="absolute -right-5 top-8 size-32 rotate-[-12deg] text-white/[0.06]"
-        strokeWidth={1}
-      />
-      <div className="relative flex flex-1 flex-col">
-        <p className="font-mono text-[10px] font-semibold tracking-[0.18em] text-orange-300 uppercase">
-          BSS network
-        </p>
-        <h2 className="mt-4 max-w-[15rem] font-display text-2xl font-bold leading-[1.05] tracking-[-0.045em] text-balance text-white">
-          {section.title}
-        </h2>
-        <p className="mt-4 max-w-[16rem] text-sm leading-relaxed text-slate-300">{section.description}</p>
-      </div>
-      <NavigationMenu.Link
-        closeOnClick
-        render={<Link href={section.href as Route} />}
-        className="relative mt-8 flex items-center justify-between rounded-lg bg-orange-500 px-4 py-3 text-sm font-semibold text-white transition-colors outline-none hover:bg-orange-400 focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#10243e]"
-      >
-        View overview
-        <ArrowRight className="size-4" aria-hidden="true" />
-      </NavigationMenu.Link>
-    </div>
+    isActive(section.href, pathname) ||
+    section.items.some((item) => isActive(item.href, pathname)) ||
+    Boolean(section.groups?.some((group) => group.items.some((item) => isActive(item.href, pathname))))
   );
 }
 
-function MegaMenuFrame({
-  section,
-  children,
-}: {
-  section: Section;
-  children: ReactNode;
-}) {
-  return (
-    <div className="grid min-h-[20.5rem] grid-cols-[18rem_minmax(0,1fr)]">
-      <SectionIntro section={section} />
-      <div className="bg-popover px-6 py-7">{children}</div>
-    </div>
+function isNavySurface(color: string) {
+  const rgb = color.match(/^rgba?\(([^)]+)\)$/);
+  if (rgb) {
+    const values = rgb[1].match(/[\d.]+/g)?.map(Number) ?? [];
+    const [red, green, blue, alpha = 1] = values;
+    return (
+      alpha > 0.65 &&
+      Math.sqrt((red - 18) ** 2 + (green - 42) ** 2 + (blue - 77) ** 2) < 58
+    );
+  }
+
+  const oklch = color.match(/^oklch\(\s*([\d.]+)\s+([\d.]+)\s+([\d.]+)/);
+  if (oklch) {
+    const [, lightness, chroma, hue] = oklch.map(Number);
+    return lightness <= 0.4 && chroma >= 0.025 && hue >= 220 && hue <= 285;
+  }
+
+  return false;
+}
+
+function isNavyBehindMenu(anchor: HTMLDivElement | null) {
+  if (!anchor || typeof window === "undefined") return false;
+
+  const header = anchor.closest("header");
+  const headerBottom = header?.getBoundingClientRect().bottom ?? anchor.getBoundingClientRect().bottom;
+  const y = Math.min(window.innerHeight - 1, Math.ceil(headerBottom + 56));
+  if (y <= 0 || y >= window.innerHeight) return false;
+
+  const sampleXs = [0.1, 0.3, 0.5, 0.7, 0.9].map((fraction) => window.innerWidth * fraction);
+  const samples = sampleXs.map((x) => {
+    let element = document.elementFromPoint(x, y);
+    while (element && element !== document.documentElement) {
+      if (isNavySurface(window.getComputedStyle(element).backgroundColor)) return true;
+      element = element.parentElement;
+    }
+    return false;
+  });
+
+  return samples.some(Boolean);
+}
+
+function menuPanelClass(useLightSurface: boolean) {
+  return cn(
+    "w-full max-h-[var(--available-height)] overflow-y-auto shadow-[0_18px_42px_rgba(18,42,77,0.2)] outline-none transition-[opacity,transform] duration-250 ease-out data-starting-style:-translate-y-1 data-starting-style:opacity-0 data-ending-style:-translate-y-1 data-ending-style:opacity-0",
+    useLightSurface ? "bg-white text-[#122a4d]" : "bg-[#122a4d] text-white",
   );
 }
 
-function SectionPanel({ section }: { section: Section }) {
-  const columns = section.items.length > 6 ? "grid-cols-3" : "grid-cols-2";
+function SectionPanel({ section, useLightSurface }: { section: Section; useLightSurface: boolean }) {
+  const groupCount = section.groups?.length ?? 0;
+  const isAboutSection = section.id === "about";
+  const items = [
+    ...section.items,
+    ...(section.groups?.flatMap((group) => group.items) ?? []),
+  ];
+  const groupGridClass = isAboutSection
+    ? "grid-cols-1 lg:grid-flow-col lg:grid-cols-3 lg:grid-rows-4"
+    : groupCount >= 4
+      ? "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+      : groupCount === 3
+        ? "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3"
+        : groupCount === 2
+          ? "grid-cols-1 sm:grid-cols-2"
+          : "grid-cols-1";
 
   return (
-    <MegaMenuFrame section={section}>
-      {section.items.length > 0 ? (
-        <ul className={cn("mt-5 grid grid-flow-col grid-rows-3 gap-x-3 gap-y-1", columns)}>
-          {section.items.map((item, index) => (
-            <li key={item.id}>
-              <NavigationMenu.Link
-                closeOnClick
-                render={<Link href={item.href as Route} />}
-                className="group flex min-h-16 items-center gap-3 rounded-lg px-3 py-2.5 transition-colors outline-none hover:bg-orange-50 focus-visible:bg-orange-50 focus-visible:ring-2 focus-visible:ring-ring"
-              >
-                <span className="w-5 font-mono text-[10px] font-semibold text-orange-600/70">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <span className="min-w-0 text-sm font-semibold leading-snug text-foreground transition-colors group-hover:text-orange-700">
-                  {item.title}
-                </span>
-                <ArrowRight
-                  className="ml-auto size-3.5 shrink-0 -translate-x-1 text-orange-500 opacity-0 transition-all group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100"
-                  aria-hidden="true"
-                />
-              </NavigationMenu.Link>
-            </li>
-          ))}
-        </ul>
-      ) : null}
-      {section.groups?.map((group) => (
-        <div key={group.title} className="mt-6 border-t border-border pt-5">
-          <p className="text-sm font-bold text-foreground">{group.title}</p>
-          <ul className="mt-2 grid gap-1 sm:grid-cols-2">
-            {group.items.map((item) => (
-              <li key={item.id}>
-                <NavigationMenu.Link
-                  closeOnClick
-                  render={<Link href={item.href as Route} />}
-                  className="group flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-muted-foreground transition-colors outline-none hover:bg-orange-50 hover:text-orange-700 focus-visible:bg-orange-50 focus-visible:text-orange-700 focus-visible:ring-2 focus-visible:ring-ring"
-                >
-                  <span className="size-1.5 shrink-0 rounded-full bg-orange-500" aria-hidden="true" />
-                  <span>{item.title}</span>
-                </NavigationMenu.Link>
-              </li>
-            ))}
-          </ul>
-        </div>
+    <ul className={cn("grid w-full gap-x-6 px-5 py-4 sm:gap-x-8 sm:px-7 sm:py-5 lg:px-8", groupGridClass)}>
+      {items.map((item) => (
+        <li key={item.id} className={cn("min-w-0 border-b", useLightSurface ? "border-[#e9e4d9]" : "border-white/12")}>
+          <NavigationMenu.Link
+            closeOnClick
+            render={<Link href={item.href as Route} />}
+            className={cn(
+              "group/link flex min-h-[58px] items-center gap-2.5 px-2 py-3 text-[15px] font-normal leading-[1.35] transition-colors outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#d6b568] sm:text-[16px]",
+              useLightSurface
+                ? "text-[#334b6a] hover:bg-[#fff2dc] hover:text-[#122a4d] focus-visible:bg-[#fff2dc] focus-visible:text-[#122a4d]"
+                : "text-white/95 hover:bg-white/8 hover:text-[#f1dca7] focus-visible:bg-white/10 focus-visible:text-[#f1dca7]",
+            )}
+          >
+            <ChevronRight className={cn("size-4 shrink-0 transition-transform duration-150 group-hover/link:translate-x-0.5 group-focus-visible/link:translate-x-0.5", useLightSurface ? "text-[#a66d1e]" : "text-[#d6b568]")} aria-hidden="true" />
+            <span className="min-w-0">{item.title}</span>
+          </NavigationMenu.Link>
+        </li>
       ))}
-    </MegaMenuFrame>
+    </ul>
   );
 }
 
-function WingsPanel({ section, wings }: { section: Section; wings: Wing[] }) {
-  return (
-    <MegaMenuFrame section={section}>
-      <div className="flex items-end justify-between gap-4">
-        <div>
-          <p className="text-[10px] font-bold tracking-[0.16em] text-orange-600 uppercase">Wings &amp; divisions</p>
-          <p className="mt-1 text-sm text-muted-foreground">The organisational structure of the society</p>
-        </div>
-        <span className="font-mono text-[10px] text-muted-foreground">{wings.length} wings</span>
-      </div>
-      <div className="mt-5 grid grid-cols-3 gap-3">
-        {wings.map((wing) => (
-          <div key={wing.id} className="rounded-xl bg-muted/60 p-4">
-            <NavigationMenu.Link
-              closeOnClick
-              render={<Link href={getWingHref(wing.id) as Route} />}
-              className="group flex items-start justify-between gap-3 rounded-md text-sm font-semibold text-foreground outline-none hover:text-orange-700 focus-visible:ring-2 focus-visible:ring-ring"
-            >
-              {wing.title}
-              <ArrowRight className="mt-0.5 size-3.5 shrink-0 text-orange-500 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-            </NavigationMenu.Link>
-            <p className="mt-1 text-[11px] text-muted-foreground">{wing.deanTitle}</p>
-            <ul className="mt-3 space-y-0.5 border-l border-orange-200 pl-3">
-              {wing.divisions.map((division) => (
-                <li key={division.id}>
-                  <NavigationMenu.Link
-                    closeOnClick
-                    render={<Link href={getDivisionHref(wing.id, division.id) as Route} />}
-                    className="block rounded-md py-1 text-xs leading-snug text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
-                  >
-                    {division.title}
-                  </NavigationMenu.Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
-      </div>
-    </MegaMenuFrame>
-  );
-}
-
-export function DesktopNav({ sections }: { sections: Section[] }) {
+export function DesktopNav({
+  sections,
+  anchorRef,
+}: {
+  sections: Section[];
+  anchorRef: { current: HTMLDivElement | null };
+}) {
   const pathname = usePathname();
+  const [activeMenu, setActiveMenu] = useState<string | null>(null);
+  const [useLightSurface, setUseLightSurface] = useState(false);
 
   return (
     <NavigationMenu.Root
       aria-label="Primary navigation"
+      value={activeMenu}
       delay={80}
-      closeDelay={150}
-      className="hidden justify-self-center xl:block"
+      closeDelay={220}
+      onValueChange={(value, eventDetails) => {
+        if (eventDetails.reason === "trigger-hover") return;
+        setActiveMenu(value);
+        if (value !== null) setUseLightSurface(isNavyBehindMenu(anchorRef.current));
+      }}
+      className="hidden justify-self-end lg:block"
     >
       <NavigationMenu.List className="flex items-center gap-0.5 whitespace-nowrap">
         {sections.map((section) => {
-          if (section.items.length === 0 && !section.wings && !section.groups?.length) {
+          const active = isSectionActive(section, pathname);
+          const hasMenu = section.items.length > 0 || Boolean(section.groups?.length);
+
+          if (!hasMenu) {
             return (
               <NavigationMenu.Item key={section.id}>
                 <NavigationMenu.Link
                   closeOnClick
-                  active={isActive(section.href, pathname)}
+                  active={active}
                   render={<Link href={section.href as Route} />}
-                  className={cn(
-                    navItemClass,
-                    isActive(section.href, pathname) && "text-primary hover:text-primary",
-                  )}
+                  className={cn(navItemClass, active && "bg-[#fff2dc] text-[#122a4d] after:absolute after:right-2 after:bottom-0 after:left-2 after:h-[2px] after:rounded-full after:bg-[#e19a2d]")}
                 >
                   {section.title}
                 </NavigationMenu.Link>
@@ -194,31 +157,53 @@ export function DesktopNav({ sections }: { sections: Section[] }) {
           }
 
           return (
-            <NavigationMenu.Item key={section.id} value={section.id}>
-              <NavigationMenu.Trigger
+            <NavigationMenu.Item key={section.id} value={section.id} className="group/nav flex items-center">
+              <NavigationMenu.Link
+                closeOnClick
+                active={active}
+                render={<Link href={section.href as Route} />}
                 className={cn(
                   navItemClass,
-                  isActive(section.href, pathname) && "text-primary hover:text-primary",
+                  "rounded-r-none pr-1",
+                  active && "bg-[#fff2dc] text-[#122a4d] after:absolute after:right-2 after:bottom-0 after:left-2 after:h-[2px] after:rounded-full after:bg-[#e19a2d]",
+                  "group-hover/nav:bg-[#fff2dc] group-hover/nav:text-[#122a4d]",
                 )}
               >
                 {section.title}
-                <NavigationMenu.Icon className="transition-transform duration-150 data-[popup-open]:rotate-180">
-                  <ChevronDown className="size-3.5" aria-hidden="true" />
+              </NavigationMenu.Link>
+              <NavigationMenu.Trigger
+                aria-label={`Open ${section.title} menu`}
+                className={cn(
+                  "flex size-8 items-center justify-center rounded-r-md text-[#a66d1e] transition-colors outline-none hover:bg-[#fff2dc] hover:text-[#122a4d] focus-visible:ring-2 focus-visible:ring-[#e19a2d] focus-visible:ring-offset-2 data-[popup-open]:bg-[#fff2dc] data-[popup-open]:text-[#122a4d]",
+                  active && "bg-[#fff2dc]",
+                  "group-hover/nav:bg-[#fff2dc]",
+                )}
+              >
+                <NavigationMenu.Icon className="transition-transform duration-200 data-[popup-open]:rotate-45">
+                  <Plus className="size-3.5" aria-hidden="true" />
                 </NavigationMenu.Icon>
               </NavigationMenu.Trigger>
-              <NavigationMenu.Content
-                className={panelClass}
-              >
-                {section.wings ? <WingsPanel section={section} wings={section.wings} /> : <SectionPanel section={section} />}
+              <NavigationMenu.Content className={menuPanelClass(useLightSurface)}>
+                <SectionPanel section={section} useLightSurface={useLightSurface} />
               </NavigationMenu.Content>
             </NavigationMenu.Item>
           );
         })}
       </NavigationMenu.List>
       <NavigationMenu.Portal>
-        <NavigationMenu.Positioner sideOffset={6} className="z-[60]">
-          <NavigationMenu.Popup className="max-h-[var(--available-height)] outline-none">
-            <NavigationMenu.Viewport className="origin-top" />
+        <NavigationMenu.Positioner
+          anchor={anchorRef}
+          positionMethod="fixed"
+          side="bottom"
+          align="start"
+          alignOffset={({ anchor, positioner }) => (anchor.width - positioner.width) / 2}
+          sideOffset={0}
+          collisionPadding={16}
+          collisionAvoidance={{ side: "shift", align: "shift", fallbackAxisSide: "none" }}
+          className="z-[60] w-[min(84rem,calc(100vw-4rem))] max-w-[var(--available-width)]"
+        >
+          <NavigationMenu.Popup className="relative w-full max-h-[var(--available-height)] overflow-hidden outline-none">
+            <NavigationMenu.Viewport className="origin-top w-full max-h-[var(--available-height)] overflow-y-auto overflow-x-hidden" />
           </NavigationMenu.Popup>
         </NavigationMenu.Positioner>
       </NavigationMenu.Portal>

@@ -21,31 +21,68 @@ export const aboutContent = {
   visionMission: {
     title: "Vision & Mission",
     description:
-      "A globally connected, innovation-driven and sustainable semiconductor future for Bangladesh.",
+      "Advancing Bangladesh as a globally recognised contributor to semiconductor science, technology and innovation, driven by indigenous capabilities and the spirit of Made in Bangladesh.",
     vision:
-      "Our vision is to make Bangladesh one of the world's leading and globally recognized semiconductor hubs, distinguished by excellence in research, innovation, technology, talent, industry, cost competitiveness, and sustainable growth. We envision a dynamic and globally connected semiconductor ecosystem in which Bangladesh serves as a center of excellence for research and development, integrated circuit design, advanced technologies, manufacturing, packaging and testing, skilled human capital, entrepreneurship, investment, and technological innovation, while making a meaningful contribution to the advancement of the global semiconductor industry.",
+      "To advance Bangladesh as a globally recognised contributor to semiconductor science, technology and innovation, fostering a competitive semiconductor ecosystem driven by indigenous capabilities and the spirit of Made in Bangladesh.",
     mission:
-      "Our mission is to advance and strengthen Bangladesh's semiconductor ecosystem through excellence in education, scientific research, technological development, innovation, talent and workforce development, professional and technical capacity building, industry collaboration, entrepreneurship, technology transfer and commercialization, and strategic policy initiatives. We are committed to fostering collaboration among universities, research institutions, industries, government agencies, investors, entrepreneurs, and international partners; supporting the development of semiconductor design, manufacturing, fabrication, packaging, testing, materials, equipment, supply chains, and semiconductor-enabled technologies; promoting knowledge exchange, standards, quality, and technological excellence; and creating opportunities for research, innovation, investment, and sustainable industrial development. We seek to leverage Bangladesh's skilled human capital, cost competitiveness, growing technological capabilities, and strategic potential to build a globally connected, innovation-driven, sustainable, and investment-ready semiconductor industry capable of competing at the highest levels of the global semiconductor ecosystem.",
+      "To advance semiconductor science, engineering, technology, research and professional excellence through the promotion of scientific inquiry, technological innovation, education, skills development and institutional collaboration. The Bangladesh Semiconductor Society seeks to strengthen indigenous semiconductor capabilities, nurture a skilled and globally competitive workforce, encourage research and development, facilitate industry–academia cooperation, promote knowledge transfer and advance technological innovation across the semiconductor value chain. Through professional engagement, international cooperation and the development of scientific, technical and institutional capacities, the Society aspires to contribute to a robust, innovative and globally connected semiconductor ecosystem, advancing the vision of Made in Bangladesh and strengthening Bangladesh's meaningful participation in the global semiconductor value chain.",
+    values: [
+      {
+        title: "Scientific Integrity",
+        description:
+          "Upholding accuracy, objectivity, ethical conduct and responsible practices in scientific research, engineering and professional activities.",
+      },
+      {
+        title: "Professional Excellence",
+        description:
+          "Promoting high standards of competence, expertise, quality and professionalism across the semiconductor community.",
+      },
+      {
+        title: "Innovation & Knowledge Development",
+        description:
+          "Encouraging research, technological advancement, creative thinking and the continuous development of semiconductor knowledge.",
+      },
+      {
+        title: "Collaboration",
+        description:
+          "Fostering constructive engagement and cooperation among professionals, researchers, academic institutions, industry stakeholders and international organisations.",
+      },
+      {
+        title: "Education & Continuous Learning",
+        description:
+          "Supporting knowledge exchange, skills development and lifelong learning to strengthen professional and technical capabilities.",
+      },
+      {
+        title: "Transparency & Accountability",
+        description:
+          "Maintaining openness, responsible governance and accountability in institutional operations, decision-making and professional engagement.",
+      },
+      {
+        title: "Global Engagement & National Development",
+        description:
+          "Promoting international cooperation and the development of indigenous semiconductor capabilities to support technological advancement and Bangladesh's participation in the global semiconductor ecosystem.",
+      },
+    ],
   },
   objectives: [
-    ["Advance Semiconductor Science & Technology", "To advance semiconductor science, engineering, technology, and innovation and contribute to the development of globally competitive semiconductor capabilities."],
-    ["Promote Research & Development", "To foster fundamental, applied, and translational research across semiconductor technologies and accelerate the development of new knowledge, technologies, and solutions."],
-    ["Strengthen Semiconductor Design Capabilities", "To promote excellence in integrated circuit design, VLSI, EDA, semiconductor IP, chip architecture, verification, and other design technologies."],
-    ["Develop Manufacturing & Advanced Packaging", "To support the development of semiconductor fabrication, manufacturing, assembly, packaging, testing, advanced packaging, and related industrial capabilities."],
-    ["Build a Competitive Semiconductor Supply Chain", "To strengthen capabilities in semiconductor materials, equipment, components, logistics, supply-chain management, and other critical elements of the semiconductor value chain."],
-    ["Develop World-Class Human Capital", "To cultivate a highly skilled semiconductor workforce through education, training, professional development, research opportunities, mentorship, and industry exposure."],
-    ["Connect Academia, Industry & Government", "To build effective collaboration among universities, research institutions, industries, government, investors, and other stakeholders for the advancement of the semiconductor ecosystem."],
-    ["Accelerate Innovation & Technology Commercialization", "To facilitate innovation, technology transfer, intellectual property development, entrepreneurship, startups, investment, and commercialization of semiconductor technologies."],
-    ["Promote Standards, Quality & Excellence", "To encourage high standards of technical excellence, quality, reliability, safety, testing, certification, and best practices throughout the semiconductor ecosystem."],
-    ["Support Semiconductor Policy & Strategic Development", "To contribute research, evidence, expertise, and strategic perspectives to semiconductor policy, national strategies, industrial development, investment planning, and technology policy."],
-    ["Foster International Integration", "To establish international cooperation, partnerships, networks, affiliations, and knowledge exchange with leading semiconductor organizations, institutions, companies, and technology ecosystems worldwide."],
-    ["Promote Knowledge Dissemination", "To advance the dissemination of semiconductor knowledge through journals, publications, technical reports, conferences, seminars, workshops, digital platforms, and other knowledge-sharing mechanisms."],
-    ["Nurture Students, Researchers & Emerging Innovators", "To create opportunities for students, early-career researchers, engineers, innovators, and emerging technology leaders through competitions, fellowships, scholarships, internships, mentorship, and research programmes."],
-    ["Encourage Investment & Industry Development", "To promote domestic and international investment, industrial partnerships, technology-based enterprises, and economic opportunities that strengthen Bangladesh's semiconductor ecosystem."],
-    ["Position Bangladesh in the Global Semiconductor Ecosystem", "To contribute to establishing Bangladesh as one of the world's leading semiconductor hubs by leveraging its human capital, cost competitiveness, technological potential, strategic location, innovation capacity, and growing industrial capabilities."],
+    ["Advance Semiconductor Science & Technology", "To promote the advancement of semiconductor science, engineering, technology and innovation through research, professional engagement and the development of technical capabilities."],
+    ["Promote Research & Development", "To encourage fundamental, applied and interdisciplinary research in semiconductor science and technology, and to facilitate the generation, application and dissemination of research-based knowledge."],
+    ["Strengthen Semiconductor Design Capabilities", "To promote the development of expertise in integrated circuit design, VLSI, electronic design automation (EDA), semiconductor intellectual property (IP), chip architecture, verification and related design technologies."],
+    ["Promote Semiconductor Technology & Industrial Development", "To promote knowledge, research, technical expertise and institutional cooperation in semiconductor fabrication, assembly, packaging, testing and related technologies, and to facilitate engagement among relevant stakeholders for the development of associated technical and industrial capabilities."],
+    ["Develop Semiconductor Supply Chain Capabilities", "To promote knowledge, expertise and institutional engagement in semiconductor materials, equipment, components, logistics, supply-chain management and other supporting areas of the semiconductor value chain."],
+    ["Develop Human Capital & Professional Expertise", "To promote semiconductor education, technical training, professional development, research opportunities, mentorship and industry engagement for students, researchers, engineers and professionals."],
+    ["Facilitate Academia–Industry–Government Collaboration", "To encourage cooperation among universities, academic institutions, research organisations, industries, government bodies, investors and other relevant stakeholders in advancing semiconductor science, technology and industry development."],
+    ["Promote Innovation & Technology Commercialisation", "To encourage technological innovation, intellectual property development, technology transfer, entrepreneurship, startup development and the practical application and commercialisation of semiconductor technologies."],
+    ["Promote Standards, Quality & Technical Excellence", "To encourage the adoption of relevant technical standards, quality practices, reliability requirements, testing methodologies, safety principles and professional best practices across the semiconductor ecosystem."],
+    ["Support Semiconductor Policy & Strategic Development", "To undertake and contribute research, technical analysis and policy-oriented studies on semiconductor development, industrial policy, investment, technological capacity and related strategic issues."],
+    ["Strengthen International Cooperation & Engagement", "To facilitate international cooperation, institutional relationships, professional networks and knowledge exchange with semiconductor organisations, academic institutions, research centres, industries and other relevant entities worldwide."],
+    ["Promote Knowledge Dissemination & Professional Exchange", "To disseminate semiconductor-related knowledge through publications, journals, technical reports, conferences, seminars, workshops, digital platforms and other academic and professional activities."],
+    ["Support Students, Researchers & Emerging Professionals", "To encourage the development of students, early-career researchers, engineers and emerging professionals through educational initiatives, fellowships, scholarships, internships, mentorship, competitions and research programmes."],
+    ["Encourage Investment & Industrial Development", "To facilitate awareness, engagement and cooperation relating to domestic and international investment, industrial partnerships, technology-based enterprises and other economic opportunities within the semiconductor ecosystem."],
+    ["Promote Bangladesh's Participation in the Global Semiconductor Ecosystem", "To support the development of Bangladesh's semiconductor capabilities and its participation in the global semiconductor value chain by promoting human capital, research, technological expertise, innovation, international cooperation and industrial development."],
   ],
   governingBody: [
-    ["Md. Samiul Alam Shajal", "Chairman"],
+    ["Samiul Alam Shajal", "Chairman"],
     ["Abu Talha Chowdhury", "General Secretary"],
     ["Nuzhat E Rahaman Bhuiyan", "Member"],
     ["Subodh Chandra Shil", "Member"],
@@ -58,20 +95,38 @@ export const aboutContent = {
     title: "Message from the Founder and President",
     message:
       "The semiconductor industry will shape the future of technology and global innovation. I founded the Bangladesh Semiconductor Society (BSS) with a vision to build a strong, research-driven and globally connected semiconductor ecosystem in Bangladesh. Through BSS, we seek to nurture talent, advance research, foster innovation, and connect Bangladesh with the global semiconductor community.",
-    name: "Md. Samiul Alam Shajal",
+    name: "Samiul Alam Shajal",
     role: "Founder and President",
     organization: "Bangladesh Semiconductor Society",
   },
   founder: {
-    title: "A Vision for Bangladesh's Semiconductor Future",
     name: "Samiul Alam Shajal",
     role: "Founder & President, Bangladesh Semiconductor Society",
-    photo: "/images/founder.png",
-    paragraphs: [
-      "Samiul Alam Shajal, Founder & President of the Bangladesh Semiconductor Society (BSS), is an institution-builder whose work has been shaped by a broader vision of advancing technology, research, education, innovation, and professional development in Bangladesh.",
-      "His journey in technology-focused institution building began with a recognition that emerging technologies require more than individual expertise or isolated projects. They require institutions that can develop knowledge, nurture talent, support research, encourage innovation, and create lasting professional communities.",
-      "Before founding the Bangladesh Semiconductor Society, Samiul had already been engaged in establishing institutions across several important areas of technology and education. He founded the Bangladesh Artificial Intelligence Foundation, dedicated to advancing artificial intelligence research, development, education, and responsible technological innovation. He also founded the Institute of STEM Bangladesh, established to promote STEM education, research, innovation, and professional development. In addition, he founded the Institution of Cyber Security and Digital Infrastructure Bangladesh, with a focus on cybersecurity, digital infrastructure, technological resilience, and the development of a secure digital ecosystem.",
-      "These experiences shaped a broader conviction: Bangladesh's technological advancement requires not only talented individuals and successful projects, but also enduring institutions capable of developing knowledge, human capital, research capacity, professional communities, and long-term technological capabilities.",
+    photo: "/images/founder-president.png",
+    sections: [
+      {
+        title: "A Vision for Semiconductor Advancement",
+        paragraphs: [
+          "The Bangladesh Semiconductor Society (BSS) was founded on a vision to advance semiconductor science, engineering, technology, research and professional development through a dedicated professional and scientific institution.",
+          "As the Founder and President of BSS, Samiul Alam Shajal envisioned a platform that would bring together professionals, researchers, academics, students and industry stakeholders to contribute collectively to the advancement of the semiconductor ecosystem.",
+          "His vision is rooted in the belief that meaningful technological progress requires more than individual expertise. It demands strong institutions, sustained research, knowledge exchange, professional collaboration and the development of specialised capabilities.",
+        ],
+      },
+      {
+        title: "The Philosophy of Institution Building",
+        paragraphs: [
+          "He believes that building a sustainable semiconductor ecosystem requires a long-term institutional approach. Research, education, innovation, professional development and industry engagement must work together to create an environment where knowledge can translate into technological advancement.",
+          "This philosophy has shaped the institutional direction of BSS, with an emphasis on developing a structured professional community, encouraging interdisciplinary collaboration and establishing specialised platforms for semiconductor science and technology.",
+        ],
+      },
+      {
+        title: "Looking Towards the Future",
+        paragraphs: [
+          "His long-term vision is to see the Bangladesh Semiconductor Society evolve into a globally connected professional and scientific institution that contributes to semiconductor knowledge, technological innovation and international cooperation.",
+          "Through BSS, he seeks to encourage emerging talent, strengthen professional capabilities, support research and innovation, and foster meaningful engagement with the global semiconductor community.",
+          "For him, institution building is a long-term commitment—one that requires vision, persistence, collaboration and the determination to turn ideas into lasting institutional contributions.",
+        ],
+      },
     ],
   },
 } as const;

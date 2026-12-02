@@ -1,7 +1,8 @@
-import { CheckCircle2, Users } from "lucide-react";
-import { Breadcrumbs } from "@/components/site/breadcrumbs";
+import { CheckCircle2 } from "lucide-react";
+import type { BreadcrumbItem } from "@/components/site/breadcrumbs";
 import { Container } from "@/components/site/container";
 import { PageHeader } from "@/components/site/page-header";
+import { DecorativeCurve, ReferencePageHero } from "@/components/site/reference-page-hero";
 import { Reveal } from "@/components/site/reveal";
 
 type AboutPageProps = {
@@ -9,21 +10,81 @@ type AboutPageProps = {
   title: string;
   description: string;
   children: React.ReactNode;
+  referenceStyle?: boolean;
+  breadcrumbItems?: BreadcrumbItem[];
 };
 
-export function AboutPage({ eyebrow = "About BSS", title, description, children }: AboutPageProps) {
+export function AboutReferenceLayout({
+  title,
+  description,
+  breadcrumbs,
+  children,
+}: {
+  title: string;
+  description: string;
+  breadcrumbs: BreadcrumbItem[];
+  children: React.ReactNode;
+}) {
   return (
     <>
-      <PageHeader eyebrow={eyebrow} title={title} description={description} />
+      <ReferencePageHero
+        title={title}
+        description={description}
+        breadcrumbs={breadcrumbs}
+        className="about-reference-page-hero"
+      />
+
+      <section className="overflow-x-clip bg-white pt-4 md:pt-6">
+        <Container className="max-w-[1056px] px-[19px] md:px-0 lg:px-0">
+          <DecorativeCurve className="mb-4 h-8 md:mb-6 md:h-12" />
+          <div>{children}</div>
+          <DecorativeCurve className="my-[38px] h-[42px] md:h-16" />
+        </Container>
+      </section>
+    </>
+  );
+}
+
+export function AboutPage({
+  eyebrow = "About BSS",
+  title,
+  description,
+  children,
+  referenceStyle = false,
+  breadcrumbItems,
+}: AboutPageProps) {
+  const breadcrumbs = breadcrumbItems ?? (
+    eyebrow === title
+      ? [{ label: "Home", href: "/" }, { label: title }]
+      : [
+          { label: "Home", href: "/" },
+          { label: eyebrow, href: eyebrow === "About BSS" ? "/about" : undefined },
+          { label: title },
+        ]
+  );
+
+  if (referenceStyle) {
+    return (
+      <AboutReferenceLayout
+        title={title}
+        description={description}
+        breadcrumbs={breadcrumbs}
+      >
+        {children}
+      </AboutReferenceLayout>
+    );
+  }
+
+  return (
+    <>
+      <PageHeader
+        eyebrow={eyebrow}
+        title={title}
+        description={description}
+        breadcrumbItems={breadcrumbs}
+      />
       <section className="relative overflow-hidden bg-background py-14 sm:py-16">
         <Container className="relative">
-          <Breadcrumbs
-            items={
-              eyebrow === title
-                ? [{ label: "Home", href: "/" }, { label: title }]
-                : [{ label: "Home", href: "/" }, { label: eyebrow, href: eyebrow === "About BSS" ? "/about" : undefined }, { label: title }]
-            }
-          />
           <div className="mt-10">{children}</div>
         </Container>
       </section>
@@ -36,69 +97,123 @@ export function AboutText({ paragraphs }: { paragraphs: readonly string[] }) {
     <Reveal>
       <article className="bss-glass rounded-[1.5rem] p-6 sm:p-8">
         <div className="space-y-5 text-sm leading-relaxed text-muted-foreground">
-          {paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+          {paragraphs.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
         </div>
       </article>
     </Reveal>
   );
 }
 
-export function AboutStatement({ title, statement, description }: { title: string; statement: string; description: string }) {
+export function AboutStatement({
+  title,
+  statement,
+  description,
+}: {
+  title: string;
+  statement: string;
+  description: string;
+}) {
   return (
     <Reveal delay={0.08}>
       <aside className="bss-glass rounded-[1.5rem] border-orange-300/20 p-6 sm:p-8">
-        <p className="text-xs font-bold tracking-[0.16em] text-orange-700 uppercase">{title}</p>
-        <p className="mt-4 text-xl leading-snug font-bold text-foreground">{statement}</p>
-        <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{description}</p>
+        <p className="text-xs font-bold tracking-[0.16em] text-orange-700 uppercase">
+          {title}
+        </p>
+        <p className="mt-4 text-xl leading-snug font-bold text-foreground">
+          {statement}
+        </p>
+        <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+          {description}
+        </p>
       </aside>
     </Reveal>
   );
 }
 
-export function ObjectiveList({ objectives }: { objectives: readonly (readonly [string, string])[] }) {
+function EditorialItem({
+  number,
+  title,
+  children,
+  wide = false,
+}: {
+  number: string;
+  title: string;
+  children: React.ReactNode;
+  wide?: boolean;
+}) {
   return (
-    <div className="grid gap-4 sm:grid-cols-2">
-      {objectives.map(([title, description], index) => (
-        <Reveal key={title} delay={(index % 2) * 0.05}>
-          <article className="bss-glass h-full rounded-[1.25rem] p-6">
-            <span className="flex size-9 items-center justify-center rounded-lg border border-orange-300/30 bg-orange-50 text-sm font-bold text-orange-700">{String(index + 1).padStart(2, "0")}</span>
-            <h2 className="mt-4 text-base leading-snug font-bold text-foreground">{title}</h2>
-            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{description}</p>
-          </article>
-        </Reveal>
-      ))}
-    </div>
-  );
-}
-
-export function GoverningBodyList({ members }: { members: readonly (readonly [string, string])[] }) {
-  return (
-    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      {members.map(([name, role], index) => (
-        <Reveal key={name} delay={(index % 3) * 0.05}>
-          <article className="bss-glass flex h-full items-start gap-4 rounded-[1.25rem] p-6">
-            <span className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-orange-300/30 bg-orange-50 text-orange-700"><Users className="size-5" aria-hidden="true" /></span>
-            <div>
-              <h2 className="text-base font-bold text-foreground">{name}</h2>
-              <p className="mt-1 text-xs font-semibold tracking-wide text-orange-700 uppercase">{role}</p>
-            </div>
-          </article>
-        </Reveal>
-      ))}
-    </div>
-  );
-}
-
-export function VisionMissionCard({ title, text }: { title: string; text: string }) {
-  return (
-    <Reveal>
-      <article className="bss-glass rounded-[1.5rem] p-6 sm:p-8">
-        <div className="flex items-center gap-3">
-          <CheckCircle2 className="size-5 text-orange-600" aria-hidden="true" />
-          <h2 className="text-xl font-bold text-foreground">{title}</h2>
+    <Reveal className={wide ? "md:col-span-2 md:max-w-[760px]" : undefined}>
+      <section className="py-[25px] pb-[29px]">
+        <h2 className="mb-4 grid grid-cols-[30px_minmax(0,1fr)] gap-[13px] font-serif text-[23px] leading-[1.12] font-medium tracking-[-0.035em] text-[#171b27] md:text-[32px]">
+          <span>{number}</span>
+          <span>{title}</span>
+        </h2>
+        <div className="max-w-[520px] space-y-4 text-[15px] leading-[27px] text-[#657188]">
+          {children}
         </div>
-        <p className="mt-5 text-sm leading-relaxed text-muted-foreground">{text}</p>
-      </article>
+      </section>
     </Reveal>
+  );
+}
+
+export function ObjectiveList({
+  objectives,
+}: {
+  objectives: readonly (readonly [string, string])[];
+}) {
+  return (
+    <div className="grid grid-cols-1 gap-x-16 md:grid-cols-2">
+      {objectives.map(([title, description], index) => (
+        <EditorialItem
+          key={title}
+          number={String(index + 1).padStart(2, "0")}
+          title={title}
+          wide={index === objectives.length - 1}
+        >
+          <p>{description}</p>
+        </EditorialItem>
+      ))}
+    </div>
+  );
+}
+
+export function GoverningBodyList({
+  members,
+}: {
+  members: readonly (readonly [string, string])[];
+}) {
+  return (
+    <div className="grid grid-cols-1 gap-x-16 md:grid-cols-2">
+      {members.map(([name, role], index) => (
+        <EditorialItem
+          key={name}
+          number={String(index + 1).padStart(2, "0")}
+          title={name}
+        >
+          <p className="font-semibold text-[#122a4d]">{role}</p>
+        </EditorialItem>
+      ))}
+    </div>
+  );
+}
+
+export function VisionMissionCard({
+  title,
+  text,
+  number,
+}: {
+  title: string;
+  text: React.ReactNode;
+  number: string;
+}) {
+  return (
+    <EditorialItem number={number} title={title}>
+      <div className="flex items-start gap-3">
+        <CheckCircle2 className="mt-1 size-4 shrink-0 text-orange-600" aria-hidden="true" />
+        <p>{text}</p>
+      </div>
+    </EditorialItem>
   );
 }

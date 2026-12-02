@@ -30,15 +30,6 @@ const nextConfig: NextConfig = {
       },
     ];
   },
-  async redirects() {
-    return [
-      {
-        source: "/membership/:path*",
-        destination: "/fellowship",
-        permanent: true,
-      },
-    ];
-  },
 };
 
 export default nextConfig;

@@ -63,13 +63,12 @@ export function FaqSection() {
                   <a href={`mailto:${siteConfig.contact.email}`} className="font-semibold text-orange-700 hover:underline">
                     {siteConfig.contact.email}
                   </a>
-                  .
                 </p>
               </div>
             </div>
             <div className="flex flex-wrap justify-center gap-3">
               <Button
-                render={<Link href={"/contact" as Route} />}
+                  render={<Link href={"/get-involved/contact-us" as Route} />}
                 className="h-10 rounded-lg bg-orange-600 px-4 text-sm text-white hover:bg-orange-500"
               >
                 <Mail className="size-4" aria-hidden="true" />

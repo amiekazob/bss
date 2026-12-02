@@ -1,0 +1,308 @@
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: #f5f5ec;
+  background:
+    radial-gradient(ellipse at 82% 19%, rgba(249, 115, 22, 0.24), transparent 37%),
+    radial-gradient(ellipse at 15% 82%, rgba(49, 82, 127, 0.34), transparent 42%),
+    radial-gradient(ellipse at 50% 48%, rgba(33, 65, 108, 0.45), transparent 56%),
+    linear-gradient(118deg, #0b1d36 0%, #122a4d 50%, #1a3151 100%);
+}
+
+.reference {
+  height: clamp(250px, 22vw, 340px);
+}
+
+.immersive {
+  height: clamp(390px, 42vw, 540px);
+}
+
+.hero::after {
+  position: absolute;
+  z-index: 1;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 22%;
+  background: linear-gradient(180deg, transparent, rgba(7, 20, 39, 0.3));
+  content: "";
+  pointer-events: none;
+}
+
+.grid {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(239, 171, 93, 0.075) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(239, 171, 93, 0.075) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: linear-gradient(180deg, transparent 0%, #000 15%, #000 82%, transparent 100%);
+}
+
+.ambientGlow {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    radial-gradient(circle at 12% 15%, rgba(251, 146, 60, 0.12), transparent 21%),
+    radial-gradient(circle at 88% 82%, rgba(253, 186, 116, 0.1), transparent 26%);
+  pointer-events: none;
+}
+
+.circuitSvg {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.traceBase path {
+  fill: none;
+  stroke: rgba(251, 146, 60, 0.3);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.traceFlow path {
+  fill: none;
+  stroke: #f97316;
+  stroke-dasharray: 3 18;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  animation: circuit-flow 15s linear infinite;
+}
+
+.traceFlow path:nth-child(even) {
+  stroke: #fdba74;
+  animation-direction: reverse;
+  animation-duration: 19s;
+}
+
+.chip {
+  fill: rgba(249, 115, 22, 0.1);
+  stroke: rgba(253, 186, 116, 0.68);
+  stroke-width: 1.5;
+  filter: drop-shadow(0 0 13px rgba(249, 115, 22, 0.25));
+  animation: chip-glow 5s ease-in-out infinite;
+}
+
+.chip text {
+  fill: #fdba74;
+  stroke: none;
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+}
+
+.nodes circle {
+  fill: #fb923c;
+  filter: drop-shadow(0 0 6px rgba(251, 146, 60, 0.85));
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: node-pulse 2.6s ease-in-out infinite;
+}
+
+.nodes circle:nth-child(even) {
+  animation-delay: -1.3s;
+}
+
+.content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  width: 100%;
+  height: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 20px 66px;
+  text-align: center;
+}
+
+.eyebrow {
+  margin: 0 0 24px;
+  color: #fdba74;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.signalLine {
+  position: relative;
+  width: min(64vw, 720px);
+  height: 1px;
+  overflow: hidden;
+  background: linear-gradient(90deg, transparent, rgba(249, 115, 22, 0.72), transparent);
+}
+
+.signalLine span {
+  position: absolute;
+  top: 50%;
+  left: -8px;
+  width: 6px;
+  height: 6px;
+  transform: translateY(-50%);
+  border-radius: 50%;
+  background: #fb923c;
+  box-shadow: 0 0 12px 3px rgba(251, 146, 60, 0.5);
+  animation: signal-travel 7s ease-in-out infinite;
+}
+
+.signalLineSecondary {
+  width: min(50vw, 560px);
+  margin-top: 27px;
+  background: linear-gradient(90deg, transparent, rgba(253, 186, 116, 0.75), transparent);
+}
+
+.signalLineSecondary span {
+  background: #fdba74;
+  box-shadow: 0 0 12px 3px rgba(253, 186, 116, 0.48);
+  animation-delay: -3.5s;
+  animation-duration: 8s;
+}
+
+.titlePanel {
+  position: relative;
+  z-index: 2;
+  margin-top: -52px;
+  border-radius: 44px 0 0;
+  background: #fff;
+  padding: 48px 0 34px;
+}
+
+.title {
+  max-width: 1320px;
+  margin: 0 auto;
+  color: #292922;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: clamp(2.65rem, 7vw, 6.75rem);
+  font-weight: 400;
+  letter-spacing: -0.055em;
+  line-height: 1.05;
+  text-transform: uppercase;
+  text-wrap: balance;
+  text-align: center;
+}
+
+.title span {
+  display: block;
+}
+
+.immersiveTitle {
+  margin: 27px 0 0;
+  color: #f4f5ee;
+  font-size: clamp(2.35rem, 6.25vw, 5.35rem);
+  font-weight: 650;
+  letter-spacing: 0.075em;
+  line-height: 1.02;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.immersiveTitle span {
+  display: block;
+}
+
+@keyframes circuit-flow {
+  to {
+    stroke-dashoffset: -84;
+  }
+}
+
+@keyframes signal-travel {
+  0% {
+    left: 0;
+  }
+  100% {
+    left: calc(100% - 6px);
+  }
+}
+
+@keyframes node-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.72);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.3);
+  }
+}
+
+@keyframes chip-glow {
+  0%,
+  100% {
+    opacity: 0.48;
+  }
+  50% {
+    opacity: 0.82;
+  }
+}
+
+@media (max-width: 640px) {
+  .reference {
+    height: 268px;
+  }
+
+  .immersive {
+    height: 400px;
+  }
+
+  .titlePanel {
+    margin-top: -34px;
+    border-radius: 30px 0 0;
+    padding: 36px 0 28px;
+  }
+
+  .title {
+    font-size: clamp(2.45rem, 10.1vw, 4.2rem);
+    letter-spacing: -0.05em;
+  }
+
+  .content {
+    padding: 24px 16px 68px;
+  }
+
+  .eyebrow {
+    max-width: 260px;
+    margin-bottom: 20px;
+    font-size: 8px;
+    letter-spacing: 0.16em;
+  }
+
+  .signalLine {
+    width: min(78vw, 480px);
+  }
+
+  .signalLineSecondary {
+    width: min(60vw, 380px);
+    margin-top: 24px;
+  }
+
+  .immersiveTitle {
+    margin-top: 24px;
+    font-size: clamp(2.1rem, 10.2vw, 3.6rem);
+    letter-spacing: 0.045em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .traceFlow path,
+  .chip,
+  .nodes circle {
+    animation: none;
+  }
+
+  .signalLine span {
+    animation: none;
+  }
+}

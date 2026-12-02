@@ -1,56 +1,56 @@
 import type { MetadataRoute } from "next";
 import { cacheLife } from "next/cache";
-import { getDivisionHref, getWingHref, wings } from "@/content/wings";
 import {
   getAllArticles,
   getAllContentPaths,
+  getAllPressReleases,
   getPublishedEvents,
-  getPublishedPublications,
 } from "@/lib/content";
 import { siteConfig } from "@/lib/site";
 
-const excludedPaths = new Set(["/search"]);
+const excludedPaths = new Set([
+  "/search",
+  "/about/advisors",
+  "/about/advisory-council",
+  "/about/global-board",
+  "/about/international-advisory-council",
+  "/stay-informed/newsletter",
+  "/stay-informed/press-and-media",
+]);
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   "use cache";
   cacheLife("hours");
 
-  const [publishedEvents, publishedPublications, articles] = await Promise.all([
+  const [publishedEvents, articles, pressReleases] = await Promise.all([
     getPublishedEvents(),
-    getPublishedPublications(),
     getAllArticles(),
-  ]);
-
-  const wingPaths = wings.flatMap((wing) => [
-    getWingHref(wing.id),
-    ...wing.divisions.map((division) => getDivisionHref(wing.id, division.id)),
+    getAllPressReleases(),
   ]);
 
   const eventPaths = publishedEvents.map((event) => event.href);
-  const publicationPaths = publishedPublications.map((publication) => publication.href);
   const articlePaths = articles.map((article) => `/news/${article.slug}`);
+  const pressReleasePaths = pressReleases.map((pressRelease) => pressRelease.href);
 
   const paths = new Set([
     "/",
     "/about",
-    "/membership",
-    "/events",
-    "/publications",
-    "/contact",
-    "/wings",
+    "/about/governance",
+    "/stay-informed/events",
+    "/stay-informed/press-releases",
+    "/get-involved/contact-us",
     ...getAllContentPaths(),
-    ...wingPaths,
     ...eventPaths,
-    ...publicationPaths,
     ...articlePaths,
+    ...pressReleasePaths,
   ]);
 
   return [...paths]
     .filter((path) => !excludedPaths.has(path))
+    .filter((path) => !path.startsWith("/about/advisory-council/"))
     .map((path) => ({
       url: `${siteConfig.url}${path}`,
-      lastModified: new Date(),
       changeFrequency: path === "/" ? ("weekly" as const) : ("monthly" as const),
-      priority: path === "/" ? 1 : path.startsWith("/wings") ? 0.8 : 0.7,
+      priority: path === "/" ? 1 : 0.7,
     }));
 }

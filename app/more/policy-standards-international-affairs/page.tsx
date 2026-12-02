@@ -2,17 +2,17 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import type { Route } from "next";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
-import { Breadcrumbs } from "@/components/site/breadcrumbs";
 import { Container } from "@/components/site/container";
 import { PageHeader } from "@/components/site/page-header";
 import { Reveal } from "@/components/site/reveal";
+import { withSeoMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSeoMetadata({
   title: "Policy, Standards & International Affairs",
   description:
     "Evidence-based policy, standards and quality frameworks, and international collaboration for Bangladesh's semiconductor ecosystem.",
   alternates: { canonical: "/more/policy-standards-international-affairs" },
-};
+});
 
 const pillars = [
   {
@@ -51,16 +51,14 @@ export default function PolicyStandardsPage() {
         eyebrow="Policy, Standards & International Affairs"
         title="Policy, Standards & International Affairs"
         description="The Society contributes research, evidence and expertise to semiconductor policy, standards and international collaboration in Bangladesh."
+        breadcrumbItems={[
+          { label: "Home", href: "/" },
+          { label: "More", href: "/more" },
+          { label: "Policy, Standards & International Affairs" },
+        ]}
       />
       <section className="bg-white py-14 sm:py-16">
         <Container>
-          <Breadcrumbs
-            items={[
-              { label: "Home", href: "/" },
-              { label: "More", href: "/more" },
-              { label: "Policy, Standards & International Affairs" },
-            ]}
-          />
           <div className="mt-8 grid gap-4 md:grid-cols-3">
             {pillars.map((pillar, index) => (
               <Reveal key={pillar.title} delay={index * 0.06}>
@@ -88,10 +86,10 @@ export default function PolicyStandardsPage() {
                 programmes will be published as the Society&apos;s work in this area develops.
               </p>
               <Link
-                href={"/more/opportunities" as Route}
+                href={"/get-involved/contact-us" as Route}
                 className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-orange-700 hover:text-orange-600"
               >
-                Explore opportunities to contribute
+                Contact BSS about collaboration
                 <ArrowRight className="size-4" aria-hidden="true" />
               </Link>
             </div>

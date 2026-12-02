@@ -48,7 +48,7 @@ export function ContactForm() {
   if (result?.status === "success") {
     return (
       <div className="bss-glass rounded-[1.5rem] p-8 text-center" role="status">
-        <CircleCheck className="mx-auto size-10 text-emerald-500" aria-hidden="true" />
+        <CircleCheck className="mx-auto size-10 text-orange-600" aria-hidden="true" />
         <h2 className="mt-4 text-lg font-bold text-foreground">Message received</h2>
         <p className="mx-auto mt-2 max-w-sm text-sm leading-relaxed text-muted-foreground">
           Thank you for reaching out to the Bangladesh Semiconductor Society. We will respond by email.

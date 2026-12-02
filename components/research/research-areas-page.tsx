@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useMemo, useState } from "react";
+import Link from "next/link";
+import { useEffect, useMemo, useState } from "react";
 import {
   Boxes,
   CircuitBoard,
@@ -12,6 +13,7 @@ import {
   Network,
   PackageCheck,
   Sparkles,
+  X,
 } from "lucide-react";
 import { Breadcrumbs } from "@/components/site/breadcrumbs";
 import { Container } from "@/components/site/container";
@@ -89,27 +91,28 @@ const researchAreas = [
 ] as const;
 
 const toneClasses = {
-  orange: "bg-orange-500 text-white shadow-orange-500/20",
-  teal: "bg-teal-600 text-white shadow-teal-700/20",
-  blue: "bg-blue-600 text-white shadow-blue-700/20",
-  green: "bg-emerald-600 text-white shadow-emerald-700/20",
-  violet: "bg-violet-600 text-white shadow-violet-700/20",
-  gold: "bg-amber-400 text-[#0d213b] shadow-amber-500/20",
+  orange: "bg-orange-600 text-white shadow-orange-700/20",
+  teal: "bg-navy-800 text-white shadow-navy-900/20",
+  blue: "bg-navy-700 text-white shadow-navy-900/20",
+  green: "bg-orange-700 text-white shadow-orange-900/20",
+  violet: "bg-navy-600 text-white shadow-navy-800/20",
+  gold: "bg-amber-400 text-[#122a4d] shadow-amber-500/20",
 } as const;
 
 const categoryIconClasses = {
-  orange: "bg-orange-500 text-white",
-  teal: "bg-teal-50 text-teal-700 ring-teal-200",
-  blue: "bg-blue-50 text-blue-700 ring-blue-200",
-  green: "bg-emerald-50 text-emerald-700 ring-emerald-200",
-  violet: "bg-violet-50 text-violet-700 ring-violet-200",
-  gold: "bg-amber-50 text-amber-700 ring-amber-200",
+  orange: "bg-orange-600 text-white",
+  teal: "bg-navy-50 text-navy-800 ring-navy-200",
+  blue: "bg-navy-50 text-navy-700 ring-navy-200",
+  green: "bg-orange-50 text-orange-800 ring-orange-200",
+  violet: "bg-navy-100 text-navy-800 ring-navy-200",
+  gold: "bg-amber-50 text-amber-800 ring-amber-200",
 } as const;
 
 export { researchAreasIntro };
 
 export function ResearchAreasPage() {
   const [activeCategory, setActiveCategory] = useState("all");
+  const [isCapacityNoticeOpen, setIsCapacityNoticeOpen] = useState(true);
   const visibleAreas = useMemo(
     () =>
       activeCategory === "all"
@@ -118,9 +121,28 @@ export function ResearchAreasPage() {
     [activeCategory],
   );
 
+  useEffect(() => {
+    if (!isCapacityNoticeOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setIsCapacityNoticeOpen(false);
+    };
+    window.addEventListener("keydown", closeOnEscape);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", closeOnEscape);
+    };
+  }, [isCapacityNoticeOpen]);
+
+  function closeCapacityNotice() {
+    setIsCapacityNoticeOpen(false);
+  }
+
   return (
-    <main className="bg-[#f4f6f9]">
-      <section className="relative isolate overflow-hidden bg-[#071c45] text-white">
+    <main className="bg-[#f8f5ee]">
+      <section className="relative isolate overflow-hidden bg-[#122a4d] text-white">
         <Image
           src="/images/slider-3.jpg"
           alt="Semiconductor research and integrated circuit technology"
@@ -129,24 +151,23 @@ export function ResearchAreasPage() {
           sizes="100vw"
           className="object-cover opacity-30"
         />
-        <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(90deg,#071c45_5%,rgb(7_28_69_/_0.88)_42%,rgb(7_28_69_/_0.25)_100%)]" />
-        <div aria-hidden="true" className="absolute inset-0 opacity-35 [background-image:linear-gradient(rgb(125_211_252_/_0.13)_1px,transparent_1px),linear-gradient(90deg,rgb(125_211_252_/_0.13)_1px,transparent_1px)] [background-size:3rem_3rem] [mask-image:linear-gradient(90deg,black,transparent_85%)]" />
+        <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(90deg,#122a4d_5%,rgb(18_42_77_/_0.9)_42%,rgb(18_42_77_/_0.25)_100%)]" />
+        <div aria-hidden="true" className="absolute inset-0 opacity-35 [background-image:linear-gradient(rgb(243_205_103_/_0.13)_1px,transparent_1px),linear-gradient(90deg,rgb(243_205_103_/_0.13)_1px,transparent_1px)] [background-size:3rem_3rem] [mask-image:linear-gradient(90deg,black,transparent_85%)]" />
         <Container className="relative py-8 sm:py-12 lg:py-16">
           <div className="[&_a]:!text-slate-300 [&_a:hover]:!text-white [&_span]:!text-slate-200 [&_svg]:!text-slate-400">
             <Breadcrumbs
               items={[
                 { label: "Home", href: "/" },
-                { label: "Research & Innovation", href: "/research" },
                 { label: "Research Areas" },
               ]}
             />
           </div>
           <div className="mt-14 max-w-3xl sm:mt-20 lg:mt-24">
-            <p className="text-xs font-bold tracking-[0.22em] text-orange-300 uppercase">Research &amp; innovation</p>
+            <p className="text-xs font-bold tracking-[0.22em] text-orange-300 uppercase">Semiconductor research</p>
             <h1 className="mt-4 font-display text-5xl font-bold leading-[0.95] tracking-[-0.055em] sm:text-6xl lg:text-7xl">
               Research Areas
             </h1>
-            <p className="mt-5 max-w-xl text-lg font-semibold leading-relaxed text-sky-100 sm:text-xl">
+              <p className="mt-5 max-w-xl text-lg font-semibold leading-relaxed text-orange-50 sm:text-xl">
               Where the path to tomorrow&apos;s semiconductor technology begins
             </p>
           </div>
@@ -164,7 +185,7 @@ export function ResearchAreasPage() {
         </Container>
       </section>
 
-      <section id="all-research-areas" className="scroll-mt-24 bg-[#f4f6f9] py-14 sm:py-20">
+      <section id="all-research-areas" className="scroll-mt-24 bg-[#f8f5ee] py-14 sm:py-20">
         <Container>
           <div className="text-center">
             <p className="text-xs font-bold tracking-[0.18em] text-orange-700 uppercase">Explore the BSS research programme</p>
@@ -187,7 +208,7 @@ export function ResearchAreasPage() {
                     className={cn(
                       "flex size-20 items-center justify-center rounded-full ring-1 ring-inset transition-all sm:size-24",
                       selected
-                        ? "bg-[#c44732] text-white ring-[#c44732] shadow-[0_12px_28px_rgb(196_71_50_/_0.25)]"
+                        ? "bg-[#d66b1d] text-white ring-[#d66b1d] shadow-[0_12px_28px_rgb(214_107_29_/_0.25)]"
                         : categoryIconClasses[category.tone],
                     )}
                   >
@@ -227,7 +248,7 @@ export function ResearchAreasPage() {
         </Container>
       </section>
 
-      <section id="research-contact" className="bg-[#0d213b] py-14 text-white sm:py-20">
+      <section id="research-contact" className="bg-[#122a4d] py-14 text-white sm:py-20">
         <Container>
           <div className="grid items-center gap-8 lg:grid-cols-[1fr_auto]">
             <div className="max-w-3xl">
@@ -235,10 +256,60 @@ export function ResearchAreasPage() {
               <h2 className="mt-3 font-display text-3xl font-bold tracking-tight sm:text-4xl">Connect ideas, people and semiconductor capability.</h2>
               <p className="mt-4 max-w-2xl text-sm leading-relaxed text-slate-300 sm:text-base">BSS welcomes collaboration among students, researchers, universities, industry partners and technology communities working across these research areas.</p>
             </div>
-            <a href="/contact" className="inline-flex h-11 items-center justify-center rounded-lg bg-orange-500 px-6 text-sm font-bold text-white transition-colors hover:bg-orange-400">Discuss a research collaboration <span className="ml-2" aria-hidden="true">→</span></a>
+            <Link href="/get-involved/contact-us" className="inline-flex h-11 items-center justify-center rounded-lg bg-orange-500 px-6 text-sm font-bold text-white transition-colors hover:bg-orange-400">Discuss a research collaboration <span className="ml-2" aria-hidden="true">→</span></Link>
           </div>
         </Container>
       </section>
+
+      {isCapacityNoticeOpen && (
+        <div
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-[#07182e]/65 p-4 backdrop-blur-[3px] sm:p-6"
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget) closeCapacityNotice();
+          }}
+        >
+          <section
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="research-capacity-notice-title"
+            className="relative flex h-auto w-full max-w-none flex-col justify-center overflow-visible border border-[#e8e3d9] bg-white px-7 py-10 shadow-[0_28px_90px_rgb(0_0_0_/_0.28)] sm:w-[80vw] sm:px-12 sm:py-12 md:px-16"
+          >
+            <div aria-hidden="true" className="absolute inset-x-0 top-0 h-2 bg-[#122a4d]">
+              <span className="block h-full w-1/4 bg-[#d66b1d]" />
+            </div>
+            <button
+              type="button"
+              onClick={closeCapacityNotice}
+              aria-label="Close research capability notice"
+              className="absolute top-5 right-5 inline-flex size-10 items-center justify-center rounded-full text-[#263b59] transition-colors hover:bg-[#f1eee8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d66b1d]"
+            >
+              <X className="size-5" aria-hidden="true" />
+            </button>
+
+            <div className="max-w-3xl">
+              <p className="text-xs font-bold tracking-[0.2em] text-[#b84b12] uppercase">BSS research team note</p>
+              <h2 id="research-capacity-notice-title" className="mt-4 font-display text-3xl font-bold leading-tight tracking-[-0.035em] text-[#122a4d] sm:text-4xl lg:text-5xl">
+                Building Bangladesh’s semiconductor capacity together
+              </h2>
+              <p className="mt-6 text-base leading-relaxed text-[#536276] sm:text-lg">
+                Some semiconductor capabilities are not yet available at scale in Bangladesh. BSS will work with international universities, research institutions and industry partners to help develop these capabilities through collaboration.
+              </p>
+              <div className="mt-6 border-l-4 border-[#d66b1d] bg-[#f8f5ee] px-5 py-4 sm:px-6">
+                <p className="text-sm leading-relaxed text-[#40516a] sm:text-base">
+                  The research-area cards below are currently under review by the BSS specialist team. Their scope and priorities may be refined as the assessment progresses.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={closeCapacityNotice}
+                className="mt-8 inline-flex min-h-12 items-center justify-center bg-[#122a4d] px-7 text-sm font-semibold text-white transition-colors hover:bg-[#203d66] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d66b1d]"
+              >
+                View research areas
+              </button>
+            </div>
+          </section>
+        </div>
+      )}
     </main>
   );
 }

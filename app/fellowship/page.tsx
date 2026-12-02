@@ -2,20 +2,19 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import type { Route } from "next";
 import { ArrowRight, BadgeCheck } from "lucide-react";
-import { Breadcrumbs } from "@/components/site/breadcrumbs";
 import { Container } from "@/components/site/container";
 import { FellowshipDocument } from "@/components/site/fellowship-document";
-import { PageHeader } from "@/components/site/page-header";
+import { ProfessionalFellowshipHero } from "@/components/site/professional-fellowship-hero";
 import { Reveal } from "@/components/site/reveal";
-import { Button } from "@/components/ui/button";
 import { getAllFellowshipTypes } from "@/lib/content";
+import { withSeoMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSeoMetadata({
   title: "Fellowship",
   description:
     "Professional recognition and affiliation for those advancing semiconductor science, technology and industry in Bangladesh.",
   alternates: { canonical: "/fellowship" },
-};
+});
 
 export default async function FellowshipPage() {
   const types = await getAllFellowshipTypes();
@@ -23,36 +22,16 @@ export default async function FellowshipPage() {
 
   return (
     <>
-      <PageHeader
-        eyebrow="Fellowship & Professional Recognition"
+      <ProfessionalFellowshipHero
         title="Fellowship"
-        description={overview.description}
+        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Fellowship" }]}
       />
-      <section className="bg-white py-14 sm:py-16">
+      <section className="bg-white pb-8 pt-3 sm:pb-10 sm:pt-4">
         <Container>
-          <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Fellowship" }]} />
-          <FellowshipDocument type={overview} />
-          <Reveal delay={0.1}>
-            <div className="bss-glass mt-10 flex flex-col items-center gap-5 rounded-[1.5rem] p-8 text-center sm:p-10">
-              <div>
-                <h2 className="text-xl font-extrabold tracking-tight text-foreground">
-                  Join the BSS Fellowship
-                </h2>
-                <p className="mx-auto mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground">
-                  Start a conversation with BSS about the Fellowship application process and the
-                  supporting information required for your application.
-                </p>
-              </div>
-              <Button
-                render={<Link href={"/contact" as Route} />}
-                className="h-11 rounded-lg bg-orange-500 px-5 text-white hover:bg-orange-400"
-              >
-                {overview.actionLabel}
-                <ArrowRight data-icon="inline-end" className="size-4" aria-hidden="true" />
-              </Button>
-            </div>
-          </Reveal>
-          <div className="mt-16">
+          <div className="mx-auto max-w-3xl">
+            <FellowshipDocument type={overview} />
+          </div>
+          <div className="mt-10">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
                 <p className="text-xs font-bold tracking-[0.18em] text-orange-700 uppercase">

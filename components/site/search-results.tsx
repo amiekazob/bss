@@ -10,8 +10,6 @@ import { searchEntrySchema, type SearchEntry } from "@/content/schema";
 const typeLabels: Record<SearchEntry["type"], string> = {
   section: "Section",
   navigation: "Page",
-  wing: "Wing",
-  division: "Division",
   event: "Event",
   publication: "Publication",
   article: "Article",
@@ -94,7 +92,7 @@ export function SearchResults() {
       <div className="bss-glass rounded-[1.5rem] p-10 text-center">
         <SearchX className="mx-auto size-8 text-muted-foreground" aria-hidden="true" />
         <p className="mt-3 text-sm text-muted-foreground">
-          Type a search term above to explore the society&apos;s pages, wings, divisions, events and publications.
+          Type a search term above to explore BSS pages, articles and events.
         </p>
       </div>
     );
